@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ifct0209-mf0221-1",
+  "titulo": "MF0221 I · Recursos Hardware y Fuentes",
+  "descripcion": "Herramientas SO (lscpu, msinfo32), IRQ/DMA/E/S, tiendas oficiales, requisitos y permisos.",
+  "color": "#a78bfa",
+  "preguntas": [
+    {
+      "id": "mf221-1-01",
+      "dificultad": "facil",
+      "enunciado": "En Linux, ¿qué comando muestra información detallada sobre el procesador (arquitectura, núcleos, hilos)?",
+      "opciones": [
+        "lscpu",
+        "mkdir",
+        "rm",
+        "ip"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "lscpu lista de forma clara modelo, arquitectura, caché, núcleos y virtualización de la CPU.",
+      "pista": "Combina \"ls\" con el nombre del procesador."
+    },
+    {
+      "id": "mf221-1-02",
+      "dificultad": "facil",
+      "enunciado": "¿Qué utilidad gráfica integrada de Windows muestra un resumen completo del hardware y software instalado?",
+      "opciones": [
+        "msinfo32",
+        "Paint",
+        "Recortes",
+        "Block de notas"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "msinfo32 abre \"Información del sistema\" con detalles de BIOS, RAM, conflictos y controladores.",
+      "pista": "Se lanza desde Win+R escribiendo sus siglas y el número 32."
+    },
+    {
+      "id": "mf221-1-03",
+      "dificultad": "facil",
+      "enunciado": "¿Cuál es el gestor de paquetes clásico en distribuciones Debian y Ubuntu?",
+      "opciones": [
+        "apt",
+        "pacman",
+        "dnf",
+        "winget"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "apt descarga, instala y actualiza paquetes .deb resolviendo dependencias automáticamente.",
+      "pista": "Ejemplo típico: sudo apt update."
+    },
+    {
+      "id": "mf221-1-04",
+      "dificultad": "facil",
+      "enunciado": "¿Qué fuente de descarga ofrece mayor seguridad para instalar aplicaciones en un equipo?",
+      "opciones": [
+        "Tiendas oficiales o web del fabricante",
+        "Foros anónimos con activadores",
+        "Enlaces acortados desconocidos",
+        "Adjuntos ejecutables de correo no solicitado"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Las tiendas oficiales y repositorios firmados verifican integridad y reducen el riesgo de malware.",
+      "pista": "Evita siempre software pirata o \"parcheado\"."
+    },
+    {
+      "id": "mf221-1-05",
+      "dificultad": "media",
+      "enunciado": "¿Qué comando de Linux lista los dispositivos conectados al bus USB?",
+      "opciones": [
+        "lsusb",
+        "lspci",
+        "lsblk",
+        "uname"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "lsusb muestra identificadores de fabricante y producto de cada periférico USB.",
+      "pista": "Para dispositivos PCIe se usa lspci."
+    },
+    {
+      "id": "mf221-1-06",
+      "dificultad": "media",
+      "enunciado": "¿Qué hace un canal DMA (Direct Memory Access)?",
+      "opciones": [
+        "Permite a un dispositivo transferir datos directamente a la RAM sin sobrecargar la CPU",
+        "Reemplaza al antivirus del sistema",
+        "Convierte archivos PDF a DOCX",
+        "Asigna direcciones IP públicas"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "DMA libera ciclos de CPU dejando que periféricos rápidos accedan directamente a la memoria.",
+      "pista": "Sus siglas significan Acceso Directo a Memoria."
+    },
+    {
+      "id": "mf221-1-07",
+      "dificultad": "media",
+      "enunciado": "¿Qué comando muestra información detallada del sistema en una terminal de Windows?",
+      "opciones": [
+        "systeminfo",
+        "lsblk",
+        "lshw",
+        "apt"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "systeminfo lista versión de SO, memoria física, fabricante, red y actualizaciones instaladas.",
+      "pista": "Palabra compuesta por \"system\" e \"info\"."
+    },
+    {
+      "id": "mf221-1-08",
+      "dificultad": "media",
+      "enunciado": "¿Qué API gráfica multiplataforma es alternativa moderna a DirectX en videojuegos y aplicaciones 3D?",
+      "opciones": [
+        "Vulkan",
+        "SMTP",
+        "DHCP",
+        "SNMP"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Vulkan ofrece alto rendimiento y bajo overhead en Windows y Linux; macOS usa Metal.",
+      "pista": "Mantenida por Khronos Group."
+    },
+    {
+      "id": "mf221-1-09",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué es una señal IRQ (Interrupt Request) en la gestión de recursos hardware?",
+      "opciones": [
+        "Una solicitud de interrupción que envía un dispositivo para pedir atención a la CPU",
+        "Un cable físico RJ-45",
+        "Una licencia de software libre",
+        "Un tipo de copia de seguridad incremental"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Las IRQ permiten a la CPU suspender temporalmente su tarea para atender eventos urgentes de un periférico.",
+      "pista": "Dos dispositivos mal configurados pueden generar conflicto de IRQ."
+    },
+    {
+      "id": "mf221-1-10",
+      "dificultad": "dificil",
+      "enunciado": "En Linux, ¿qué comando muestra el árbol de discos, particiones y puntos de montaje?",
+      "opciones": [
+        "lsblk",
+        "lsusb",
+        "uname -r",
+        "chmod"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "lsblk (list block devices) muestra claramente unidades, tamaños, particiones y rutas de montaje.",
+      "pista": "Proviene de \"list block\"."
+    },
+    {
+      "id": "mf221-1-11",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué gestor de paquetes es nativo de Arch Linux?",
+      "opciones": [
+        "pacman",
+        "apt",
+        "dnf",
+        "msiexec"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Arch usa pacman; Debian/Ubuntu usan apt y Fedora/RHEL emplean dnf.",
+      "pista": "Comparte nombre con un clásico videojuego arcade."
+    },
+    {
+      "id": "mf221-1-12",
+      "dificultad": "dificil",
+      "enunciado": "¿Por qué es un riesgo instalar software mediante dependencias sin verificar o ejecutando instaladores siempre como administrador?",
+      "opciones": [
+        "Aumenta la superficie de ataque permitiendo modificar archivos críticos del sistema",
+        "Reduce el espacio del disco automáticamente a la mitad",
+        "Desactiva la pantalla del equipo",
+        "Impide usar Bluetooth para siempre"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El principio de mínimo privilegio limita el daño potencial si un instalador o programa resulta malicioso.",
+      "pista": "Conviene conceder permisos elevados solo cuando sea estrictamente necesario."
+    }
+  ]
+}

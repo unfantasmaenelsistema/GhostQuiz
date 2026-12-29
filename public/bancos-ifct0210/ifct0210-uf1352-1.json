@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ifct0210-uf1352-1",
+  "titulo": "UF1352 I · Métricas, Sysinternals y PerfMon",
+  "descripcion": "Monitor de sistema, contadores, Sysinternals, bases de datos, logs web y virtualización.",
+  "color": "#22c55e",
+  "preguntas": [
+    {
+      "id": "uf1352a-001",
+      "dificultad": "facil",
+      "enunciado": "¿Qué suite gratuita de herramientas avanzadas de Microsoft ayuda a diagnosticar procesos, registro y actividad de archivos en Windows?",
+      "opciones": [
+        "Sysinternals",
+        "LibreOffice",
+        "Clonezilla",
+        "Wireshark"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Sysinternals incluye utilidades imprescindibles como Process Explorer, Process Monitor (ProcMon) y Autoruns.",
+      "pista": "Creada originalmente por Mark Russinovich."
+    },
+    {
+      "id": "uf1352a-002",
+      "dificultad": "facil",
+      "enunciado": "En el Monitor de Rendimiento de Windows (PerfMon), ¿qué es un \"contador\"?",
+      "opciones": [
+        "Una métrica específica que se mide dentro de un objeto (por ejemplo, % de tiempo de procesador)",
+        "El número de factura del equipo",
+        "Un antivirus integrado",
+        "Una clave del registro de arranque"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "PerfMon organiza las métricas en Objeto → Contador → Instancia.",
+      "pista": "Representa el dato numérico concreto que queremos graficar."
+    },
+    {
+      "id": "uf1352a-003",
+      "dificultad": "facil",
+      "enunciado": "En el registro (log) de un servidor web HTTP, ¿qué código de estado suele indicar errores internos del servidor que conviene vigilar?",
+      "opciones": [
+        "Códigos 5xx (como 500 o 503)",
+        "Códigos 2xx (como 200)",
+        "Códigos 1xx",
+        "Códigos 304"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Un aumento súbito de respuestas 5xx indica fallos de aplicación, sobrecarga o caída de backend.",
+      "pista": "La familia de errores del lado servidor empieza por 5."
+    },
+    {
+      "id": "uf1352a-004",
+      "dificultad": "facil",
+      "enunciado": "¿Qué utilidad de línea de comandos en Linux muestra en tiempo real CPU, memoria y procesos ordenables?",
+      "opciones": [
+        "top (o htop)",
+        "mkdir",
+        "chown",
+        "mv"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "`top` y `htop` ofrecen una vista interactiva continua del consumo de recursos por proceso.",
+      "pista": "Son solo tres letras (o cuatro si es la versión mejorada)."
+    },
+    {
+      "id": "uf1352a-005",
+      "dificultad": "media",
+      "enunciado": "En PerfMon, ¿qué diferencia hay entre un \"Objeto\", un \"Contador\" y una \"Instancia\"?",
+      "opciones": [
+        "Objeto es la categoría (Disco físico), Contador la métrica (Cola media) e Instancia el ejemplar concreto (0 C:)",
+        "Instancia es el sistema operativo completo",
+        "Son tres nombres distintos para lo mismo",
+        "Solo existen en servidores Linux"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Esta jerarquía permite medir de forma precisa una partición, una interfaz de red o un núcleo concreto.",
+      "pista": "Categoría → métrica → elemento específico."
+    },
+    {
+      "id": "uf1352a-006",
+      "dificultad": "media",
+      "enunciado": "¿Qué herramienta de Sysinternals resulta especialmente útil para capturar en vivo qué archivos y claves del registro intenta abrir un programa que falla?",
+      "opciones": [
+        "Process Monitor (ProcMon)",
+        "RAMMap",
+        "Disk2vhd",
+        "BGInfo"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "ProcMon muestra cada acceso con resultado (p. ej. ACCESS DENIED o NAME NOT FOUND) y permite filtrar por proceso.",
+      "pista": "Combina monitorización de archivos, registro y procesos en tiempo real."
+    },
+    {
+      "id": "uf1352a-007",
+      "dificultad": "media",
+      "enunciado": "Desde el punto de vista del operador, ¿qué síntoma típico en una base de datos explica que las consultas sean lentas aunque la CPU esté baja?",
+      "opciones": [
+        "Bloqueos entre transacciones (locks/deadlocks) o espera intensiva de lectura en disco",
+        "Que la pantalla del operador tenga brillo bajo",
+        "Que falte el cable HDMI",
+        "Que SNMP esté en versión 3"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Los bloqueos de tablas/filas o la falta de índices que provoca escaneos completos en disco disparan la latencia sin saturar la CPU.",
+      "pista": "Una consulta puede estar esperando a que otra libere un recurso."
+    },
+    {
+      "id": "uf1352a-008",
+      "dificultad": "media",
+      "enunciado": "En entornos virtualizados, ¿qué indica un valor alto de \"CPU Ready\" (o steal time `%st` en Linux)?",
+      "opciones": [
+        "Que la máquina virtual quiere ejecutar instrucciones pero espera turno porque el anfitrión físico está saturado",
+        "Que la CPU física está completamente libre",
+        "Que el disco virtual está encriptado",
+        "Que el reloj NTP no responde"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Un exceso de vCPU asignadas o sobrecarga del hipervisor provoca esperas de planificación invisibles desde dentro de la VM sin mirar esa métrica.",
+      "pista": "El hipervisor está \"robando\" tiempo para atender a otras VMs."
+    },
+    {
+      "id": "uf1352a-009",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué utilidad de línea de comandos Linux permite inspeccionar específicamente latencia de disco y porcentaje de utilización de dispositivos de bloque?",
+      "opciones": [
+        "iostat -xz",
+        "chmod -R",
+        "cat /etc/hosts",
+        "ip link"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "`iostat -xz` (paquete `sysstat`) reporta `await`, `%util`, IOPS y tamaños de cola de cada disco.",
+      "pista": "Su nombre une I/O (entrada/salida) y stat (estadísticas)."
+    },
+    {
+      "id": "uf1352a-010",
+      "dificultad": "dificil",
+      "enunciado": "¿Para qué sirven los \"Conjuntos de recopiladores de datos\" (Data Collector Sets) en PerfMon?",
+      "opciones": [
+        "Programar la captura histórica de contadores y disparar alertas al superar umbrales",
+        "Desinstalar drivers obsoletos",
+        "Crear imágenes ISO de Windows",
+        "Cifrar el disco con BitLocker"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Permiten guardar trazas a lo largo de días/semanas para elaborar líneas base e informes comparativos.",
+      "pista": "Son necesarios para no limitarse a mirar el gráfico en vivo."
+    },
+    {
+      "id": "uf1352a-011",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué problema describe el término \"memory leak\" (fuga de memoria) en una aplicación de servidor?",
+      "opciones": [
+        "La aplicación reserva memoria dinámicamente y nunca la libera, creciendo hasta agotar la RAM",
+        "Un cable de red mal crimpado",
+        "Que la memoria caché se borra demasiado rápido",
+        "Un fallo exclusivo de discos SSD"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El gráfico de memoria muestra una tendencia ascendente sostenida (\"diente de sierra\" que no baja del todo) hasta provocar caída o paginación.",
+      "pista": "El consumo sube poco a poco y nunca regresa al nivel inicial."
+    },
+    {
+      "id": "uf1352a-012",
+      "dificultad": "dificil",
+      "enunciado": "Al medir el rendimiento de un sistema con carga real, ¿por qué conviene seleccionar pocos contadores bien elegidos en lugar de activar cientos a la vez?",
+      "opciones": [
+        "Para reducir el impacto (overhead) de la propia medición y facilitar el diagnóstico",
+        "Porque Windows prohíbe medir más de tres contadores",
+        "Porque la red deja de usar IPv4",
+        "Porque los discos pierden formato"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El efecto observador: capturar excesivos datos sin criterio consume CPU/disco y oculta las señales relevantes.",
+      "pista": "Medir demasiado también consume recursos y añade ruido."
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ifct0209-mf0221-2",
+  "titulo": "MF0221 II · Instalación, Ofimática y Diagnóstico",
+  "descripcion": "Arquitectura de apps, instalación silenciosa, licencias, ofimática, HWiNFO, MemTest86 y CrystalDiskInfo.",
+  "color": "#38bdf8",
+  "preguntas": [
+    {
+      "id": "mf221-2-01",
+      "dificultad": "facil",
+      "enunciado": "¿Qué significa EULA durante la instalación de un programa?",
+      "opciones": [
+        "Acuerdo de licencia de usuario final",
+        "Error de unidad lógica avanzada",
+        "Estándar de usuario local activo",
+        "Actualización de línea automática"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "EULA (End-User License Agreement) detalla condiciones de uso, límites y derechos del software.",
+      "pista": "Es el contrato que se acepta antes de continuar la instalación."
+    },
+    {
+      "id": "mf221-2-02",
+      "dificultad": "facil",
+      "enunciado": "¿Qué herramienta de diagnóstico permite comprobar la salud SMART y temperatura de discos HDD/SSD?",
+      "opciones": [
+        "CrystalDiskInfo",
+        "LibreOffice Calc",
+        "Wireshark",
+        "Nmap"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "CrystalDiskInfo lee los parámetros SMART del disco e informa de sectores reasignados o desgaste.",
+      "pista": "Su nombre incluye la palabra \"Disk\"."
+    },
+    {
+      "id": "mf221-2-03",
+      "dificultad": "facil",
+      "enunciado": "¿Qué programa se utiliza específicamente para realizar pruebas intensivas de errores en la memoria RAM?",
+      "opciones": [
+        "MemTest86",
+        "Paint",
+        "FileVault",
+        "Time Machine"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "MemTest86 arranca desde USB y ejecuta patrones de lectura/escritura para detectar fallos de RAM.",
+      "pista": "Se ejecuta habitualmente fuera del sistema operativo."
+    },
+    {
+      "id": "mf221-2-04",
+      "dificultad": "facil",
+      "enunciado": "¿Cuál de las siguientes suites ofimáticas es libre y de código abierto?",
+      "opciones": [
+        "LibreOffice",
+        "Microsoft 365",
+        "Adobe Creative Cloud",
+        "AutoCAD"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "LibreOffice es una suite gratuita y open source compatible con estándares OpenDocument (.odt, .ods).",
+      "pista": "Multiplataforma en Windows, Linux y macOS."
+    },
+    {
+      "id": "mf221-2-05",
+      "dificultad": "media",
+      "enunciado": "¿Qué es una instalación silenciosa (desatendida) de una aplicación?",
+      "opciones": [
+        "Instalación sin intervención manual ni ventanas interactivas, útil en despliegues masivos",
+        "Instalación sin tarjeta de sonido",
+        "Instalación que borra los archivos del usuario",
+        "Instalación realizada sin cable de red ni almacenamiento"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Los parámetros como /S o /quiet permiten desplegar el mismo programa automáticamente en decenas de PC.",
+      "pista": "Muy habitual para administradores de aula o empresa."
+    },
+    {
+      "id": "mf221-2-06",
+      "dificultad": "media",
+      "enunciado": "¿Qué herramienta ofrece sensores detallados en tiempo real de temperaturas, voltajes y velocidades de ventilador?",
+      "opciones": [
+        "HWiNFO",
+        "Notepad",
+        "traceroute",
+        "chmod"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "HWiNFO monitoriza componentes, voltajes, consumos y alertas térmicas de CPU, GPU y discos.",
+      "pista": "Su nombre abrevia \"Hardware Information\"."
+    },
+    {
+      "id": "mf221-2-07",
+      "dificultad": "media",
+      "enunciado": "En una aplicación informática, ¿qué capa se encarga de presentar los controles y pantallas al usuario?",
+      "opciones": [
+        "Interfaz de usuario (UI)",
+        "Base de datos",
+        "Middleware",
+        "Kernel"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "La UI constituye la parte visible con la que interactúa la persona; la lógica de negocio y datos operan detrás.",
+      "pista": "Sus siglas en inglés son UI."
+    },
+    {
+      "id": "mf221-2-08",
+      "dificultad": "media",
+      "enunciado": "¿Qué diferencia existe entre Microsoft 365 y Google Workspace como suites ofimáticas?",
+      "opciones": [
+        "Ambas ofrecen colaboración en la nube, aunque Microsoft 365 incluye apps completas de escritorio tradicionales",
+        "Google Workspace solo funciona sin Internet",
+        "Microsoft 365 no tiene procesador de texto",
+        "Ninguna permite compartir documentos"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Google Workspace nació centrada en web; Microsoft 365 combina apps locales de escritorio con la nube.",
+      "pista": "Piensa en Word/Excel de escritorio frente a Docs/Sheets en navegador."
+    },
+    {
+      "id": "mf221-2-09",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué parámetro se utiliza comúnmente con msiexec para instalar un paquete .msi sin interfaz gráfica?",
+      "opciones": [
+        "/qn",
+        "/help",
+        "/format",
+        "/ping"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El modificador /qn (quiet, no UI) ejecuta la instalación silenciosa en paquetes Windows Installer (.msi).",
+      "pista": "Combina la \"q\" de quiet con la \"n\" de none."
+    },
+    {
+      "id": "mf221-2-10",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué función cumple el componente \"middleware\" en una arquitectura de software moderna?",
+      "opciones": [
+        "Conectar e intermediar la comunicación entre distintas aplicaciones o servicios",
+        "Sustituir la memoria física DDR5",
+        "Formatear discos externos",
+        "Desfragmentar particiones FAT32"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El middleware actúa como puente de mensajería, autenticación o transformación de datos entre capas.",
+      "pista": "Su nombre indica literalmente que está \"en medio\"."
+    },
+    {
+      "id": "mf221-2-11",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué herramienta realiza pruebas de estrés simultáneas de CPU, RAM, GPU y discos para detectar inestabilidad bajo carga?",
+      "opciones": [
+        "BurnInTest",
+        "lsusb",
+        "ipconfig",
+        "mkdir"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "BurnInTest somete a todos los subsistemas a carga sostenida para verificar fiabilidad térmica y eléctrica.",
+      "pista": "Su nombre alude a \"quemar/probar a fondo\" el equipo."
+    },
+    {
+      "id": "mf221-2-12",
+      "dificultad": "dificil",
+      "enunciado": "En una metodología ordenada de resolución de problemas, ¿qué se hace inmediatamente después de reproducir el fallo y revisar los logs?",
+      "opciones": [
+        "Diagnosticar la causa raíz antes de aplicar soluciones",
+        "Reinstalar todo el sistema operativo inmediatamente",
+        "Desconectar el monitor sin anotar nada",
+        "Ignorar los mensajes de error"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Analizar evidencias y determinar la causa raíz evita aplicar parches aleatorios o empeorar la incidencia.",
+      "pista": "Hay que entender el \"por qué\" antes de tocar la configuración."
+    }
+  ]
+}

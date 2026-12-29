@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ifct0209-uf0853-2",
+  "titulo": "UF0853 II · Protección y Mantenimiento",
+  "descripcion": "Impresión, dispositivos, cifrado, desfragmentado, copias 3-2-1 y liberación de espacio.",
+  "color": "#10b981",
+  "preguntas": [
+    {
+      "id": "uf853-2-01",
+      "dificultad": "facil",
+      "enunciado": "En la regla de copias de seguridad 3-2-1, ¿qué significa el \"1\"?",
+      "opciones": [
+        "Guardar al menos 1 copia fuera del sitio (en la nube o ubicación distinta)",
+        "Hacer solo 1 copia al año",
+        "Usar únicamente 1 disco duro viejo",
+        "Comprimir todo en 1 archivo sin clave"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "La regla 3-2-1 recomienda 3 copias de los datos, en 2 medios distintos, y 1 de ellas externa (off-site).",
+      "pista": "Protege frente a incendios, robos o desastres en la misma oficina."
+    },
+    {
+      "id": "uf853-2-02",
+      "dificultad": "facil",
+      "enunciado": "¿Qué herramienta de Windows sirve para ver dispositivos y actualizar controladores (drivers)?",
+      "opciones": [
+        "Administrador de dispositivos",
+        "Bloc de notas",
+        "Paint",
+        "Reproductor multimedia"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El Administrador de dispositivos (devmgmt.msc) permite habilitar, deshabilitar y actualizar controladores.",
+      "pista": "Muestra alertas con un triángulo amarillo cuando falta un driver."
+    },
+    {
+      "id": "uf853-2-03",
+      "dificultad": "facil",
+      "enunciado": "¿Qué tipo de disco NO debe desfragmentarse tradicionalmente porque desgasta celdas sin mejorar velocidad?",
+      "opciones": [
+        "SSD (estado sólido)",
+        "HDD mecánico SATA",
+        "HDD externo 5400 rpm",
+        "HDD SAS mecánico"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Los SSD tienen acceso aleatorio instantáneo y ciclos de escritura limitados; utilizan TRIM en lugar de desfragmentado.",
+      "pista": "No posee cabezales móviles ni platos giratorios."
+    },
+    {
+      "id": "uf853-2-04",
+      "dificultad": "facil",
+      "enunciado": "¿Qué herramienta nativa de copias de seguridad integra macOS?",
+      "opciones": [
+        "Time Machine",
+        "BitLocker",
+        "LUKS",
+        "CUPS"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Time Machine realiza copias automáticas por horas, días y semanas en un volumen externo.",
+      "pista": "Su nombre sugiere viajar atrás en el tiempo para recuperar archivos."
+    },
+    {
+      "id": "uf853-2-05",
+      "dificultad": "media",
+      "enunciado": "¿Qué herramienta de cifrado de disco completo es nativa de Linux?",
+      "opciones": [
+        "BitLocker",
+        "FileVault",
+        "LUKS",
+        "Defrag"
+      ],
+      "indiceCorrecta": 2,
+      "explicacion": "LUKS es el estándar de cifrado de volúmenes en Linux; Windows usa BitLocker y macOS usa FileVault.",
+      "pista": "Siglas de Linux Unified Key Setup."
+    },
+    {
+      "id": "uf853-2-06",
+      "dificultad": "media",
+      "enunciado": "¿Qué sistema de impresión de código abierto gestiona colas y controladores en Linux y macOS?",
+      "opciones": [
+        "CUPS",
+        "NTP",
+        "RAID",
+        "BIOS"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "CUPS (Common UNIX Printing System) administra impresoras locales y de red mediante interfaz web y comandos.",
+      "pista": "Escucha habitualmente en el puerto 631."
+    },
+    {
+      "id": "uf853-2-07",
+      "dificultad": "media",
+      "enunciado": "¿Qué diferencia principal existe entre autenticación y autorización?",
+      "opciones": [
+        "Autenticación verifica quién eres; autorización define a qué puedes acceder",
+        "Son exactamente lo mismo",
+        "Autorización siempre requiere huella dactilar",
+        "Autenticación solo aplica a impresoras"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Primero se valida la identidad (autenticación) y después se comprueban permisos y roles (autorización).",
+      "pista": "Iniciar sesión es autenticarse; tener permiso de lectura/escritura es estar autorizado."
+    },
+    {
+      "id": "uf853-2-08",
+      "dificultad": "media",
+      "enunciado": "¿Qué ventaja aporta desfragmentar un disco duro mecánico (HDD)?",
+      "opciones": [
+        "Reúne fragmentos de archivos en sectores contiguos reduciendo el tiempo de búsqueda",
+        "Aumenta la memoria RAM del equipo",
+        "Instala parches de seguridad del navegador",
+        "Duplica la capacidad física del disco"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Al colocar las partes de cada archivo juntas, el cabezal del HDD recorre menos distancia al leer.",
+      "pista": "Solo resulta útil en discos con partes móviles."
+    },
+    {
+      "id": "uf853-2-09",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué relación correcta asocia cada sistema operativo con su sistema nativo de cifrado de volumen?",
+      "opciones": [
+        "Windows: BitLocker · macOS: FileVault · Linux: LUKS",
+        "Windows: LUKS · macOS: BitLocker · Linux: FileVault",
+        "Windows: FileVault · macOS: CUPS · Linux: NTFS",
+        "Windows: NTFS · macOS: EXT4 · Linux: APFS"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "BitLocker protege Windows, FileVault protege macOS y LUKS es el estándar de cifrado en Linux.",
+      "pista": "La B de BitLocker es de Windows y \"Vault\" es característico de Apple."
+    },
+    {
+      "id": "uf853-2-10",
+      "dificultad": "dificil",
+      "enunciado": "Si una cola de impresión en red queda bloqueada con un documento corrupto, ¿qué acción es la más adecuada?",
+      "opciones": [
+        "Formatear el servidor de archivos",
+        "Cancelar el trabajo atascado y reiniciar el servicio de cola de impresión",
+        "Desactivar el cortafuegos permanentemente",
+        "Desfragmentar el router"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "Detener o reiniciar el servicio Spooler (Windows) o CUPS (Linux/macOS) y vaciar la cola desbloquea la impresión.",
+      "pista": "El servicio en cola gestiona los trabajos pendientes en memoria o disco."
+    },
+    {
+      "id": "uf853-2-11",
+      "dificultad": "dificil",
+      "enunciado": "¿Por qué es importante ejecutar la verificación periódica de integridad de las copias de seguridad?",
+      "opciones": [
+        "Para asegurar que realmente se pueden restaurar sin corrupción cuando ocurra un incidente",
+        "Para ocupar más espacio en disco",
+        "Para borrar la copia más reciente",
+        "Para acelerar el encendido de la pantalla"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Una copia no probada puede estar incompleta o dañada; validar restauraciones periódicamente garantiza fiabilidad.",
+      "pista": "No basta con ver el mensaje \"copia completada\"."
+    },
+    {
+      "id": "uf853-2-12",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué comando abre directamente el Administrador de dispositivos desde Ejecutar (Win+R) en Windows?",
+      "opciones": [
+        "devmgmt.msc",
+        "calc.exe",
+        "diskpart",
+        "ipconfig"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "devmgmt.msc lanza la consola MMC del Administrador de dispositivos.",
+      "pista": "Combina \"dev\" (device) y \"mgmt\" (management)."
+    }
+  ]
+}

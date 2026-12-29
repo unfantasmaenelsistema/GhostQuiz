@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ifct0210-uf1349-2",
+  "titulo": "UF1349 II · Fungibles, Residuos y Matriciales",
+  "descripcion": "Material fungible, RD/LER/CLP/FDS, reciclaje e impresoras matriciales.",
+  "color": "#2dd4bf",
+  "preguntas": [
+    {
+      "id": "uf1349b-001",
+      "dificultad": "facil",
+      "enunciado": "¿Cuál de estos artículos se considera material fungible de un sistema informático?",
+      "opciones": [
+        "Cartucho de tóner o cinta entintada",
+        "Placa base del servidor",
+        "Procesador Xeon",
+        "Chasis del rack"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El material fungible se consume o desgasta con el uso habitual y debe reponerse periódicamente.",
+      "pista": "Es algo que se agota tras imprimir o usar el equipo."
+    },
+    {
+      "id": "uf1349b-002",
+      "dificultad": "facil",
+      "enunciado": "En una impresora matricial, ¿qué componente golpea la cinta entintada para formar los caracteres sobre el papel?",
+      "opciones": [
+        "El cabezal de impresión con agujas",
+        "El fusor térmico",
+        "El tambor láser",
+        "La fuente conmutada"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Las impresoras matriciales son de impacto: las agujas del cabezal golpean la cinta contra el papel.",
+      "pista": "Funciona mediante pequeños impactos mecánicos."
+    },
+    {
+      "id": "uf1349b-003",
+      "dificultad": "facil",
+      "enunciado": "¿Para qué sirve la cinta entintada en una impresora matricial?",
+      "opciones": [
+        "Aportar la tinta que el cabezal transfiere por impacto al papel",
+        "Refrigerar el eje guía del carro",
+        "Arrastrar el papel continuo por los agujeros",
+        "Limpiar el polvo de la placa base"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Al golpear la cinta entre el cabezal y el papel queda impreso el punto o carácter.",
+      "pista": "Es el equivalente al cartucho de tinta o tóner."
+    },
+    {
+      "id": "uf1349b-004",
+      "dificultad": "facil",
+      "enunciado": "¿Cuál es el documento que recoge los riesgos químicos, manipulación segura y primeros auxilios de un producto fungible peligroso?",
+      "opciones": [
+        "Ficha de Datos de Seguridad (FDS)",
+        "Manual de la BIOS",
+        "Factura de compra",
+        "Certificado SSL"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Las FDS (SDS en inglés) detallan peligros, EPI recomendados, almacenamiento y actuación ante accidentes o vertidos.",
+      "pista": "Sus siglas son FDS."
+    },
+    {
+      "id": "uf1349b-005",
+      "dificultad": "media",
+      "enunciado": "¿Qué regula el Reglamento europeo CLP en relación con envases de productos químicos y fungibles peligrosos?",
+      "opciones": [
+        "Clasificación, etiquetado y envasado mediante pictogramas de peligro",
+        "Velocidad mínima de impresión por minuto",
+        "Garantía comercial de las placas base",
+        "Formato de las copias de seguridad incrementales"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "CLP establece los rombos de borde rojo con pictogramas, palabras de advertencia e indicaciones H y P.",
+      "pista": "Classification, Labelling and Packaging."
+    },
+    {
+      "id": "uf1349b-006",
+      "dificultad": "media",
+      "enunciado": "¿Qué función tiene el tractor de arrastre en una impresora matricial?",
+      "opciones": [
+        "Avanzar el papel continuo perforado de forma precisa y alineada",
+        "Secar la tinta mediante calor",
+        "Sustituir la cinta automáticamente",
+        "Medir el grosor de las tarjetas plásticas"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Los pines del tractor encajan en las perforaciones laterales del papel continuo (papel fanfold) evitando atascos.",
+      "pista": "Sujeta las perforaciones de los laterales del papel continuo."
+    },
+    {
+      "id": "uf1349b-007",
+      "dificultad": "media",
+      "enunciado": "¿Para qué se ajusta la palanca de grosor en una impresora matricial?",
+      "opciones": [
+        "Adaptar la distancia del cabezal al papel según el número de copias autocopiativas",
+        "Cambiar el idioma del panel de control",
+        "Aumentar la memoria RAM de la impresora",
+        "Activar la conexión Ethernet"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "En formularios multicopia se separa ligeramente el cabezal para evitar manchas y desgaste prematuro.",
+      "pista": "Evita atascos o manchas al pasar de una hoja simple a formularios de varias copias."
+    },
+    {
+      "id": "uf1349b-008",
+      "dificultad": "media",
+      "enunciado": "¿Qué es la Lista Europea de Residuos (LER)?",
+      "opciones": [
+        "Un catálogo armonizado de códigos de 6 dígitos para identificar y clasificar cada residuo",
+        "Una norma de direccionamiento IPv6",
+        "Un listado de licencias de software libre",
+        "Un protocolo de inventario IPMI"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "La LER asigna códigos numéricos (marcando con asterisco los residuos peligrosos) para su gestión y trazabilidad.",
+      "pista": "Cada residuo tiene un código de seis cifras, con asterisco si es peligroso."
+    },
+    {
+      "id": "uf1349b-009",
+      "dificultad": "dificil",
+      "enunciado": "En la normativa de residuos en España (heredera del RD 833/1988 y legislación vigente), ¿qué obligación básica tiene una empresa con residuos peligrosos como tóneres contaminados o baterías?",
+      "opciones": [
+        "Entregarlos a un gestor autorizado manteniendo el registro y trazabilidad",
+        "Depositarlos en el contenedor urbano general si caben en la bolsa",
+        "Quemarlos en un patio ventilado",
+        "Guardarlos sin etiquetar en el suelo técnico del CPD"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Los residuos peligrosos deben almacenarse segregados y etiquetados, y entregarse exclusivamente a gestores autorizados con documentación de traslado.",
+      "pista": "Nunca pueden ir a la basura convencional; exigen gestor autorizado."
+    },
+    {
+      "id": "uf1349b-010",
+      "dificultad": "dificil",
+      "enunciado": "Antes de manipular o sustituir el cabezal o la cinta de una impresora matricial, ¿qué precaución de seguridad es fundamental?",
+      "opciones": [
+        "Apagarla, desenchufarla y esperar a que el cabezal se enfríe si acaba de imprimir",
+        "Rociar agua sobre los engranajes para lubricarlos",
+        "Mantener el carro en movimiento para alinear los pines",
+        "Desconectar solo el cable USB manteniendo la red eléctrica"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El cabezal matricial alcanza altas temperaturas durante tiradas largas y el carro puede provocar atrapamientos si sigue alimentado.",
+      "pista": "Riesgo de quemadura y de movimiento mecánico del carro."
+    },
+    {
+      "id": "uf1349b-011",
+      "dificultad": "dificil",
+      "enunciado": "En el etiquetado CLP, ¿qué indica el asterisco (*) en un código de la Lista Europea de Residuos (LER)?",
+      "opciones": [
+        "Que se trata de un residuo peligroso",
+        "Que es apto para compostaje",
+        "Que es reutilizable sin tratamiento",
+        "Que procede de papel reciclado"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Los códigos LER terminados en asterisco designan residuos peligrosos sometidos a controles más estrictos.",
+      "pista": "Es una marca de alerta sobre peligrosidad."
+    },
+    {
+      "id": "uf1349b-012",
+      "dificultad": "dificil",
+      "enunciado": "Al diagnosticar impresión incompleta en líneas horizontales en una impresora matricial, ¿cuál es la causa más probable?",
+      "opciones": [
+        "Aguja rota o bloqueada en el cabezal de impresión",
+        "Fallo en el protocolo SNMP",
+        "Exceso de memoria swap en el servidor",
+        "Certificado de red caducado"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Una banda blanca horizontal continua en cada línea suele delatar una aguja defectuosa o un contacto fallido del cabezal.",
+      "pista": "Un solo punto faltante en todas las filas apunta al mecanismo de impacto."
+    }
+  ]
+}

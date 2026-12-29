@@ -1,0 +1,6 @@
+{
+  "name": "PistaQuiz",
+  "description": "Juego multijugador P2P tipo Kahoot de carreras de preguntas en tiempo real, 100% cliente con PeerJS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

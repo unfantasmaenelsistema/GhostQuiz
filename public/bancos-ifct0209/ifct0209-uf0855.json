@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ifct0209-uf0855",
+  "titulo": "UF0855 · Incidencias y Diagnóstico LAN",
+  "descripcion": "Ping, traceroute, Wireshark, iperf, nmap, SNMP, comprobadores de cable y gestión.",
+  "color": "#ef4444",
+  "preguntas": [
+    {
+      "id": "uf855-01",
+      "dificultad": "facil",
+      "enunciado": "¿Qué herramienta clásica comprueba si un equipo remoto responde y mide el tiempo de ida y vuelta?",
+      "opciones": [
+        "ping",
+        "mkdir",
+        "chmod",
+        "defrag"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "ping utiliza paquetes ICMP para validar conectividad básica, latencia y pérdida de paquetes.",
+      "pista": "Es la primera prueba lógica de red en casi cualquier incidencia."
+    },
+    {
+      "id": "uf855-02",
+      "dificultad": "facil",
+      "enunciado": "¿Qué comando muestra los saltos (routers) que atraviesan los paquetes hasta llegar a un destino?",
+      "opciones": [
+        "traceroute / tracert",
+        "lsblk",
+        "lsusb",
+        "chown"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "traceroute (Linux/macOS) y tracert (Windows) trazan el camino IP router a router hasta el destino.",
+      "pista": "En Windows se abrevia sin vocales."
+    },
+    {
+      "id": "uf855-03",
+      "dificultad": "facil",
+      "enunciado": "¿Qué programa gráfico es el estándar para capturar y analizar paquetes de red en detalle?",
+      "opciones": [
+        "Wireshark",
+        "LibreOffice Writer",
+        "CrystalDiskInfo",
+        "Paint"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Wireshark inspecciona el tráfico trama a trama decodificando cientos de protocolos.",
+      "pista": "Su logotipo es una aleta de tiburón."
+    },
+    {
+      "id": "uf855-04",
+      "dificultad": "facil",
+      "enunciado": "¿Qué herramienta es la más adecuada para acceder remotamente por consola de forma cifrada a un switch o servidor?",
+      "opciones": [
+        "SSH",
+        "Telnet",
+        "HTTP plano",
+        "Ping"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "SSH (puerto 22) cifra toda la sesión, a diferencia de Telnet que envía credenciales en texto plano.",
+      "pista": "Sus siglas significan Secure Shell."
+    },
+    {
+      "id": "uf855-05",
+      "dificultad": "media",
+      "enunciado": "¿Qué utilidad mide el ancho de banda real (rendimiento TCP/UDP) entre dos equipos de una red?",
+      "opciones": [
+        "iperf",
+        "cp",
+        "arp",
+        "mkdir"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "iperf genera tráfico controlado entre un servidor y un cliente para medir Mbps/Gbps reales.",
+      "pista": "Su nombre combina \"IP\" y \"performance\"."
+    },
+    {
+      "id": "uf855-06",
+      "dificultad": "media",
+      "enunciado": "¿Qué herramienta combina en tiempo real las funciones de ping y traceroute?",
+      "opciones": [
+        "MTR",
+        "chmod",
+        "ls",
+        "FileVault"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "MTR (My Traceroute) actualiza continuamente la pérdida y latencia en cada salto de la ruta.",
+      "pista": "Sus siglas significan My Traceroute."
+    },
+    {
+      "id": "uf855-07",
+      "dificultad": "media",
+      "enunciado": "¿Qué protocolo se emplea para monitorizar el estado y rendimiento de switches, routers y servidores en una red?",
+      "opciones": [
+        "SNMP",
+        "FTP",
+        "SMTP",
+        "POP3"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "SNMP (Simple Network Management Protocol) recoge métricas y alertas desde los dispositivos gestionados.",
+      "pista": "Siglas de Simple Network Management Protocol."
+    },
+    {
+      "id": "uf855-08",
+      "dificultad": "media",
+      "enunciado": "¿Qué herramienta se utiliza para descubrir equipos activos y puertos abiertos en una red local (auditoría autorizada)?",
+      "opciones": [
+        "nmap",
+        "defrag",
+        "Time Machine",
+        "CUPS"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "nmap (Network Mapper) identifica hosts, puertos abiertos y servicios activos.",
+      "pista": "Solo debe ejecutarse en redes propias o con autorización."
+    },
+    {
+      "id": "uf855-09",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué instrumento permite localizar la distancia exacta a un corte o fallo en un cable de cobre?",
+      "opciones": [
+        "TDR (Reflectómetro en el dominio del tiempo)",
+        "Ping",
+        "DNS",
+        "Switch L2"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El TDR envía un pulso eléctrico y mide el tiempo de reflexión para estimar la distancia al fallo.",
+      "pista": "Para fibra óptica se utiliza su equivalente OTDR."
+    },
+    {
+      "id": "uf855-10",
+      "dificultad": "dificil",
+      "enunciado": "En un enlace de fibra óptica, ¿qué equipo mide atenuaciones, empalmes y distancia a roturas?",
+      "opciones": [
+        "OTDR",
+        "Netcat",
+        "Netstat",
+        "Angry IP Scanner"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "OTDR (Optical Time Domain Reflectometer) analiza pulsos de luz reflejados en la fibra.",
+      "pista": "Añade la \"O\" de óptico a las siglas TDR."
+    },
+    {
+      "id": "uf855-11",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué comando permite comprobar conexiones activas, puertos en escucha y tabla de enrutamiento desde consola?",
+      "opciones": [
+        "netstat",
+        "mkdir",
+        "cat",
+        "lscpu"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "netstat (o ss en Linux moderno) muestra sockets abiertos, puertos escuchando y estadísticas de red.",
+      "pista": "Une \"network\" y \"statistics\"."
+    },
+    {
+      "id": "uf855-12",
+      "dificultad": "dificil",
+      "enunciado": "Según buenas prácticas de gestión de incidencias, ¿qué paso va inmediatamente después de implementar la solución?",
+      "opciones": [
+        "Pruebas y verificación antes de documentar y cerrar la incidencia",
+        "Apagar el servidor de monitorización",
+        "Borrar los registros (logs) del incidente",
+        "Cambiar las contraseñas de todos los clientes sin avisar"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Primero se verifica que el servicio funciona correctamente; después se documenta causa raíz y cierre.",
+      "pista": "Nunca des por cerrada una avería sin probarla."
+    }
+  ]
+}

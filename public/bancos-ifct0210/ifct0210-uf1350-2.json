@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ifct0210-uf1350-2",
+  "titulo": "UF1350 II · IPMI, Infraestructura e ITIL",
+  "descripcion": "IPMI fuera de banda, SAI/PDU, swap/JVM, alarmas, ITIL y Centro de Servicio al Usuario.",
+  "color": "#60a5fa",
+  "preguntas": [
+    {
+      "id": "uf1350b-001",
+      "dificultad": "facil",
+      "enunciado": "¿Qué permite la gestión \"fuera de banda\" (como IPMI, iLO o iDRAC) en un servidor?",
+      "opciones": [
+        "Encender, apagar, consultar sensores y abrir consola remota aunque el sistema operativo esté caído",
+        "Crear usuarios en la aplicación ofimática",
+        "Aumentar el tamaño de los discos SSD",
+        "Instalar certificados de navegación web"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El controlador BMC opera con alimentación en espera y red dedicada, independientemente del SO.",
+      "pista": "Funciona incluso si el servidor no ha arrancado el sistema operativo."
+    },
+    {
+      "id": "uf1350b-002",
+      "dificultad": "facil",
+      "enunciado": "¿Qué dispositivo del rack permite distribuir energía eléctrica a los equipos y, en modelos inteligentes, monitorizar el consumo por toma?",
+      "opciones": [
+        "PDU (Power Distribution Unit)",
+        "Patch panel",
+        "Switch de acceso",
+        "KVM pasivo"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Una PDU gestionable reporta amperaje, voltaje y potencia, y permite reiniciar tomas remotamente.",
+      "pista": "Es la \"regleta profesional inteligente\" del armario rack."
+    },
+    {
+      "id": "uf1350b-003",
+      "dificultad": "facil",
+      "enunciado": "En el Centro de Servicio al Usuario (Service Desk), ¿qué nivel de soporte suele ser el primer punto de contacto para registrar incidencias básicas?",
+      "opciones": [
+        "Nivel 1 (N1)",
+        "Nivel 3 (N3)",
+        "Nivel de fabricante únicamente",
+        "Departamento financiero"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El N1 atiende llamadas/tickets, clasifica, aplica soluciones conocidas y escala si no puede resolver.",
+      "pista": "Es la primera línea de atención."
+    },
+    {
+      "id": "uf1350b-004",
+      "dificultad": "facil",
+      "enunciado": "¿Qué indica la diferencia entre un evento normal y una alerta en monitorización?",
+      "opciones": [
+        "Una alerta requiere atención porque supera un umbral o señala un fallo relevante",
+        "Una alerta siempre significa que todo funciona bien",
+        "Un evento nunca se registra en el historial",
+        "No existe ninguna diferencia operativa"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Los eventos son hechos registrados; las alertas notifican desviaciones que demandan acción o revisión.",
+      "pista": "Solo los sucesos relevantes disparan aviso al operador."
+    },
+    {
+      "id": "uf1350b-005",
+      "dificultad": "media",
+      "enunciado": "En IPMI, ¿qué registro almacena el historial de fallos de hardware, alertas térmicas y eventos de alimentación del servidor?",
+      "opciones": [
+        "SEL (System Event Log)",
+        "DNS Cache",
+        "Tabla ARP",
+        "Registro HTTP"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El SEL persiste en el BMC incluso cuando el servidor pierde el sistema operativo o se apaga.",
+      "pista": "Sus siglas significan System Event Log."
+    },
+    {
+      "id": "uf1350b-006",
+      "dificultad": "media",
+      "enunciado": "En IPMI, ¿a qué se refiere el inventario FRU (Field Replaceable Unit)?",
+      "opciones": [
+        "Datos identificativos de componentes sustituibles en campo (número de serie, fabricante, modelo)",
+        "Lista de usuarios conectados por SSH",
+        "Configuración de reglas de firewall",
+        "Estado de las copias de seguridad"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Permite consultar números de serie y piezas de repuesto (fuentes, placa, módulos) sin abrir el chasis.",
+      "pista": "Son las piezas que un técnico puede reemplazar directamente en el CPD."
+    },
+    {
+      "id": "uf1350b-007",
+      "dificultad": "media",
+      "enunciado": "En ITIL, ¿cuál es la diferencia esencial entre gestión de incidencias y gestión de problemas?",
+      "opciones": [
+        "Incidencias busca restaurar el servicio rápido; problemas investiga la causa raíz para evitar recurrencias",
+        "Incidencias solo afecta a hardware y problemas solo a redes",
+        "Problemas cierra los tickets sin investigar",
+        "No están relacionadas entre sí"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "La gestión de incidencias minimiza el impacto inmediato; la de problemas documenta errores conocidos y soluciona la raíz.",
+      "pista": "Una apaga el fuego rápido y la otra investiga por qué se inició."
+    },
+    {
+      "id": "uf1350b-008",
+      "dificultad": "media",
+      "enunciado": "¿Qué efecto puede provocar un tamaño de memoria heap excesivamente grande o mal ajustado en una máquina virtual Java (JVM)?",
+      "opciones": [
+        "Pausas largas del recolector de basura (GC) o errores OutOfMemoryError si se queda corta",
+        "Daño físico en el cableado estructurado",
+        "Desactivación automática del SAI",
+        "Pérdida del inventario FRU"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Un ajuste equilibrado de heap evita tanto caídas por falta de memoria como latencias severas por ciclos largos de GC.",
+      "pista": "Afecta directamente a la recolección de basura (Garbage Collector)."
+    },
+    {
+      "id": "uf1350b-009",
+      "dificultad": "dificil",
+      "enunciado": "¿Cuál es la diferencia operativa entre un sistema de alarmas pasivas y uno de alarmas activas en un CPD?",
+      "opciones": [
+        "Las activas notifican proactivamente al ocurrir el fallo; las pasivas solo muestran el estado cuando alguien las consulta",
+        "Las activas únicamente se usan en impresoras matriciales",
+        "Las pasivas apagan el servidor automáticamente",
+        "Las activas no generan registros históricos"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Las alarmas activas envían avisos (email, SMS, trap, panel crítico) en tiempo real para reducir el MTTR.",
+      "pista": "Una te avisa activamente; la otra espera a que mires la pantalla."
+    },
+    {
+      "id": "uf1350b-010",
+      "dificultad": "dificil",
+      "enunciado": "Al monitorizar un servidor Linux, ¿qué síntoma del uso de swap indica un problema real de rendimiento (\"thrashing\")?",
+      "opciones": [
+        "Constante entrada y salida de páginas entre RAM y disco (si/so elevados) con alta latencia",
+        "Tener 10 % del swap ocupado sin tráfico de disco",
+        "Tener la CPU en reposo al 2 %",
+        "Un único pico de red al hacer una copia"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "La ocupación estática de swap puede ser normal; la paginación continua degrada drásticamente el sistema.",
+      "pista": "Lo peligroso es el intercambio constante (swap-in/swap-out), no solo el % usado."
+    },
+    {
+      "id": "uf1350b-011",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué práctica de ITIL centraliza artículos de solución rápida, errores conocidos (KEDB) y procedimientos para reducir el tiempo de resolución?",
+      "opciones": [
+        "Gestión del conocimiento",
+        "Gestión de instalaciones",
+        "Gestión financiera",
+        "Gestión de contratos de obra"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Una base de conocimiento actualizada permite al N1 resolver incidencias recurrentes sin escalar.",
+      "pista": "Permite compartir lo aprendido entre todo el equipo de soporte."
+    },
+    {
+      "id": "uf1350b-012",
+      "dificultad": "dificil",
+      "enunciado": "Cuando una incidencia supera las capacidades de N1 y N2 por tratarse de un fallo de diseño o un bug crítico del software del fabricante, ¿qué ocurre habitualmente?",
+      "opciones": [
+        "Se escala a Nivel 3 (especialistas / ingeniería / proveedor externo)",
+        "Se cierra automáticamente sin solución",
+        "Se reinicia la PDU del rack entero",
+        "Se borra la base de conocimiento"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El soporte N3 reúne a ingenieros sénior y soporte del fabricante para resolver causas complejas.",
+      "pista": "Es el último escalón técnico."
+    }
+  ]
+}

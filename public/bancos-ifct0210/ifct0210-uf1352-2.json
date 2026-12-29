@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ifct0210-uf1352-2",
+  "titulo": "UF1352 II · Observabilidad y Operaciones",
+  "descripcion": "Señales de oro, métricas/logs/trazas, arquitectura SCOM, Management Packs y overrides.",
+  "color": "#4ade80",
+  "preguntas": [
+    {
+      "id": "uf1352b-001",
+      "dificultad": "facil",
+      "enunciado": "¿Cuáles son los tres pilares clásicos de la observabilidad?",
+      "opciones": [
+        "Métricas, registros (logs) y trazas (traces)",
+        "Teclado, ratón y monitor",
+        "DNS, DHCP y HTTP",
+        "CPU, RAM y SAI"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Las métricas indican qué ocurre, los logs cuentan el detalle del evento y las trazas siguen una petición entre servicios.",
+      "pista": "Permiten entender el estado interno de un sistema complejo."
+    },
+    {
+      "id": "uf1352b-002",
+      "dificultad": "facil",
+      "enunciado": "Dentro de las cuatro \"señales de oro\" de monitorización, ¿cuál mide el tiempo que tarda en responder una petición?",
+      "opciones": [
+        "Latencia",
+        "Tráfico",
+        "Errores",
+        "Saturación"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Las cuatro señales de oro (SRE) son: Latencia, Tráfico, Errores y Saturación.",
+      "pista": "Se mide normalmente en milisegundos."
+    },
+    {
+      "id": "uf1352b-003",
+      "dificultad": "facil",
+      "enunciado": "En una plataforma de gestión de operaciones (tipo SCOM), ¿qué componente se instala en los servidores vigilados para recolectar datos?",
+      "opciones": [
+        "Agente",
+        "Impresora matricial",
+        "Patch panel",
+        "Router doméstico"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Los agentes ejecutan reglas y monitores localmente y reportan al servidor de administración.",
+      "pista": "Vive en el equipo monitorizado y envía informes al servidor central."
+    },
+    {
+      "id": "uf1352b-004",
+      "dificultad": "facil",
+      "enunciado": "¿Para qué sirve poner un servidor en \"modo mantenimiento\" antes de actualizarlo?",
+      "opciones": [
+        "Suprimir temporalmente falsas alertas y notificaciones mientras se interviene",
+        "Borrar el disco duro automáticamente",
+        "Desinstalar el sistema operativo",
+        "Cambiar su dirección MAC"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Evita inundar al equipo de guardia con alarmas esperadas durante una parada planificada.",
+      "pista": "Silencia las alertas planificadas durante una intervención."
+    },
+    {
+      "id": "uf1352b-005",
+      "dificultad": "media",
+      "enunciado": "¿Qué diferencia a la señal de oro \"Saturación\" de \"Tráfico\"?",
+      "opciones": [
+        "Tráfico mide la demanda que llega; saturación mide qué tan \"llenos\" están los recursos para atenderla",
+        "Saturación solo aplica a teclados",
+        "Tráfico mide solo errores 500",
+        "Son sinónimos exactos"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Conociendo la saturación (colas, % memoria, I/O) se prevé una degradación antes de que aparezcan errores.",
+      "pista": "Una cosa es cuántos coches llegan y otra cuán lleno está el aparcamiento."
+    },
+    {
+      "id": "uf1352b-006",
+      "dificultad": "media",
+      "enunciado": "En una plataforma de operaciones, ¿qué papel cumple el almacén de datos (Data Warehouse) frente a la base de datos operacional?",
+      "opciones": [
+        "Guardar históricos a largo plazo para informes y tendencias sin ralentizar la consola en tiempo real",
+        "Ejecutar el antivirus en los puestos cliente",
+        "Sustituir al DNS de la empresa",
+        "Almacenar las imágenes ISO de PXE"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "La BD operacional mantiene datos recientes y estado vivo; el Data Warehouse almacena agregados históricos para reporting.",
+      "pista": "Está optimizado para informes históricos y no para el estado instantáneo."
+    },
+    {
+      "id": "uf1352b-007",
+      "dificultad": "media",
+      "enunciado": "¿Qué función tiene un servidor de puerta de enlace (Gateway) en una plataforma de gestión de operaciones?",
+      "opciones": [
+        "Permitir que agentes en dominios no confiables o DMZ se comuniquen de forma segura con el servidor de administración",
+        "Imprimir informes en papel continuo",
+        "Reemplazar la caché L1 de la CPU",
+        "Actuar como servidor de correo POP3"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El gateway reduce puertos abiertos hacia la red interna y permite autenticación mediante certificados entre dominios.",
+      "pista": "Sirve de puente seguro con redes DMZ o dominios externos."
+    },
+    {
+      "id": "uf1352b-008",
+      "dificultad": "media",
+      "enunciado": "¿Qué son los Módulos de Administración (Management Packs)?",
+      "opciones": [
+        "Paquetes con reglas, monitores, umbrales y vistas predefinidas para supervisar un servicio o SO concreto",
+        "Archivos ZIP con copias de seguridad personales",
+        "Controladores de impresora",
+        "Licencias de ofimática"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Por ejemplo, un Management Pack de SQL Server o Windows Server sabe exactamente qué métricas y servicios vigilar.",
+      "pista": "Contienen la \"inteligencia\" específica para monitorizar cada tecnología."
+    },
+    {
+      "id": "uf1352b-009",
+      "dificultad": "dificil",
+      "enunciado": "¿Por qué los ajustes personalizados (overrides) deben guardarse en un Management Pack no sellado aparte y no editar el sellado original?",
+      "opciones": [
+        "Porque los sellados son de solo lectura y así las personalizaciones sobreviven a futuras actualizaciones del fabricante",
+        "Porque los sellados no contienen reglas",
+        "Porque el override borra el historial del Data Warehouse",
+        "Porque los no sellados funcionan sin red"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Separar personalizaciones en MP no sellados garantiza trazabilidad y facilita importar nuevas versiones del MP sellado sin perder ajustes.",
+      "pista": "Es la buena práctica para no perder tus umbrales al actualizar."
+    },
+    {
+      "id": "uf1352b-010",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué distingue a un monitor de dos estados frente a uno de tres estados en gestión de operaciones?",
+      "opciones": [
+        "El de dos estados solo tiene Correcto/Crítico; el de tres añade un estado intermedio de Advertencia (Warning)",
+        "El de tres estados apaga la máquina virtual",
+        "El de dos estados solo mide discos",
+        "El de tres estados no puede generar alertas"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El estado intermedio de Advertencia permite actuar proactivamente antes de llegar a la caída crítica.",
+      "pista": "Verde / Rojo frente a Verde / Amarillo / Rojo."
+    },
+    {
+      "id": "uf1352b-011",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué aporta una \"traza distribuida\" (distributed trace) frente a revisar un solo archivo de log?",
+      "opciones": [
+        "Permite seguir una petición de extremo a extremo por varios microservicios e identificar cuál introduce la latencia",
+        "Elimina la necesidad de métricas",
+        "Cifra automáticamente la base de datos",
+        "Sube el consumo de RAM para probar el swap"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Mediante identificadores de correlación (trace ID) reconstruye el árbol de llamadas (spans) entre servicios.",
+      "pista": "Usa un ID común para seguir una petición por todo el sistema."
+    },
+    {
+      "id": "uf1352b-012",
+      "dificultad": "dificil",
+      "enunciado": "En una consola de operaciones, ¿para qué sirve el principio de mínimo privilegio en los perfiles de acceso (RBAC)?",
+      "opciones": [
+        "Que cada operador vea y modifique únicamente las vistas y acciones necesarias para su rol",
+        "Que todos los usuarios tengan cuenta de administrador global",
+        "Que no se registren auditorías de cambios",
+        "Que los monitores solo funcionen de noche"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Minimiza el riesgo de cambios accidentales o accesos indebidos separando roles de solo lectura, operador y administrador.",
+      "pista": "Evita dar permisos totales a quien solo necesita consultar alertas."
+    }
+  ]
+}

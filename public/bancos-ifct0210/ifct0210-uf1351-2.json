@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ifct0210-uf1351-2",
+  "titulo": "UF1351 II · Licencias, PXE y Cambios",
+  "descripcion": "Licencias GPL/BSD/MPL/EUPL, despliegue PXE, parches, RFC y vuelta atrás.",
+  "color": "#c084fc",
+  "preguntas": [
+    {
+      "id": "uf1351b-001",
+      "dificultad": "facil",
+      "enunciado": "¿Cuál de las siguientes es una licencia de software libre con copyleft fuerte?",
+      "opciones": [
+        "GPL (GNU General Public License)",
+        "Freeware propietario",
+        "Shareware de evaluación",
+        "Licencia OEM cerrada"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "GPL exige que las obras derivadas distribuidas mantengan la misma licencia libre y entreguen el código fuente.",
+      "pista": "Es la licencia creada por el proyecto GNU y usada en el kernel Linux."
+    },
+    {
+      "id": "uf1351b-002",
+      "dificultad": "facil",
+      "enunciado": "¿Qué permite el arranque y despliegue por red mediante PXE?",
+      "opciones": [
+        "Instalar sistemas operativos en múltiples equipos desde un servidor sin usar memorias USB físicas",
+        "Aumentar el brillo de los monitores",
+        "Cifrar impresoras matriciales",
+        "Sustituir la memoria RAM"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "PXE combina DHCP y TFTP/HTTP para arrancar una imagen de instalación directamente por la tarjeta de red.",
+      "pista": "Preboot eXecution Environment."
+    },
+    {
+      "id": "uf1351b-003",
+      "dificultad": "facil",
+      "enunciado": "¿Qué es una petición de cambio (RFC) en la gestión de TI?",
+      "opciones": [
+        "Una solicitud formal para añadir, modificar o retirar un componente o configuración de forma controlada",
+        "Un fallo crítico de hardware",
+        "Un mensaje ICMP de error",
+        "Un tipo de copia diferencial"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Las RFC permiten evaluar riesgos, planificar ventanas y definir planes de vuelta atrás antes de cambiar producción.",
+      "pista": "Sus siglas significan Request For Change."
+    },
+    {
+      "id": "uf1351b-004",
+      "dificultad": "facil",
+      "enunciado": "¿Qué tipo de mantenimiento se realiza tras aparecer un fallo o error real en producción?",
+      "opciones": [
+        "Correctivo",
+        "Preventivo",
+        "Predictivo",
+        "Comercial"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El mantenimiento correctivo subsana averías o defectos detectados una vez que han ocurrido.",
+      "pista": "Su nombre indica \"corregir\" algo que falló."
+    },
+    {
+      "id": "uf1351b-005",
+      "dificultad": "media",
+      "enunciado": "¿Qué diferencia principal distingue a una licencia permisiva (como BSD) frente a GPL?",
+      "opciones": [
+        "BSD permite redistribuir derivados bajo licencias propietarias manteniendo la atribución",
+        "BSD prohíbe el uso comercial",
+        "GPL no permite modificar el código fuente",
+        "BSD no es reconocida como software libre"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Las licencias permisivas como BSD o MIT no imponen copyleft sobre las obras derivadas.",
+      "pista": "No obliga a liberar el código modificado bajo la misma licencia."
+    },
+    {
+      "id": "uf1351b-006",
+      "dificultad": "media",
+      "enunciado": "¿Qué función cumple la licencia EUPL en el ámbito europeo?",
+      "opciones": [
+        "Es una licencia de software libre con copyleft redactada y promovida por la Unión Europea",
+        "Es un estándar de cableado estructurado",
+        "Es un contrato de alquiler de hardware",
+        "Es una normativa de reciclaje de tóner"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "La European Union Public Licence facilita la compartición de software entre administraciones y terceros en múltiples idiomas oficiales.",
+      "pista": "Las siglas EU al principio ya indican su origen."
+    },
+    {
+      "id": "uf1351b-007",
+      "dificultad": "media",
+      "enunciado": "¿Qué debe incluir siempre un plan de actualización o parcheo crítico antes de ejecutarse en producción?",
+      "opciones": [
+        "Prueba previa en entorno piloto/pruebas y un plan de vuelta atrás (rollback)",
+        "Desactivación definitiva del registro de eventos",
+        "Ejecución simultánea en todos los servidores sin avisar",
+        "Eliminación de las copias de seguridad anteriores"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Si un parche introduce regresiones graves, el rollback (snapshot o desinstalación probada) restaura el servicio rápido.",
+      "pista": "Hay que saber cómo volver al estado anterior si algo sale mal."
+    },
+    {
+      "id": "uf1351b-008",
+      "dificultad": "media",
+      "enunciado": "¿Qué ventaja ofrece la licencia MPL (Mozilla Public License) frente a GPL y BSD?",
+      "opciones": [
+        "Aplica un copyleft débil a nivel de archivo, permitiendo combinar archivos MPL con código propietario en el mismo proyecto",
+        "Prohíbe cualquier modificación de los archivos fuente",
+        "Obliga a pagar regalías por cada descarga",
+        "Solo puede usarse en navegadores web"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "MPL exige liberar los cambios hechos en los archivos originales MPL, pero permite añadir módulos externos propietarios.",
+      "pista": "Se suele clasificar como copyleft débil o por archivo."
+    },
+    {
+      "id": "uf1351b-009",
+      "dificultad": "dificil",
+      "enunciado": "En un despliegue automatizado por PXE, ¿qué protocolo asigna primero una IP y comunica al equipo dónde descargar el cargador de arranque?",
+      "opciones": [
+        "DHCP",
+        "SNMP",
+        "RDP",
+        "SMTP"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El servidor DHCP proporciona la dirección IP y las opciones de arranque (servidor TFTP y nombre del archivo boot).",
+      "pista": "Es el protocolo encargado de asignar configuración de red automáticamente."
+    },
+    {
+      "id": "uf1351b-010",
+      "dificultad": "dificil",
+      "enunciado": "¿Cuál es el objetivo de una \"ventana de mantenimiento\" planificada en la gestión de parches?",
+      "opciones": [
+        "Aplicar actualizaciones y reinicios fuera de las horas críticas para minimizar el impacto en los usuarios",
+        "Dejar los servidores apagados permanentemente",
+        "Permitir accesos sin autenticación",
+        "Evitar documentar los cambios realizados"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "La ventana acordada permite reiniciar servicios, verificar integridad y ejecutar rollback sin dañar el SLA.",
+      "pista": "Se acuerda previamente con el negocio para minimizar la interrupción."
+    },
+    {
+      "id": "uf1351b-011",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué herramienta de Windows se utiliza con frecuencia para administrar instalaciones desatendidas de paquetes `.msi` con registros detallados?",
+      "opciones": [
+        "msiexec",
+        "tracert",
+        "ipconfig",
+        "diskpart"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Con `msiexec /i paquete.msi /qn /L*v log.txt` se instalan y auditan paquetes silenciosamente.",
+      "pista": "Empieza por \"msi\"."
+    },
+    {
+      "id": "uf1351b-012",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué diferencia a un cambio \"estándar\" de un cambio \"normal\" en gestión de cambios?",
+      "opciones": [
+        "El cambio estándar está preaprobado por ser frecuente, documentado y de bajo riesgo",
+        "El cambio estándar nunca se registra",
+        "El cambio normal se realiza siempre sin autorización",
+        "No existe ninguna distinción"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Los cambios estándar (p. ej. añadir un equipo siguiendo plantilla) no esperan al comité CAB porque su procedimiento está probado.",
+      "pista": "Uno ya cuenta con aprobación previa por bajo riesgo y repetición."
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ifct0209-uf0853-1",
+  "titulo": "UF0853 I · Procesos y Sistemas de Archivos",
+  "descripcion": "Gestión de procesos, memoria, comandos de archivo, permisos, NTFS/ext4/FAT32 y RAID.",
+  "color": "#22c55e",
+  "preguntas": [
+    {
+      "id": "uf853-1-01",
+      "dificultad": "facil",
+      "enunciado": "En la terminal de Linux, ¿qué comando lista los archivos y carpetas del directorio actual?",
+      "opciones": [
+        "ls",
+        "mkdir",
+        "rm",
+        "cd"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El comando ls muestra el contenido del directorio; opciones como -la detallan permisos y archivos ocultos.",
+      "pista": "Viene de la palabra inglesa \"list\"."
+    },
+    {
+      "id": "uf853-1-02",
+      "dificultad": "facil",
+      "enunciado": "¿Qué comando de Linux se utiliza para crear un nuevo directorio?",
+      "opciones": [
+        "cp",
+        "mkdir",
+        "mv",
+        "chown"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "mkdir (make directory) crea una o varias carpetas nuevas.",
+      "pista": "Son las siglas de \"make directory\"."
+    },
+    {
+      "id": "uf853-1-03",
+      "dificultad": "facil",
+      "enunciado": "¿Qué sistema de archivos tradicional de USB impide guardar archivos individuales mayores de 4 GB?",
+      "opciones": [
+        "NTFS",
+        "FAT32",
+        "exFAT",
+        "ext4"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "FAT32 tiene un límite estricto de 4 GB menos 1 byte por archivo individual.",
+      "pista": "Por eso se suele preferir exFAT en pendrives grandes."
+    },
+    {
+      "id": "uf853-1-04",
+      "dificultad": "facil",
+      "enunciado": "¿Qué configuración RAID realiza un espejo exacto (mirroring) de un disco en otro para tolerancia a fallos?",
+      "opciones": [
+        "RAID 0",
+        "RAID 1",
+        "JBOD",
+        "Partición swap"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "RAID 1 duplica los mismos datos en al menos dos discos; si uno falla, el otro mantiene la información.",
+      "pista": "Prioriza la seguridad frente a la capacidad total."
+    },
+    {
+      "id": "uf853-1-05",
+      "dificultad": "media",
+      "enunciado": "En Linux, ¿qué comando cambia los permisos de lectura, escritura y ejecución de un archivo?",
+      "opciones": [
+        "chown",
+        "chmod",
+        "mv",
+        "ls"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "chmod (change mode) modifica los permisos para propietario, grupo y otros.",
+      "pista": "Ejemplo habitual: chmod 755 script.sh."
+    },
+    {
+      "id": "uf853-1-06",
+      "dificultad": "media",
+      "enunciado": "¿Qué estado tiene un proceso que dispone de todo menos del turno de CPU para ejecutarse?",
+      "opciones": [
+        "Terminado",
+        "Listo (Ready)",
+        "Nuevo",
+        "Zombi"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "En el ciclo de vida de procesos, \"Listo\" espera en la cola a que el planificador le asigne CPU.",
+      "pista": "No está bloqueado por E/S; simplemente espera su turno."
+    },
+    {
+      "id": "uf853-1-07",
+      "dificultad": "media",
+      "enunciado": "¿Qué comando de Linux permite cambiar el usuario propietario (y grupo) de un archivo?",
+      "opciones": [
+        "chmod",
+        "chown",
+        "cp",
+        "mkdir"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "chown (change owner) transfiere la propiedad del recurso a otro usuario o grupo.",
+      "pista": "Viene de \"change owner\"."
+    },
+    {
+      "id": "uf853-1-08",
+      "dificultad": "media",
+      "enunciado": "¿Qué ventaja ofrece exFAT frente a FAT32 en memorias USB y tarjetas SD?",
+      "opciones": [
+        "Compatible con archivos mayores de 4 GB y multiplataforma",
+        "Incluye RAID 5 automático",
+        "Solo funciona en Linux",
+        "Requiere más de 64 GB de RAM"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "exFAT mantiene gran compatibilidad entre Windows y macOS sin el límite de 4 GB de FAT32.",
+      "pista": "Está pensado expresamente para almacenamiento extraíble moderno."
+    },
+    {
+      "id": "uf853-1-09",
+      "dificultad": "dificil",
+      "enunciado": "En RAID 5 con 4 discos idénticos de 2 TB cada uno, ¿cuál es el espacio neto utilizable aproximado?",
+      "opciones": [
+        "2 TB",
+        "4 TB",
+        "6 TB",
+        "8 TB"
+      ],
+      "indiceCorrecta": 2,
+      "explicacion": "RAID 5 distribuye paridad equivalente a 1 disco: (N - 1) × capacidad = (4 - 1) × 2 TB = 6 TB.",
+      "pista": "Se reserva la capacidad de un disco para la paridad distribuida."
+    },
+    {
+      "id": "uf853-1-10",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué representa el permiso numérico 640 en Linux (chmod 640 archivo.txt)?",
+      "opciones": [
+        "Propietario rw-, grupo r--, otros ---",
+        "Propietario rwx, grupo r-x, otros r-x",
+        "Propietario r--, grupo r--, otros r--",
+        "Propietario rw-, grupo rw-, otros rw-"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "6 = 4(r)+2(w), 4 = 4(r), 0 = sin permisos. Resultado: rw-r-----.",
+      "pista": "Suma r=4, w=2, x=1 para cada dígito."
+    },
+    {
+      "id": "uf853-1-11",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué riesgo principal tiene una configuración RAID 0 (striping) frente a no usar redundancia?",
+      "opciones": [
+        "Reduce la velocidad de lectura a la mitad",
+        "Si falla un solo disco se pierde toda la información del conjunto",
+        "Consume un 50% de espacio en paridad",
+        "No admite archivos NTFS"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "RAID 0 reparte bloques entre discos sin paridad ni espejo: gana rendimiento, pero duplica el riesgo de pérdida total.",
+      "pista": "La \"tolerancia a fallos\" de RAID 0 es nula."
+    },
+    {
+      "id": "uf853-1-12",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué función cumple el journaling (registro por diario) en sistemas de archivos como ext4, XFS o NTFS?",
+      "opciones": [
+        "Comprimir automáticamente todas las fotografías",
+        "Facilitar una recuperación rápida y consistente tras un apagado inesperado",
+        "Encriptar el BIOS del equipo",
+        "Aumentar el tamaño físico del SSD"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "El diario registra los cambios de metadatos antes de aplicarlos para evitar corrupción estructural si se corta la energía.",
+      "pista": "Anota las operaciones pendientes en un registro transaccional."
+    }
+  ]
+}

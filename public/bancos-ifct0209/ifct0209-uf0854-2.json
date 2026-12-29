@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ifct0209-uf0854-2",
+  "titulo": "UF0854 II · Protocolos, OSI y Rack",
+  "descripcion": "Modelo OSI y TCP/IP, Ethernet, MAC vs IP, IPv4/IPv6, VLAN y armario de comunicaciones.",
+  "color": "#fb923c",
+  "preguntas": [
+    {
+      "id": "uf854-2-01",
+      "dificultad": "facil",
+      "enunciado": "¿Cuántas capas tiene el modelo de referencia OSI?",
+      "opciones": [
+        "4 capas",
+        "5 capas",
+        "7 capas",
+        "10 capas"
+      ],
+      "indiceCorrecta": 2,
+      "explicacion": "OSI consta de 7 capas: Física, Enlace, Red, Transporte, Sesión, Presentación y Aplicación.",
+      "pista": "TCP/IP clásico suele agruparlas en 4 capas."
+    },
+    {
+      "id": "uf854-2-02",
+      "dificultad": "facil",
+      "enunciado": "¿Cuántos bits tiene una dirección IPv4?",
+      "opciones": [
+        "16 bits",
+        "32 bits",
+        "48 bits",
+        "128 bits"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "IPv4 utiliza 32 bits repartidos en 4 octetos decimales (ej. 192.168.1.10).",
+      "pista": "MAC tiene 48 bits e IPv6 tiene 128 bits."
+    },
+    {
+      "id": "uf854-2-03",
+      "dificultad": "facil",
+      "enunciado": "¿Qué equipo de un armario de comunicaciones protege frente a cortes eléctricos proporcionando batería temporal?",
+      "opciones": [
+        "Panel de parcheo",
+        "SAI / UPS",
+        "Bandeja de cableado",
+        "Switch no gestionable"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "El SAI (Sistema de Alimentación Ininterrumpida) o UPS suministra energía ante apagones y estabiliza el voltaje.",
+      "pista": "Sus siglas en inglés son UPS."
+    },
+    {
+      "id": "uf854-2-04",
+      "dificultad": "facil",
+      "enunciado": "¿Qué dirección es la dirección física única asignada de fábrica a una interfaz de red?",
+      "opciones": [
+        "Dirección IP",
+        "Dirección MAC",
+        "Máscara de subred",
+        "Puerta de enlace"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "La dirección MAC (Media Access Control) identifica la tarjeta en la capa de enlace (capa 2).",
+      "pista": "Se escribe habitualmente en 6 pares hexadecimales."
+    },
+    {
+      "id": "uf854-2-05",
+      "dificultad": "media",
+      "enunciado": "¿Qué protocolo auxiliar del nivel de red descubre la dirección MAC asociada a una dirección IPv4 en la LAN?",
+      "opciones": [
+        "DNS",
+        "ARP",
+        "HTTP",
+        "SMTP"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "ARP (Address Resolution Protocol) resuelve una IP conocida a su correspondiente dirección física MAC.",
+      "pista": "Funciona mediante difusión (broadcast) en la misma subred."
+    },
+    {
+      "id": "uf854-2-06",
+      "dificultad": "media",
+      "enunciado": "¿En qué capa del modelo OSI opera principalmente un switch Ethernet estándar?",
+      "opciones": [
+        "Capa 1 (Física)",
+        "Capa 2 (Enlace de datos)",
+        "Capa 4 (Transporte)",
+        "Capa 7 (Aplicación)"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "El switch toma decisiones de reenvío leyendo direcciones MAC en la capa 2 (enlace de datos).",
+      "pista": "Los routers trabajan en capa 3."
+    },
+    {
+      "id": "uf854-2-07",
+      "dificultad": "media",
+      "enunciado": "¿Qué función cumple el panel de parcheo (patch panel) dentro de un armario rack?",
+      "opciones": [
+        "Organizar y terminar los cables fijos del edificio permitiendo latiguillos flexibles",
+        "Reemplazar al router de salida a Internet",
+        "Generar direcciones IP por DHCP",
+        "Aumentar el voltaje de la corriente alterna"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El patch panel ordena el cableado estructurado y facilita reasignar puertos sin manipular el cableado fijo.",
+      "pista": "Conecta mediante latiguillos cortos a los puertos del switch."
+    },
+    {
+      "id": "uf854-2-08",
+      "dificultad": "media",
+      "enunciado": "¿Qué protocolo del nivel de red utiliza el comando ping para comprobar conectividad?",
+      "opciones": [
+        "ICMP",
+        "TCP",
+        "FTP",
+        "ARP"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "ICMP envía mensajes Echo Request y recibe Echo Reply para diagnosticar alcance y latencia.",
+      "pista": "Siglas de Internet Control Message Protocol."
+    },
+    {
+      "id": "uf854-2-09",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué técnica usaba Ethernet clásico en medios compartidos (half-duplex) para gestionar colisiones?",
+      "opciones": [
+        "CSMA/CD",
+        "VLAN Trunking",
+        "NAT",
+        "RAID 1"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "CSMA/CD (Carrier Sense Multiple Access with Collision Detection) escucha el canal, detecta colisiones y reintenta tras espera aleatoria.",
+      "pista": "En enlaces full-duplex modernos con switch ya no ocurren colisiones."
+    },
+    {
+      "id": "uf854-2-10",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué longitud tiene una dirección IPv6?",
+      "opciones": [
+        "32 bits",
+        "48 bits",
+        "64 bits",
+        "128 bits"
+      ],
+      "indiceCorrecta": 3,
+      "explicacion": "IPv6 emplea 128 bits representados en 8 grupos hexadecimales separados por dos puntos.",
+      "pista": "Cuatro veces más larga que IPv4."
+    },
+    {
+      "id": "uf854-2-11",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué protocolo de enrutamiento dinámico se emplea entre sistemas autónomos distintos en Internet?",
+      "opciones": [
+        "ARP",
+        "BGP",
+        "ICMP",
+        "DHCP"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "BGP (Border Gateway Protocol) es el protocolo estándar de enrutamiento exterior entre ISP y grandes redes.",
+      "pista": "OSPF y RIP se emplean dentro de una misma organización."
+    },
+    {
+      "id": "uf854-2-12",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué ventaja clave aporta el modo full-duplex en un enlace Ethernet moderno con switch?",
+      "opciones": [
+        "Permite transmitir y recibir simultáneamente sin colisiones",
+        "Reduce la velocidad a 10 Mbps",
+        "Obliga a usar cable coaxial",
+        "Impide usar VLANs"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "En full-duplex cada par opera en un sentido independiente, duplicando el caudal efectivo y eliminando colisiones.",
+      "pista": "Es lo opuesto al modo half-duplex."
+    }
+  ]
+}

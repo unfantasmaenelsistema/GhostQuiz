@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ifct0210-uf1353-1",
+  "titulo": "UF1353 I · Seguridad, ENS, NIS2 y Accesos",
+  "descripcion": "Tríada CIA, autenticidad, ENS/NIS2, análisis de riesgos, ACL y autenticación.",
+  "color": "#f59e0b",
+  "preguntas": [
+    {
+      "id": "uf1353a-001",
+      "dificultad": "facil",
+      "enunciado": "¿Cuál de los siguientes pilares forma parte de la tríada clásica de la seguridad (CID/CIA)?",
+      "opciones": [
+        "Confidencialidad",
+        "Velocidad de reloj",
+        "Escalabilidad comercial",
+        "Compatibilidad HDMI"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Los tres pilares básicos son Confidencialidad, Integridad y Disponibilidad.",
+      "pista": "Garantiza que solo acceda quien está autorizado."
+    },
+    {
+      "id": "uf1353a-002",
+      "dificultad": "facil",
+      "enunciado": "¿Qué propiedad de la seguridad asegura que la información no ha sido alterada de forma indebida?",
+      "opciones": [
+        "Integridad",
+        "Disponibilidad",
+        "Obsolescencia",
+        "Redundancia de red"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "La integridad protege la exactitud y completitud de los datos mediante hashes, firmas o controles.",
+      "pista": "Los datos llegan exactamente iguales a como fueron guardados o enviados."
+    },
+    {
+      "id": "uf1353a-003",
+      "dificultad": "facil",
+      "enunciado": "En autenticación multifactor (MFA), una contraseña y un código temporal de una app del móvil combinan:",
+      "opciones": [
+        "Algo que sabes + algo que tienes",
+        "Dos cosas que sabes",
+        "Algo que eres + algo que haces",
+        "Solo algo que tienes"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El MFA robusto combina categorías distintas de factor: conocimiento, posesión y/o biometría.",
+      "pista": "Contraseña = conocimiento; teléfono/token = posesión."
+    },
+    {
+      "id": "uf1353a-004",
+      "dificultad": "facil",
+      "enunciado": "¿Qué es una ACL (Lista de Control de Acceso)?",
+      "opciones": [
+        "Un conjunto de reglas que especifica qué usuarios o grupos tienen permisos sobre un recurso",
+        "Un cable de fibra multimodo",
+        "Un tipo de memoria caché",
+        "Un comando de impresión matricial"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Las ACL definen permisos granulares (lectura, escritura, ejecución) asociados a archivos, carpetas o redes.",
+      "pista": "Access Control List."
+    },
+    {
+      "id": "uf1353a-005",
+      "dificultad": "media",
+      "enunciado": "¿Qué garantiza el principio de \"trazabilidad\" (o no repudio) en seguridad informática?",
+      "opciones": [
+        "Que las acciones queden asociadas de forma verificable a su autor para que no pueda negarlas",
+        "Que los archivos no ocupen espacio",
+        "Que la red nunca sufra colisiones",
+        "Que las contraseñas no caduquen"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Mediante registros de auditoría, marcas de tiempo y firmas digitales se demuestra quién realizó cada operación.",
+      "pista": "Impide que alguien niegue haber ejecutado una acción registrada."
+    },
+    {
+      "id": "uf1353a-006",
+      "dificultad": "media",
+      "enunciado": "En un análisis de riesgos, ¿qué factores básicos determinan el nivel de riesgo de una amenaza sobre un activo?",
+      "opciones": [
+        "Probabilidad de ocurrencia e impacto (o valor del activo y severidad)",
+        "Solo el número de empleados",
+        "El color de los cables del rack",
+        "El fabricante de las pantallas"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Un fallo muy improbable pero de impacto catastrófico puede requerir controles similares a uno frecuente de impacto medio.",
+      "pista": "Suele representarse en una matriz: ¿cuánto probable es? × ¿cuánto daño hace?"
+    },
+    {
+      "id": "uf1353a-007",
+      "dificultad": "media",
+      "enunciado": "¿Qué normativa española establece los principios y medidas de seguridad para las administraciones públicas y sus proveedores?",
+      "opciones": [
+        "Esquema Nacional de Seguridad (ENS)",
+        "Reglamento CLP",
+        "Lista Europea de Residuos",
+        "Estándar IEEE 802.11"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El ENS (actualizado por RD 311/2022) clasifica los sistemas en niveles Básico, Medio y Alto con medidas obligatorias.",
+      "pista": "Sus siglas son ENS."
+    },
+    {
+      "id": "uf1353a-008",
+      "dificultad": "media",
+      "enunciado": "¿Cuál es el objetivo principal de la Directiva europea NIS2?",
+      "opciones": [
+        "Elevar el nivel común de ciberseguridad y notificación de incidentes en sectores esenciales e importantes",
+        "Sustituir las licencias GPL",
+        "Regular el reciclaje de cartuchos de tóner",
+        "Definir el tamaño de los armarios rack"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "NIS2 amplía los sectores obligados, exige gestión de riesgos en la cadena de suministro y plazos estrictos de notificación.",
+      "pista": "Es la evolución de la directiva europea sobre seguridad en redes y sistemas."
+    },
+    {
+      "id": "uf1353a-009",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué diferencia al modelo de control de acceso RBAC frente a DAC?",
+      "opciones": [
+        "RBAC asigna permisos según el rol laboral; DAC permite al propietario del archivo decidir quién accede",
+        "RBAC solo funciona sin usuarios",
+        "DAC impide tener grupos",
+        "No existe ninguna diferencia técnica"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "RBAC (Role-Based Access Control) simplifica enormemente la administración en empresas con rotación de personal.",
+      "pista": "En RBAC los permisos cuelgan del puesto o función, no de cada persona."
+    },
+    {
+      "id": "uf1353a-010",
+      "dificultad": "dificil",
+      "enunciado": "Al detectar un \"atacante interno\" (insider) con credenciales legítimas, ¿qué control reduce el daño potencial?",
+      "opciones": [
+        "Mínimo privilegio, segregación de funciones y auditoría continua de accesos",
+        "Compartir la contraseña de administrador entre el equipo",
+        "Desactivar el registro de eventos de seguridad",
+        "Permitir acceso remoto sin MFA"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Limitar los permisos al mínimo necesario y separar tareas críticas impide abusos silenciosos.",
+      "pista": "Ninguna persona debería poder iniciar y aprobar sola una operación crítica."
+    },
+    {
+      "id": "uf1353a-011",
+      "dificultad": "dificil",
+      "enunciado": "En protección de datos personales (RGPD), ¿qué implica el principio de minimización de datos?",
+      "opciones": [
+        "Recoger y conservar únicamente los datos estrictamente necesarios para la finalidad prevista",
+        "Comprimir los archivos en formato ZIP",
+        "Usar contraseñas cortas",
+        "Compartir la base de datos con terceros para ahorrar espacio"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Guardar menos datos personales innecesarios reduce el riesgo y el impacto ante una posible brecha.",
+      "pista": "No pidas ni almacenes más información personal de la imprescindible."
+    },
+    {
+      "id": "uf1353a-012",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué es una cuenta de servicio y qué buena práctica de seguridad debe aplicársele?",
+      "opciones": [
+        "Una cuenta usada por aplicaciones/procesos; no debe permitir inicio interactivo y debe tener mínimos permisos",
+        "La cuenta personal del director",
+        "Una cuenta temporal sin contraseña para invitados",
+        "Una cuenta compartida para todo el soporte N1"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Restringir el logon interactivo y rotar credenciales reduce el riesgo si una aplicación se ve comprometida.",
+      "pista": "Las usan los demonios y servicios automáticos, no las personas."
+    }
+  ]
+}

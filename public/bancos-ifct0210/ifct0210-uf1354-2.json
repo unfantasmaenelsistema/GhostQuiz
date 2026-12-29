@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ifct0210-uf1354-2",
+  "titulo": "UF1354 II · CPD, SAI, Energía y PUE",
+  "descripcion": "Seguridad eléctrica, dimensionamiento de SAI, ESD, suelo técnico, climatización y PUE.",
+  "color": "#fb7185",
+  "preguntas": [
+    {
+      "id": "uf1354b-001",
+      "dificultad": "facil",
+      "enunciado": "¿Qué dispositivo suministra energía temporal de batería y protege contra cortes y perturbaciones eléctricas?",
+      "opciones": [
+        "SAI / UPS",
+        "Patch panel",
+        "Router Wi-Fi",
+        "Hub USB"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El Sistema de Alimentación Ininterrumpida permite continuar operando o realizar un apagado ordenado sin pérdida de datos.",
+      "pista": "Sus siglas en inglés son UPS."
+    },
+    {
+      "id": "uf1354b-002",
+      "dificultad": "facil",
+      "enunciado": "¿Qué riesgo físico puede dañar componentes electrónicos sensibles (RAM, placa base) al manipularlos sin pulsera antiestática?",
+      "opciones": [
+        "Descarga electrostática (ESD)",
+        "Falta de tinta en el cabezal",
+        "Subida de ping en DNS",
+        "Caché llena"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Una descarga electrostática imperceptible para una persona puede destruir circuitos integrados.",
+      "pista": "Sus siglas son ESD (ElectroStatic Discharge)."
+    },
+    {
+      "id": "uf1354b-003",
+      "dificultad": "facil",
+      "enunciado": "¿Para qué se instala \"suelo técnico\" elevado en un Centro de Proceso de Datos (CPD)?",
+      "opciones": [
+        "Distribuir aire frío, canalizar cableado ordenado y separar la electrónica de posibles filtraciones en el forjado",
+        "Ahorrar en sillas de oficina",
+        "Aumentar el ruido ambiental",
+        "Almacenar cajas de papel continuo"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Facilita el flujo de climatización de precisión y el tendido accesible de energía y comunicaciones.",
+      "pista": "Crea un espacio hueco (plenum) bajo las baldosas desmontables."
+    },
+    {
+      "id": "uf1354b-004",
+      "dificultad": "facil",
+      "enunciado": "¿Qué problema ambiental puede causar una humedad relativa excesivamente baja en un CPD?",
+      "opciones": [
+        "Aumento de la electricidad estática (ESD)",
+        "Condensación inmediata de gotas de agua",
+        "Oxidación rápida de placas",
+        "Exceso de consumo de papel"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El aire demasiado seco favorece descargas estáticas; por el contrario, una humedad demasiado alta provoca condensación.",
+      "pista": "Piensa en los chispazos que ocurren en días muy secos."
+    },
+    {
+      "id": "uf1354b-005",
+      "dificultad": "media",
+      "enunciado": "En un CPD, ¿por qué se organizan los armarios rack alternando \"pasillos fríos\" y \"pasillos calientes\"?",
+      "opciones": [
+        "Evitar que el aire caliente expulsado por detrás se mezcle con la admisión de aire frío frontal",
+        "Cumplir el código de colores Ethernet",
+        "Mejorar la señal Wi-Fi exterior",
+        "Facilitar la lectura de cintas LTO"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Separar admisión y expulsión mejora enormemente la eficiencia de refrigeración y evita puntos calientes.",
+      "pista": "Los equipos toman aire por delante y lo expulsan caliente por detrás."
+    },
+    {
+      "id": "uf1354b-006",
+      "dificultad": "media",
+      "enunciado": "¿Qué mide el indicador PUE (Power Usage Effectiveness) en un Centro de Proceso de Datos?",
+      "opciones": [
+        "La relación entre la energía total consumida por el CPD y la energía consumida solo por el equipamiento TI",
+        "El número de puertos Ethernet ocupados",
+        "La velocidad de escritura en NVMe",
+        "La humedad relativa exacta"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "PUE = Energía total / Energía TI. Cuanto más cercano a 1,0, mayor eficiencia energética.",
+      "pista": "Un valor ideal teórico sería 1,0."
+    },
+    {
+      "id": "uf1354b-007",
+      "dificultad": "media",
+      "enunciado": "¿Qué tipo de SAI ofrece la mayor protección frente a microcortes, variaciones de voltaje y armónicos al alimentar la carga continuamente desde el inversor?",
+      "opciones": [
+        "SAI Online de doble conversión",
+        "Regleta simple con fusible",
+        "SAI Offline básico",
+        "Cable de tierra"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "En un SAI Online el tiempo de transferencia ante corte es cero (0 ms) porque la carga siempre pasa por rectificador + inversor.",
+      "pista": "Su tiempo de conmutación ante un apagón es prácticamente nulo."
+    },
+    {
+      "id": "uf1354b-008",
+      "dificultad": "media",
+      "enunciado": "En seguridad eléctrica de la sala técnica, ¿qué dispositivo protege a las personas ante contactos indirectos o derivaciones de corriente a tierra?",
+      "opciones": [
+        "Interruptor diferencial (ID)",
+        "Switch administrable",
+        "Patch panel Cat6",
+        "Tarjeta IPMI"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El diferencial detecta diferencias entre la corriente que entra y la que sale, cortando el suministro en milisegundos.",
+      "pista": "Suele llevar un botón de prueba \"Test\" en el cuadro eléctrico."
+    },
+    {
+      "id": "uf1354b-009",
+      "dificultad": "dificil",
+      "enunciado": "Si una carga crítica consume 1.200 W con factor de potencia 0,8, ¿cuál es la potencia aparente mínima que debe soportar el SAI?",
+      "opciones": [
+        "960 VA",
+        "1.200 VA",
+        "1.500 VA",
+        "2.400 VA"
+      ],
+      "indiceCorrecta": 2,
+      "explicacion": "S (VA) = P (W) / FP = 1.200 / 0,8 = 1.500 VA (en la práctica además se deja un margen de seguridad del 20–30 %).",
+      "pista": "Divide los vatios reales entre el factor de potencia."
+    },
+    {
+      "id": "uf1354b-010",
+      "dificultad": "dificil",
+      "enunciado": "Si un CPD tiene un consumo total de 180 kW y el equipamiento informático (TI) consume 120 kW, ¿cuál es su PUE?",
+      "opciones": [
+        "0,67",
+        "1,20",
+        "1,50",
+        "2,00"
+      ],
+      "indiceCorrecta": 2,
+      "explicacion": "PUE = 180 kW / 120 kW = 1,50 (significa que por cada vatio TI se gastan 0,50 W adicionales en clima, SAI e iluminación).",
+      "pista": "Divide la energía total del centro entre la energía solo TI."
+    },
+    {
+      "id": "uf1354b-011",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué sistema de extinción de incendios es preferible en una sala de servidores activa frente al agua convencional?",
+      "opciones": [
+        "Agentes limpios gaseosos (p. ej. Novec 1230 / FM-200) que no conducen electricidad ni dañan la electrónica",
+        "Rociadores de espuma densa sobre los racks",
+        "Extintores de agua a presión directa",
+        "Ventilación forzada para avivar la llama"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Los agentes limpios sofocan el fuego rápidamente sin dejar residuos conductores que destruyan los servidores.",
+      "pista": "Buscan apagar sin electrocutar ni inundar la electrónica."
+    },
+    {
+      "id": "uf1354b-012",
+      "dificultad": "dificil",
+      "enunciado": "¿Por qué es importante comprobar la temperatura y fecha de las baterías en el mantenimiento preventivo de un SAI?",
+      "opciones": [
+        "Las baterías pierden capacidad con la edad y el calor, pudiendo fallar justo en un corte eléctrico real",
+        "Porque determinan el rango de direcciones IPv6",
+        "Porque cambian el nivel de acceso en el ENS",
+        "Porque aceleran los respaldos incrementales"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Las pruebas de descarga periódicas y el control térmico evitan descubrir en pleno apagón que la autonomía real es nula.",
+      "pista": "Una batería degradada solo muestra su fallo cuando llega el apagón."
+    }
+  ]
+}

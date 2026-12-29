@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ifct0209-uf0852-1",
+  "titulo": "UF0852 I · Hardware y Arquitectura de SO",
+  "descripcion": "Von Neumann, placa base, memoria, CPU, buses y fundamentos de sistemas operativos.",
+  "color": "#22d3ee",
+  "preguntas": [
+    {
+      "id": "uf852-1-01",
+      "dificultad": "facil",
+      "enunciado": "¿Qué memoria es volátil y pierde su contenido al apagar el ordenador?",
+      "opciones": [
+        "RAM",
+        "SSD NVMe",
+        "ROM",
+        "Disco duro HDD"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "La memoria RAM almacena datos e instrucciones en uso y se borra al cortar la alimentación.",
+      "pista": "Se utiliza como memoria principal de trabajo mientras el PC está encendido."
+    },
+    {
+      "id": "uf852-1-02",
+      "dificultad": "facil",
+      "enunciado": "¿Qué componente actúa como \"cerebro\" ejecutando instrucciones aritméticas y lógicas?",
+      "opciones": [
+        "Fuente de alimentación",
+        "CPU (procesador)",
+        "Panel frontal",
+        "Tarjeta de red"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "La CPU coordina y procesa las instrucciones mediante su unidad de control y ALU.",
+      "pista": "Suele alojarse en un zócalo como AM5 o LGA 1700."
+    },
+    {
+      "id": "uf852-1-03",
+      "dificultad": "facil",
+      "enunciado": "¿En qué componente se conectan la CPU, la RAM, el almacenamiento y las tarjetas de expansión?",
+      "opciones": [
+        "Disipador",
+        "Placa base",
+        "Monitor",
+        "SAI"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "La placa base integra los zócalos, ranuras PCIe, chipset y conectores para todo el sistema.",
+      "pista": "Es el circuito impreso principal del interior de la torre."
+    },
+    {
+      "id": "uf852-1-04",
+      "dificultad": "facil",
+      "enunciado": "¿Cuál de los siguientes es un ejemplo de sistema operativo?",
+      "opciones": [
+        "DDR5",
+        "Linux",
+        "PCIe 4.0",
+        "SATA"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "Linux es el núcleo y base de sistemas operativos completos; los demás son estándares de hardware.",
+      "pista": "Gestiona los recursos hardware y permite ejecutar aplicaciones."
+    },
+    {
+      "id": "uf852-1-05",
+      "dificultad": "media",
+      "enunciado": "En la arquitectura de Von Neumann, ¿qué característica define al concepto de \"programa almacenado\"?",
+      "opciones": [
+        "El programa se guarda en papel perforado",
+        "Datos e instrucciones comparten la misma memoria principal",
+        "La CPU no necesita unidad de control",
+        "Solo se permite un bus físico en el equipo"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "Von Neumann propuso almacenar tanto los datos como las instrucciones del programa en la misma memoria.",
+      "pista": "Es la diferencia clave respecto a las máquinas cableadas manualmente."
+    },
+    {
+      "id": "uf852-1-06",
+      "dificultad": "media",
+      "enunciado": "¿Qué bus indica la ubicación exacta de memoria o E/S donde se desea leer o escribir?",
+      "opciones": [
+        "Bus de datos",
+        "Bus de direcciones",
+        "Bus USB",
+        "Bus de alimentación"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "El bus de direcciones (unidireccional desde la CPU) señala qué celda o dispositivo se accede.",
+      "pista": "Su ancho determina la memoria máxima direccionable."
+    },
+    {
+      "id": "uf852-1-07",
+      "dificultad": "media",
+      "enunciado": "¿Qué zócalo (socket) corresponde actualmente a procesadores AMD Ryzen de la serie 7000 y posteriores?",
+      "opciones": [
+        "LGA 1700",
+        "AM5",
+        "LGA 1200",
+        "Socket 775"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "AMD introdujo AM5 (tipo LGA) para sus procesadores con soporte DDR5 y PCIe 5.0.",
+      "pista": "Sustituyó directamente al zócalo AM4."
+    },
+    {
+      "id": "uf852-1-08",
+      "dificultad": "media",
+      "enunciado": "¿Cuál es el objetivo principal de la memoria caché (L1, L2, L3) integrada en la CPU?",
+      "opciones": [
+        "Sustituir al disco duro en el arranque",
+        "Acelerar el acceso a datos e instrucciones usados frecuentemente",
+        "Aumentar el número de puertos USB disponibles",
+        "Guardar copias de seguridad externas"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "La caché SRAM es mucho más rápida que la RAM y reduce los tiempos de espera del procesador.",
+      "pista": "L1 es la más pequeña y veloz, cercana al núcleo."
+    },
+    {
+      "id": "uf852-1-09",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué componente de la CPU se encarga de decodificar instrucciones y generar señales de temporización para las demás unidades?",
+      "opciones": [
+        "ALU (Unidad Aritmético-Lógica)",
+        "CU (Unidad de Control)",
+        "Bus PCIe",
+        "Memoria virtual"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "La Unidad de Control (CU) busca, decodifica y coordina la ejecución de cada instrucción mediante el bus de control.",
+      "pista": "Trabaja junto a la ALU y los registros internos."
+    },
+    {
+      "id": "uf852-1-10",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué afirmación describe correctamente la memoria virtual del sistema operativo?",
+      "opciones": [
+        "Usa parte del almacenamiento secundario cuando se llena la RAM",
+        "Multiplica físicamente los chips DDR4 soldados",
+        "Solo existe en servidores con RAID 5",
+        "Reemplaza completamente a la memoria caché L1"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "La memoria virtual crea un espacio de intercambio (pagefile/swap) en disco para sostener más procesos activos.",
+      "pista": "Es mucho más lenta que la RAM real, pero evita que el sistema se quede sin memoria."
+    },
+    {
+      "id": "uf852-1-11",
+      "dificultad": "dificil",
+      "enunciado": "¿Cuál es la diferencia teórica principal entre la máquina de Turing y la arquitectura de Von Neumann?",
+      "opciones": [
+        "Turing es un modelo matemático abstracto; Von Neumann es un diseño práctico de computador",
+        "Turing usa NVMe y Von Neumann solo HDD",
+        "Von Neumann no admite programas almacenados",
+        "No existe ninguna relación histórica entre ambos"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Turing formuló el modelo teórico de computabilidad; Von Neumann definió la arquitectura física ejecutable.",
+      "pista": "Uno pertenece a la teoría de la computación y otro a la ingeniería de ordenadores."
+    },
+    {
+      "id": "uf852-1-12",
+      "dificultad": "dificil",
+      "enunciado": "Si una placa base monta zócalo LGA 1700, ¿qué estándar de ranura de alta velocidad suele emplearse para un SSD NVMe M.2 moderno?",
+      "opciones": [
+        "IDE Paralelo",
+        "PCIe",
+        "PS/2",
+        "AGP"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "Los SSD NVMe se comunican directamente mediante carriles PCIe (x4 habitualmente), superando ampliamente a SATA.",
+      "pista": "Es el mismo bus de expansión de alta velocidad usado por las tarjetas gráficas."
+    }
+  ]
+}

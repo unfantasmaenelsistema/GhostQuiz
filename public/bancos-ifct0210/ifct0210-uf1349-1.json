@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ifct0210-uf1349-1",
+  "titulo": "UF1349 I · Arquitectura y Subsistema Físico",
+  "descripcion": "CPU, CISC/RISC, jerarquía de memorias, direccionamiento y subsistema de E/S.",
+  "color": "#22d3ee",
+  "preguntas": [
+    {
+      "id": "uf1349a-001",
+      "dificultad": "facil",
+      "enunciado": "¿Cuál de los siguientes elementos forma parte del subsistema físico (hardware) de un sistema informático?",
+      "opciones": [
+        "La unidad central de proceso (CPU)",
+        "El sistema operativo Linux",
+        "Un procesador de textos",
+        "Las normas internas de uso"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El hardware comprende los componentes físicos y electrónicos del equipo, como la CPU, memoria y periféricos.",
+      "pista": "Es algo tangible que se puede tocar físicamente."
+    },
+    {
+      "id": "uf1349a-002",
+      "dificultad": "facil",
+      "enunciado": "¿Qué unidad interna de la CPU realiza sumas, restas y comparaciones lógicas?",
+      "opciones": [
+        "Unidad de Control (UC)",
+        "Unidad Aritmético-Lógica (ALU)",
+        "Memoria ROM",
+        "Controlador SATA"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "La ALU ejecuta todas las operaciones aritméticas y lógicas ordenadas por la unidad de control.",
+      "pista": "Sus siglas en inglés significan Arithmetic Logic Unit."
+    },
+    {
+      "id": "uf1349a-003",
+      "dificultad": "facil",
+      "enunciado": "¿Cuál de estos dispositivos es un periférico exclusivamente de entrada?",
+      "opciones": [
+        "Escáner",
+        "Monitor",
+        "Impresora láser",
+        "Altavoces"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El escáner introduce información digitalizada desde un documento físico hacia el ordenador.",
+      "pista": "Sirve para meter documentos en el equipo, no para mostrarlos."
+    },
+    {
+      "id": "uf1349a-004",
+      "dificultad": "facil",
+      "enunciado": "Dentro de la jerarquía de memorias, ¿cuál es más rápida y cercana al núcleo del procesador?",
+      "opciones": [
+        "Disco duro HDD",
+        "Registros internos de la CPU",
+        "Unidad USB",
+        "Memoria RAM DDR4"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "Los registros internos residen dentro de la propia CPU y ofrecen el menor tiempo de acceso posible.",
+      "pista": "Están incluso por encima de la caché L1 en velocidad."
+    },
+    {
+      "id": "uf1349a-005",
+      "dificultad": "media",
+      "enunciado": "¿Qué caracteriza principalmente a una arquitectura de procesador RISC frente a CISC?",
+      "opciones": [
+        "Instrucciones sencillas y de longitud uniforme que facilitan la segmentación",
+        "Repertorio enorme de instrucciones complejas de longitud muy variable",
+        "Ausencia total de registros internos",
+        "Imposibilidad de ejecutarse en dispositivos móviles"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "RISC (Reduced Instruction Set Computer) simplifica el juego de instrucciones para ejecutarlas en menos ciclos y con mayor eficiencia energética.",
+      "pista": "ARM es el ejemplo más extendido de esta filosofía."
+    },
+    {
+      "id": "uf1349a-006",
+      "dificultad": "media",
+      "enunciado": "¿Qué función cumplen los controladores de periféricos (hardware) en el subsistema de E/S?",
+      "opciones": [
+        "Traducir y gestionar las señales entre el bus del sistema y el dispositivo físico",
+        "Sustituir a la memoria principal cuando se llena",
+        "Encriptar las contraseñas de usuario",
+        "Aumentar el número de núcleos de la CPU"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El controlador adapta las diferencias eléctricas, de velocidad y de protocolo entre la CPU/buses y cada periférico.",
+      "pista": "Actúan como intermediarios físicos entre el sistema central y el periférico."
+    },
+    {
+      "id": "uf1349a-007",
+      "dificultad": "media",
+      "enunciado": "¿Cuál es el papel principal de la Unidad de Control (UC) en la CPU?",
+      "opciones": [
+        "Leer, decodificar instrucciones y coordinar el flujo de datos mediante señales de control",
+        "Almacenar de forma permanente el sistema operativo",
+        "Renderizar gráficos en 3D",
+        "Alimentar con corriente continua los ventiladores"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "La UC dirige el ciclo de instrucción indicando a la ALU, registros y buses qué operación toca en cada instante.",
+      "pista": "Es la \"directora de orquesta\" del procesador."
+    },
+    {
+      "id": "uf1349a-008",
+      "dificultad": "media",
+      "enunciado": "En el subsistema de memoria principal, ¿qué propiedad distingue a una RAM dinámica (DRAM) de una estática (SRAM)?",
+      "opciones": [
+        "La DRAM usa condensadores que requieren refresco periódico",
+        "La DRAM es más cara y se usa habitualmente como caché L1",
+        "La SRAM pierde los datos aunque siga conectada a la corriente",
+        "La DRAM no es volátil"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "La DRAM es más densa y económica para memoria principal, pero necesita ciclos de refresco; la SRAM se usa en cachés por su rapidez.",
+      "pista": "La letra \"D\" implica que su carga se descarga con el tiempo."
+    },
+    {
+      "id": "uf1349a-009",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué técnica de E/S permite a un dispositivo transferir bloques directamente a la RAM sin ocupar continuamente a la CPU?",
+      "opciones": [
+        "Acceso directo a memoria (DMA)",
+        "E/S programada por encuesta (polling)",
+        "Bit de paridad simple",
+        "Multiplexación de teclado"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El controlador DMA gestiona la transferencia entre periférico y memoria liberando a la CPU hasta emitir una interrupción al finalizar.",
+      "pista": "Sus siglas son DMA."
+    },
+    {
+      "id": "uf1349a-010",
+      "dificultad": "dificil",
+      "enunciado": "Si una CPU tiene un bus de direcciones de 32 bits con direccionamiento al byte, ¿cuál es su espacio máximo teórico de memoria?",
+      "opciones": [
+        "2 GB",
+        "4 GB",
+        "16 GB",
+        "64 GB"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "Con 32 bits se pueden direccionar 2³² bytes, lo que equivale exactamente a 4.294.967.296 bytes (4 GiB / 4 GB).",
+      "pista": "Calcula 2 elevado a 32 bytes."
+    },
+    {
+      "id": "uf1349a-011",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué ventaja aporta la E/S basada en interrupciones frente a la espera activa (polling)?",
+      "opciones": [
+        "La CPU no pierde ciclos preguntando constantemente si el dispositivo está listo",
+        "Elimina la necesidad de controladores en el sistema operativo",
+        "Garantiza latencia cero en redes WAN",
+        "Duplica físicamente el tamaño de la caché L3"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Mediante interrupciones el periférico avisa a la CPU solo cuando requiere atención, optimizando el uso del procesador.",
+      "pista": "El dispositivo \"toca el timbre\" solo cuando termina su tarea."
+    },
+    {
+      "id": "uf1349a-012",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué se entiende por \"mapa de memoria\" en un sistema informático?",
+      "opciones": [
+        "La asignación de rangos de direcciones a RAM, ROM y dispositivos de E/S mapeados",
+        "El diagrama de cables de red de un rack",
+        "El listado de permisos de los usuarios en LDAP",
+        "La tabla de particiones GPT del disco duro"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El mapa de memoria muestra cómo se reparte el espacio de direccionamiento físico entre las distintas memorias y registros de periféricos.",
+      "pista": "Asocia bloques de direcciones hexadecimales a cada recurso físico."
+    }
+  ]
+}

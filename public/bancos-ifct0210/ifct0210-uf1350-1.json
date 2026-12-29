@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ifct0210-uf1350-1",
+  "titulo": "UF1350 I · Rendimiento, Leyes y SNMP",
+  "descripcion": "Evaluación del rendimiento, cuellos de botella, disponibilidad, ICMP y SNMP.",
+  "color": "#38bdf8",
+  "preguntas": [
+    {
+      "id": "uf1350a-001",
+      "dificultad": "facil",
+      "enunciado": "¿Qué mide la métrica de \"disponibilidad\" de un servicio informático?",
+      "opciones": [
+        "El porcentaje de tiempo en que el servicio está operativo y accesible",
+        "El precio de las licencias anuales",
+        "El número de cables del rack",
+        "El tamaño total del disco duro"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "La disponibilidad refleja el tiempo operativo frente al tiempo total (por ejemplo, 99,9 % de \"tres nueves\").",
+      "pista": "Se expresa habitualmente en los llamados \"nueves\" (99,9 %, 99,99 %)."
+    },
+    {
+      "id": "uf1350a-002",
+      "dificultad": "facil",
+      "enunciado": "¿Qué protocolo de red utiliza principalmente el comando ping para comprobar conectividad?",
+      "opciones": [
+        "ICMP",
+        "SMTP",
+        "FTP",
+        "IMAP"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Ping envía mensajes ICMP Echo Request y espera Echo Reply para verificar alcanzabilidad y latencia.",
+      "pista": "Es un protocolo de mensajes de control en capa de red."
+    },
+    {
+      "id": "uf1350a-003",
+      "dificultad": "facil",
+      "enunciado": "¿Para qué sirve establecer una \"línea base\" (baseline) en un servidor?",
+      "opciones": [
+        "Conocer su comportamiento normal y poder detectar anomalías o degradaciones futuras",
+        "Borrar los archivos de log automáticamente",
+        "Sustituir los backups semanales",
+        "Desactivar las alertas de temperatura"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Comparar las métricas actuales con la línea base revela si un pico o saturación es realmente inusual.",
+      "pista": "Es el punto de referencia en condiciones normales de carga."
+    },
+    {
+      "id": "uf1350a-004",
+      "dificultad": "facil",
+      "enunciado": "¿Cuál es el componente que limita el rendimiento global de un sistema al estar saturado?",
+      "opciones": [
+        "Cuello de botella",
+        "Línea base",
+        "Sensor ambiental",
+        "Agente de inventario"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El cuello de botella es el recurso cuya capacidad restringe el rendimiento máximo del conjunto.",
+      "pista": "Su nombre evoca la parte estrecha de un recipiente."
+    },
+    {
+      "id": "uf1350a-005",
+      "dificultad": "media",
+      "enunciado": "¿Qué diferencia hay entre rendimiento (throughput) y tiempo de respuesta?",
+      "opciones": [
+        "El rendimiento mide tareas por unidad de tiempo; el tiempo de respuesta mide lo que tarda una petición concreta",
+        "Ambos significan exactamente lo mismo",
+        "El rendimiento solo se mide en red y el tiempo de respuesta solo en disco",
+        "El tiempo de respuesta se expresa en megabytes por segundo"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Un sistema puede tener alto caudal (throughput) y a la vez latencia elevada si las colas están llenas.",
+      "pista": "Uno cuenta trabajos terminados por segundo y el otro segundos por trabajo."
+    },
+    {
+      "id": "uf1350a-006",
+      "dificultad": "media",
+      "enunciado": "En una plataforma de monitorización, ¿qué protocolo estándar se usa para consultar métricas y recibir notificaciones (traps) de switches, routers y servidores?",
+      "opciones": [
+        "SNMP",
+        "DHCP",
+        "POP3",
+        "RDP"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "SNMP (Simple Network Management Protocol) consulta agentes mediante OID/MIB y recibe alertas asíncronas (traps).",
+      "pista": "Simple Network Management Protocol."
+    },
+    {
+      "id": "uf1350a-007",
+      "dificultad": "media",
+      "enunciado": "¿Qué estadístico resulta más útil que la media aritmética para detectar picos de latencia sufridos por el 5 % de los usuarios?",
+      "opciones": [
+        "El percentil 95 (p95)",
+        "El valor mínimo",
+        "La moda",
+        "El conteo de discos"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Los percentiles altos (p95, p99) muestran la experiencia real en el peor tramo sin quedar ocultos por valores medios bajos.",
+      "pista": "Deja por debajo al 95 % de las muestras más rápidas."
+    },
+    {
+      "id": "uf1350a-008",
+      "dificultad": "media",
+      "enunciado": "Aproximadamente, ¿cuánto tiempo de inactividad al año permite una disponibilidad de \"tres nueves\" (99,9 %)?",
+      "opciones": [
+        "Unos 5 minutos",
+        "Unas 8 horas y 45 minutos",
+        "Unos 3 días y medio",
+        "Más de 1 mes"
+      ],
+      "indiceCorrecta": 1,
+      "explicacion": "El 0,1 % de 365 días (8.760 horas) equivale a unas 8,76 horas de indisponibilidad al año.",
+      "pista": "Calcula el 0,1 % de 8.760 horas."
+    },
+    {
+      "id": "uf1350a-009",
+      "dificultad": "dificil",
+      "enunciado": "Según la teoría de colas y la ley de la utilización, ¿por qué el tiempo de respuesta se dispara de forma no lineal al acercarse la utilización al 100 %?",
+      "opciones": [
+        "Porque el tiempo de espera en cola crece según U / (1 − U), tendiendo a infinito al acercarse a U = 1",
+        "Porque la red cambia automáticamente a half-duplex",
+        "Porque SNMP bloquea los paquetes cuando supera el 90 %",
+        "Porque el reloj de la CPU se reduce a la mitad"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Con llegadas aleatorias, aunque el recurso aún no esté al 100 %, la cola crece exponencialmente a partir del 70–85 %.",
+      "pista": "Piensa en qué ocurre con el denominador (1 − U) cuando U vale 0,95."
+    },
+    {
+      "id": "uf1350a-010",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué establece la ley del flujo forzado (Forced Flow Law) en análisis operacional?",
+      "opciones": [
+        "Que la tasa de visitas de un dispositivo multiplica el throughput global para dar su propio throughput (X_i = V_i · X)",
+        "Que la disponibilidad siempre decrece linealmente",
+        "Que la RAM debe duplicar al tamaño del disco",
+        "Que ICMP debe priorizarse sobre TCP en producción"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Relaciona el rendimiento de cada recurso con el rendimiento global del sistema mediante el número medio de visitas V_i.",
+      "pista": "Conecta el throughput global X con las visitas por transacción."
+    },
+    {
+      "id": "uf1350a-011",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué ventaja aporta SNMPv3 frente a SNMPv1 y SNMPv2c en entornos de producción?",
+      "opciones": [
+        "Incorpora autenticación y cifrado en lugar de cadenas de comunidad en texto plano",
+        "Elimina la necesidad de red IP",
+        "Sustituye completamente a IPMI fuera de banda",
+        "Funciona únicamente sobre UDP puerto 80"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "SNMPv3 añade integridad, autenticación por usuario y cifrado de los mensajes de gestión.",
+      "pista": "Resuelve el grave problema de seguridad de las \"community strings\"."
+    },
+    {
+      "id": "uf1350a-012",
+      "dificultad": "dificil",
+      "enunciado": "Antes de instalar una plataforma de monitorización centralizada, ¿cuál es un requisito previo clave para evitar saturar la red o perder históricos?",
+      "opciones": [
+        "Dimensionar almacenamiento, CPU/RAM y frecuencia de sondeo acorde al número de métricas y retención",
+        "Desactivar los firewalls internos",
+        "Usar únicamente ICMP cada 10 milisegundos",
+        "Eliminar todas las alertas críticas"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El intervalo de polling y el tiempo de retención determinan directamente el uso de disco, IOPS y tráfico de gestión.",
+      "pista": "Equilibrar granularidad de muestreo, retención y recursos."
+    }
+  ]
+}

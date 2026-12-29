@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ifct0210-uf1351-1",
+  "titulo": "UF1351 I · Software, UI y Activos TI",
+  "descripcion": "Clasificación, ciclo de vida, fin de soporte, diseño de interfaces, repositorios y activos.",
+  "color": "#a78bfa",
+  "preguntas": [
+    {
+      "id": "uf1351a-001",
+      "dificultad": "facil",
+      "enunciado": "¿Cuál de los siguientes es un ejemplo de software de sistema?",
+      "opciones": [
+        "Controlador de red y núcleo del sistema operativo",
+        "Hoja de cálculo financiera",
+        "Videojuego de carreras",
+        "Editor de fotografías"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "El software de sistema gestiona el hardware y sirve de base para ejecutar las aplicaciones de usuario.",
+      "pista": "Permite que el resto de programas puedan funcionar."
+    },
+    {
+      "id": "uf1351a-002",
+      "dificultad": "facil",
+      "enunciado": "¿Qué principio de una buena interfaz de usuario evita que el usuario pierda datos por un clic accidental?",
+      "opciones": [
+        "Prevención de errores",
+        "Saturación visual",
+        "Opacidad",
+        "Redundancia de menús"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Las confirmaciones ante acciones destructivas y las validaciones previas previenen errores humanos.",
+      "pista": "Pedir confirmación antes de borrar un archivo es un ejemplo claro."
+    },
+    {
+      "id": "uf1351a-003",
+      "dificultad": "facil",
+      "enunciado": "¿Qué significa que un software alcance su \"Fin de Soporte\" (EOL / End of Life)?",
+      "opciones": [
+        "Deja de recibir parches de seguridad y actualizaciones oficiales",
+        "Se vuelve automáticamente más rápido",
+        "Pasa a ser hardware",
+        "Solo puede ejecutarse en discos externos"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Mantener software EOL en producción expone al sistema a vulnerabilidades sin corregir.",
+      "pista": "El fabricante ya no publica correcciones de seguridad."
+    },
+    {
+      "id": "uf1351a-004",
+      "dificultad": "facil",
+      "enunciado": "¿Qué hace una herramienta de gestión de activos informáticos (ITAM) como GLPI?",
+      "opciones": [
+        "Inventariar hardware, software, licencias, usuarios y avisos de soporte",
+        "Sustituir al cableado de fibra óptica",
+        "Aumentar el voltaje de la fuente",
+        "Compilar núcleos de Linux"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Las plataformas ITAM centralizan el inventario técnico y administrativo de todo el parque.",
+      "pista": "Sirve para saber qué equipos, programas y licencias tiene la organización."
+    },
+    {
+      "id": "uf1351a-005",
+      "dificultad": "media",
+      "enunciado": "¿Por qué muchas empresas mantienen repositorios internos (espejos o privados) de paquetes?",
+      "opciones": [
+        "Controlar qué versiones se instalan, ahorrar ancho de banda externo y mejorar la seguridad",
+        "Evitar usar sistemas operativos Linux",
+        "Desactivar las firmas criptográficas de los paquetes",
+        "Eliminar la gestión de dependencias"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Los repositorios internos permiten validar actualizaciones antes de desplegarlas en producción.",
+      "pista": "Evita que cada servidor descargue libremente de Internet sin control."
+    },
+    {
+      "id": "uf1351a-006",
+      "dificultad": "media",
+      "enunciado": "¿Qué característica de usabilidad implica mantener colores, iconos y atajos similares en todas las pantallas de una aplicación?",
+      "opciones": [
+        "Coherencia (consistencia)",
+        "Inaccesibilidad",
+        "Latencia",
+        "Obsolescencia"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "La coherencia reduce la curva de aprendizaje y evita confusiones al operar.",
+      "pista": "El usuario espera que el mismo icono signifique lo mismo en toda la app."
+    },
+    {
+      "id": "uf1351a-007",
+      "dificultad": "media",
+      "enunciado": "¿Para qué sirve la función de \"medición de aplicaciones\" (software metering) en un gestor de activos?",
+      "opciones": [
+        "Detectar con qué frecuencia se usan las licencias para optimizar costes y evitar compras innecesarias",
+        "Medir la temperatura de la tarjeta gráfica",
+        "Calcular la longitud de los cables UTP",
+        "Aumentar el tamaño de la base de datos"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Identifica licencias de pago instaladas pero infrautilizadas que pueden reasignarse.",
+      "pista": "Responde a la pregunta: ¿quién abre realmente este programa de pago?"
+    },
+    {
+      "id": "uf1351a-008",
+      "dificultad": "media",
+      "enunciado": "¿Qué propiedad de accesibilidad debe contemplar una buena interfaz?",
+      "opciones": [
+        "Ser operable con teclado, buen contraste y compatible con tecnologías de apoyo",
+        "Usar texto gris claro sobre fondo blanco",
+        "Transmitir información únicamente mediante color rojo/verde",
+        "Ocultar las etiquetas de los formularios"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "La accesibilidad garantiza que todas las personas, incluidas aquellas con diversidad funcional, puedan utilizar el software.",
+      "pista": "Pensada para que nadie quede excluido por contraste, teclado o lectores de pantalla."
+    },
+    {
+      "id": "uf1351a-009",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué riesgo operativo conlleva mantener un servidor crítico con un sistema operativo en fase EOL sin aislamiento adicional?",
+      "opciones": [
+        "Vulnerabilidades conocidas sin parchear, incumplimiento normativo y posibles brechas de seguridad",
+        "Duplicación automática de la memoria caché",
+        "Conversión automática del servidor a virtual",
+        "Exceso de licencias disponibles"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Cuando termina el soporte se acumulan fallos explotables públicamente sin corrección del fabricante.",
+      "pista": "Impacta directamente en seguridad y cumplimiento (ENS, ISO, NIS2)."
+    },
+    {
+      "id": "uf1351a-010",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué ventaja clave aporta un gestor de paquetes frente a copiar ejecutables manualmente en cada equipo?",
+      "opciones": [
+        "Resuelve dependencias, verifica integridad/firmas y facilita actualizaciones y desinstalaciones limpias",
+        "Impide que el software necesite configuración",
+        "Sustituye la copia de seguridad de los datos de usuario",
+        "Elimina la necesidad de permisos de administrador"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Centraliza el ciclo de vida del software evitando conflictos de librerías y descargas inseguras.",
+      "pista": "Automatiza dependencias, firmas digitales y desinstalación."
+    },
+    {
+      "id": "uf1351a-011",
+      "dificultad": "dificil",
+      "enunciado": "En el ciclo de vida del software, ¿qué fase sigue habitualmente al despliegue en producción?",
+      "opciones": [
+        "Operación y mantenimiento",
+        "Estudio de viabilidad inicial",
+        "Desinstalación previa",
+        "Maquetado conceptual"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Una vez en producción, el software entra en operación y mantenimiento (correctivo, adaptativo, evolutivo y preventivo).",
+      "pista": "Es la fase más larga de la vida útil de una aplicación empresarial."
+    },
+    {
+      "id": "uf1351a-012",
+      "dificultad": "dificil",
+      "enunciado": "¿Qué elemento de configuración (CI) es clave separar del código binario de una aplicación al desplegarla en distintos entornos (desarrollo, pruebas, producción)?",
+      "opciones": [
+        "Archivos de parámetros externos, cadenas de conexión y variables de entorno",
+        "El logotipo en formato PNG",
+        "El manual PDF de usuario",
+        "La resolución del monitor"
+      ],
+      "indiceCorrecta": 0,
+      "explicacion": "Externalizar la configuración permite promover el mismo binario entre entornos sin recompilar ni filtrar credenciales.",
+      "pista": "Así la app usa distinta base de datos en pruebas y en producción."
+    }
+  ]
+}
