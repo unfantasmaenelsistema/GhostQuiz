@@ -40,6 +40,7 @@ import { buildDemoManagedBanks } from '../data/demoBanks';
 import {
   createInitialRaceState,
   disconnectPlayer,
+  leavePlayer,
   finishRace,
   getPublicRaceSnapshot,
   reassignPlayerTeam,
@@ -65,6 +66,7 @@ import {
   buildShareUrl,
   countBankDifficulties,
   generateRoomCode,
+  generateSessionKey,
   triggerFileDownload,
 } from '../utils/validation';
 import { PlayerAvatarBadge } from '../utils/avatars';
@@ -72,13 +74,15 @@ import { type AppTheme } from '../utils/theme';
 import { isSoundEnabled, playFinishSound, playStartSound, setSoundEnabled } from '../utils/sound';
 import { ConnectionIndicator } from './ConnectionIndicator';
 import { BankManager } from './BankManager';
+import { BrandLogo } from './Brand';
 import { LiveTrackMap, TrackThumbnail } from './TrackMaps';
 import { QrCodeModal, QrThumbnail } from './QrCodeModal';
 import { ThemeSwitcher } from './ThemeSwitcher';
 import { ConfettiBurst } from './ConfettiBurst';
 import { QuestionCodeBlock, QuestionImage } from './QuestionMedia';
 
-const BANKS_STORAGE_KEY = 'pistaquiz_teacher_banks_v1';
+const BANKS_STORAGE_KEY = 'ghostquiz_teacher_banks_v1';
+const MAX_PLAYERS = 60;
 const COOLDOWN_OPTIONS: CooldownSeconds[] = [0, 3, 5, 8, 12];
 const TIMER_OPTIONS: QuestionTimeLimitSeconds[] = [0, 15, 20, 30, 45, 60];
 const TEAM_COUNT_OPTIONS: TeamCount[] = [2, 3, 4, 5, 6];
@@ -90,7 +94,9 @@ function loadSavedBanks(): ManagedBank[] {
     if (!raw) return buildDemoManagedBanks();
     const parsed = JSON.parse(raw) as unknown;
     if (Array.isArray(parsed)) {
-      return parsed as ManagedBank[];
+      return parsed.filter(
+        (b): b is ManagedBank => Boolean(b) && typeof b.id === 'string' && typeof b.titulo === 'string' && Array.isArray(b.preguntas)
+      );
     }
   } catch {
     // ignore storage errors
@@ -124,6 +130,8 @@ export function HostView({ onBackHome, theme, onThemeChange }: HostViewProps) {
   const hostRef = useRef<QuizPeerHost | null>(null);
   const stateRef = useRef<RaceState>(raceState);
   const peerToPlayerRef = useRef<Map<string, string>>(new Map());
+  // Clave secreta de cada alumno -> playerId público
+  const sessionToPlayerRef = useRef<Map<string, string>>(new Map());
   const preReviewConfigRef = useRef<RoomConfig | null>(null);
 
   stateRef.current = raceState;
@@ -156,7 +164,7 @@ export function HostView({ onBackHome, theme, onThemeChange }: HostViewProps) {
 
   const broadcastState = (next: RaceState) => {
     const snapshot = getPublicRaceSnapshot(next);
-    hostRef.current?.broadcast({ type: 'state', snapshot });
+    hostRef.current?.broadcast({ type: 'state', snapshot }, peerToPlayerRef.current);
   };
 
   const commitState = (next: RaceState, shouldBroadcast = true) => {
@@ -165,20 +173,48 @@ export function HostView({ onBackHome, theme, onThemeChange }: HostViewProps) {
     if (shouldBroadcast) broadcastState(next);
   };
 
+  const dropPeer = (peerId: string, message: string) => {
+    peerToPlayerRef.current.delete(peerId);
+    hostRef.current?.sendTo(peerId, { type: 'kicked', message });
+    hostRef.current?.closePeerConnection(peerId);
+  };
+
+  const sendCurrentQuestion = (playerId: string) => {
+    const player = stateRef.current.players[playerId];
+    if (player?.peerId && player.pendingQuestion) {
+      hostRef.current?.sendTo(player.peerId, {
+        type: 'question',
+        question: toSanitizedQuestion(player.pendingQuestion),
+      });
+    }
+  };
+
   const handleClientMessage = (peerId: string, msg: ClientToHostMessage) => {
     const current = stateRef.current;
 
-    if (msg.type === 'ping') {
-      hostRef.current?.sendTo(peerId, { type: 'pong', ts: msg.ts, serverTime: Date.now() });
-      return;
-    }
-
     if (msg.type === 'join' || msg.type === 'reconnect') {
+      const known = sessionToPlayerRef.current.get(msg.sessionKey);
+      const existing = known ? current.players[known] : undefined;
+      const already = peerToPlayerRef.current.get(peerId);
+      // Una conexión es un solo alumno
+      if (already && current.players[already] && already !== existing?.playerId) return;
+      if (!existing && Object.keys(current.players).length >= MAX_PLAYERS) {
+        hostRef.current?.sendTo(peerId, { type: 'kicked', message: `La sala está completa (${MAX_PLAYERS} alumnos).` });
+        hostRef.current?.closePeerConnection(peerId);
+        return;
+      }
+      // Misma sesión abierta en otra pestaña: manda la última
+      if (existing?.peerId && existing.peerId !== peerId && peerToPlayerRef.current.has(existing.peerId)) {
+        dropPeer(existing.peerId, 'Has abierto la sala en otra pestaña.');
+      }
+      const playerId = existing?.playerId ?? generateSessionKey();
+      sessionToPlayerRef.current.set(msg.sessionKey, playerId);
+
       const result = registerOrReconnectPlayer(current, {
-        playerId: msg.playerId,
+        playerId,
         alias: msg.alias,
         peerId,
-        color: msg.type === 'join' ? msg.color : undefined,
+        color: msg.color,
         avatarIndex: msg.avatarIndex,
       });
       peerToPlayerRef.current.set(peerId, result.player.playerId);
@@ -212,19 +248,24 @@ export function HostView({ onBackHome, theme, onThemeChange }: HostViewProps) {
         question: questionPayload,
         message: result.isReconnect ? 'Sesión recuperada correctamente.' : undefined,
       });
-      hostRef.current?.broadcast({ type: 'state', snapshot });
+      hostRef.current?.broadcast({ type: 'state', snapshot }, peerToPlayerRef.current);
       return;
     }
 
+    // El autor es siempre el dueño de la conexión, nunca lo que diga el mensaje
+    const playerId = peerToPlayerRef.current.get(peerId);
+    if (!playerId || !current.players[playerId]) return;
+
     if (msg.type === 'leave') {
-      const next = disconnectPlayer(current, msg.playerId);
+      peerToPlayerRef.current.delete(peerId);
+      const next = leavePlayer(current, playerId);
       commitState(next, true);
       return;
     }
 
     if (msg.type === 'choose') {
       if (current.phase !== 'running') return;
-      const served = serveQuestionForPlayer(current, msg.playerId, {
+      const served = serveQuestionForPlayer(current, playerId, {
         route: msg.route,
         nodeId: msg.nodeId,
       });
@@ -239,7 +280,7 @@ export function HostView({ onBackHome, theme, onThemeChange }: HostViewProps) {
 
     if (msg.type === 'request_question') {
       if (current.phase !== 'running') return;
-      const served = serveQuestionForPlayer(current, msg.playerId);
+      const served = serveQuestionForPlayer(current, playerId);
       commitState(served.state, true);
       hostRef.current?.sendTo(peerId, {
         type: 'question',
@@ -250,7 +291,7 @@ export function HostView({ onBackHome, theme, onThemeChange }: HostViewProps) {
     }
 
     if (msg.type === 'request_hint') {
-      const hintRes = requestHint(current, msg.playerId, msg.questionId);
+      const hintRes = requestHint(current, playerId, msg.questionId);
       if (hintRes.error || !hintRes.hintText || !hintRes.hintUnlockAt) {
         hostRef.current?.sendTo(peerId, {
           type: 'error',
@@ -272,7 +313,7 @@ export function HostView({ onBackHome, theme, onThemeChange }: HostViewProps) {
     if (msg.type === 'answer' || msg.type === 'timeout') {
       const wasRunning = current.phase === 'running';
       const ans = submitAnswer(current, {
-        playerId: msg.playerId,
+        playerId: playerId,
         questionId: msg.questionId,
         selectedOptionId: msg.type === 'answer' ? msg.selectedOptionId : '__timeout__',
         forceTimeout: msg.type === 'timeout',
@@ -284,6 +325,10 @@ export function HostView({ onBackHome, theme, onThemeChange }: HostViewProps) {
             code: 'answer_rejected',
             message: ans.error || 'Respuesta no válida.',
           });
+        } else if (current.phase === 'running') {
+          // Su reloj se adelantó: se le vuelve a sincronizar
+          hostRef.current?.sendTo(peerId, { type: 'state', snapshot: getPublicRaceSnapshot(current) });
+          sendCurrentQuestion(playerId);
         }
         return;
       }
@@ -303,7 +348,7 @@ export function HostView({ onBackHome, theme, onThemeChange }: HostViewProps) {
         ans.state.config.track.type !== 'fork' &&
         ans.state.config.track.type !== 'sectors'
       ) {
-        const served = serveQuestionForPlayer(ans.state, msg.playerId);
+        const served = serveQuestionForPlayer(ans.state, playerId);
         commitState(served.state, true);
         hostRef.current?.sendTo(peerId, {
           type: 'question',
@@ -337,19 +382,27 @@ export function HostView({ onBackHome, theme, onThemeChange }: HostViewProps) {
         const pid = peerToPlayerRef.current.get(peerId);
         if (pid) {
           peerToPlayerRef.current.delete(peerId);
-          const next = disconnectPlayer(stateRef.current, pid);
-          commitState(next, true);
+          // Si ya ha vuelto por otra conexión, el cierre de la vieja no cuenta
+          if (stateRef.current.players[pid]?.peerId === peerId) {
+            commitState(disconnectPlayer(stateRef.current, pid), true);
+          }
         }
       },
     });
     hostRef.current = host;
     host.start();
 
-    const onBeforeUnload = () => host.destroy();
+    // La partida vive en esta pestaña: avisar antes de cerrarla o recargarla por error
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (Object.keys(stateRef.current.players).length > 0) e.preventDefault();
+    };
+    const onPageHide = () => host.destroy();
     window.addEventListener('beforeunload', onBeforeUnload);
+    window.addEventListener('pagehide', onPageHide);
 
     return () => {
       window.removeEventListener('beforeunload', onBeforeUnload);
+      window.removeEventListener('pagehide', onPageHide);
       host.destroy();
       hostRef.current = null;
     };
@@ -370,6 +423,11 @@ export function HostView({ onBackHome, theme, onThemeChange }: HostViewProps) {
 
   const handleChangeRoomCode = () => {
     const fresh = generateRoomCode(6);
+    [...peerToPlayerRef.current.keys()].forEach((peerId) =>
+      dropPeer(peerId, 'El profesor ha cambiado el código de la sala. Pídele el nuevo.')
+    );
+    sessionToPlayerRef.current.clear();
+    preReviewConfigRef.current = null;
     setRoomCode(fresh);
     const reset = createInitialRaceState(fresh, config, banks);
     commitState(reset, false);
@@ -378,13 +436,7 @@ export function HostView({ onBackHome, theme, onThemeChange }: HostViewProps) {
 
   const handleKickPlayer = (playerId: string) => {
     const player = stateRef.current.players[playerId];
-    if (player?.peerId) {
-      hostRef.current?.sendTo(player.peerId, {
-        type: 'kicked',
-        message: 'El profesor te retiró de la sala.',
-      });
-      hostRef.current?.closePeerConnection(player.peerId);
-    }
+    if (player?.peerId) dropPeer(player.peerId, 'El profesor te retiró de la sala.');
     const next = removePlayer(stateRef.current, playerId);
     commitState(next, true);
   };
@@ -433,8 +485,21 @@ export function HostView({ onBackHome, theme, onThemeChange }: HostViewProps) {
 
   const handlePauseToggle = () => {
     const current = stateRef.current;
-    const next = current.phase === 'paused' ? resumeRace(current) : pauseRace(current);
+    if (current.phase !== 'paused') {
+      commitState(pauseRace(current), true);
+      return;
+    }
+    let next = resumeRace(current);
+    const { type } = next.config.track;
+    if (type === 'sprint' || type === 'tower') {
+      // Quien entró durante la pausa todavía no tiene pregunta
+      Object.values(next.players).forEach((p) => {
+        if (!p.pendingQuestion) next = serveQuestionForPlayer(next, p.playerId).state;
+      });
+    }
     commitState(next, true);
+    // Reenviar la pregunta con el límite de tiempo ya desplazado
+    Object.keys(next.players).forEach(sendCurrentQuestion);
   };
 
   const handleFinishNow = () => {
@@ -469,6 +534,14 @@ export function HostView({ onBackHome, theme, onThemeChange }: HostViewProps) {
         });
       }
     });
+  };
+
+  const handleBackHome = () => {
+    const count = Object.keys(stateRef.current.players).length;
+    if (count > 0 && !window.confirm('Si vuelves al inicio se cierra la sala y se pierde la partida. ¿Salir?')) return;
+    [...peerToPlayerRef.current.keys()].forEach((peerId) => dropPeer(peerId, 'El profesor ha cerrado la sala.'));
+    // Margen para que el aviso salga antes de cerrar la conexión
+    window.setTimeout(onBackHome, count > 0 ? 300 : 0);
   };
 
   const handleToggleFullscreen = () => {
@@ -510,7 +583,8 @@ export function HostView({ onBackHome, theme, onThemeChange }: HostViewProps) {
 
   const handleExportCsv = () => {
     const csv = buildResultsCsv(snapshot.players, snapshot.topicStats, snapshot.teams);
-    triggerFileDownload(`resultados-${roomCode}.csv`, csv, 'text/csv;charset=utf-8');
+    // El BOM hace que Excel lea bien las tildes
+    triggerFileDownload(`resultados-${roomCode}.csv`, `\ufeff${csv}`, 'text/csv;charset=utf-8');
   };
 
   const elapsedSeconds = useMemo(() => {
@@ -571,7 +645,7 @@ export function HostView({ onBackHome, theme, onThemeChange }: HostViewProps) {
         <div className="flex items-center gap-3 sm:gap-4 min-w-0">
           <button
             type="button"
-            onClick={onBackHome}
+            onClick={handleBackHome}
             aria-label="Volver al inicio"
             className="inline-flex items-center gap-1.5 text-sm gq-muted hover:opacity-80 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
           >
@@ -579,7 +653,8 @@ export function HostView({ onBackHome, theme, onThemeChange }: HostViewProps) {
             <span className="hidden sm:inline">Inicio</span>
           </button>
           <span className="gq-subtle" aria-hidden="true">|</span>
-          <span className="font-display text-lg font-bold tracking-tight gq-text whitespace-nowrap shrink-0">
+          <span className="inline-flex items-center gap-2 font-display text-lg font-bold tracking-tight gq-text whitespace-nowrap shrink-0">
+            <BrandLogo className="h-6" />
             GhostQuiz
           </span>
           <span className="hidden md:inline text-xs font-mono gq-muted whitespace-nowrap shrink-0">
@@ -1111,7 +1186,7 @@ export function HostView({ onBackHome, theme, onThemeChange }: HostViewProps) {
                       </button>
                     )}
                     <span className="font-mono text-sm font-bold gq-accent-text tabular-nums">
-                      {snapshot.players.length}
+                      {snapshot.players.filter((p) => p.connected).length}
                     </span>
                   </div>
                 </div>
@@ -1342,6 +1417,15 @@ export function HostView({ onBackHome, theme, onThemeChange }: HostViewProps) {
                               <span className="text-red-400">{p.wrongCount}</span>
                             </div>
                           </div>
+                          <button
+                            type="button"
+                            onClick={() => handleKickPlayer(p.playerId)}
+                            aria-label={`Expulsar a ${p.alias}`}
+                            title={`Expulsar a ${p.alias}`}
+                            className="p-1 gq-subtle hover:text-red-400 transition-colors cursor-pointer shrink-0"
+                          >
+                            <UserMinus className="w-3.5 h-3.5" />
+                          </button>
                         </div>
                       );
                     })}

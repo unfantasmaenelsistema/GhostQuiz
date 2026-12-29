@@ -52,12 +52,12 @@
       "dificultad": "facil",
       "enunciado": "¿Qué es recomendable hacer justo antes de realizar una actualización mayor o reinstalación del sistema operativo?",
       "opciones": [
-        "Borrar el historial del navegador únicamente",
-        "Realizar una copia de seguridad de los datos importantes",
-        "Desinstalar el antivirus de la BIOS",
-        "Quitar la pasta térmica de la CPU"
+        "Desfragmentar el disco SSD para acelerar la instalación",
+        "Desactivar la contraseña del usuario administrador",
+        "Hacer una copia de seguridad de los datos importantes",
+        "Actualizar todos los programas a su última versión"
       ],
-      "indiceCorrecta": 1,
+      "indiceCorrecta": 2,
       "explicacion": "Una copia de seguridad protege documentos y configuraciones ante cualquier fallo durante el proceso.",
       "pista": "Evita pérdidas irreversibles si se corta la luz o falla el particionado."
     },
@@ -66,12 +66,12 @@
       "dificultad": "media",
       "enunciado": "¿Qué libertad garantiza la \"libertad 1\" del software libre (p. ej. licencia GPL)?",
       "opciones": [
-        "Ejecutar el programa solo con conexión a Internet",
-        "Estudiar cómo funciona el programa y modificarlo (requiere código fuente)",
-        "Vender hardware sin garantía",
-        "Prohibir la redistribución de copias"
+        "Ejecutar el programa con cualquier propósito que se quiera",
+        "Redistribuir copias exactas para ayudar a otras personas",
+        "Distribuir a terceros copias de las versiones modificadas",
+        "Estudiar cómo funciona el programa y modificarlo"
       ],
-      "indiceCorrecta": 1,
+      "indiceCorrecta": 3,
       "explicacion": "Las cuatro libertades (0 a 3) incluyen ejecutar, estudiar/modificar, redistribuir copias y distribuir mejoras.",
       "pista": "El acceso al código fuente es condición imprescindible."
     },
@@ -81,9 +81,9 @@
       "enunciado": "¿Qué tipo de instalación conserva el sistema anterior en una partición separada permitiendo elegir cuál iniciar?",
       "opciones": [
         "Arranque dual (dual boot)",
-        "Instalación destructiva",
-        "Formateo a bajo nivel",
-        "Actualización en caliente"
+        "Instalación limpia con formateo",
+        "Actualización sobre el sistema previo",
+        "Restauración de una imagen de disco"
       ],
       "indiceCorrecta": 0,
       "explicacion": "El arranque dual instala dos SO en particiones o discos distintos y un gestor de arranque permite seleccionarlos.",
@@ -108,10 +108,10 @@
       "dificultad": "media",
       "enunciado": "¿Qué debe incluirse en la documentación posterior a la instalación de un sistema operativo?",
       "opciones": [
-        "Únicamente el precio del teclado",
-        "Versión del SO, esquema de particiones, controladores, red e incidencias",
-        "Solo una captura del fondo de pantalla",
-        "Contraseñas en texto plano pegadas en el monitor"
+        "Contraseñas de los usuarios escritas en texto plano",
+        "Versión del SO, particiones, controladores e incidencias",
+        "Historial de navegación y descargas del usuario anterior",
+        "Precio de compra de cada componente y nombre del vendedor"
       ],
       "indiceCorrecta": 1,
       "explicacion": "Una buena ficha técnica documenta hardware, particionado, versión, drivers y parámetros de configuración.",
@@ -122,12 +122,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué ventaja clave aporta una tabla de particiones GPT frente a MBR en discos modernos?",
       "opciones": [
-        "Solo permite 4 particiones primarias",
-        "Admite discos mayores de 2 TB y hasta 128 particiones en Windows",
-        "Funciona únicamente en disquetes",
-        "No almacena copia redundante de la tabla de particiones"
+        "Admite como máximo 4 particiones primarias en discos de hasta 2 TB",
+        "Es compatible con todos los equipos que solo tienen BIOS heredada",
+        "Admite discos de más de 2 TB y más de 4 particiones primarias",
+        "Comprime los datos de cada partición para ahorrar espacio en el disco"
       ],
-      "indiceCorrecta": 1,
+      "indiceCorrecta": 2,
       "explicacion": "GPT supera el límite de 2 TB de MBR, ofrece hasta 128 particiones y guarda una copia de respaldo al final del disco.",
       "pista": "Es la compañera estándar del firmware UEFI."
     },
@@ -137,11 +137,11 @@
       "enunciado": "¿Qué tipo de copia de seguridad copia solo los archivos modificados desde la última copia completa?",
       "opciones": [
         "Copia completa",
-        "Copia diferencial",
-        "Copia espejo en caliente",
-        "Clonación sector a sector"
+        "Copia espejo (mirror)",
+        "Clonación sector a sector",
+        "Copia diferencial"
       ],
-      "indiceCorrecta": 1,
+      "indiceCorrecta": 3,
       "explicacion": "La diferencial toma siempre como referencia la última copia completa; la incremental parte de la última copia de cualquier tipo.",
       "pista": "Para restaurar solo hacen falta la completa y la última copia de este tipo."
     },
@@ -150,12 +150,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Cuál es el rasgo principal de las distribuciones Linux tipo \"rolling release\" como Arch Linux?",
       "opciones": [
-        "Nunca se actualizan los paquetes",
         "Se actualizan de forma continua sin grandes saltos de versión",
-        "Solo permiten entorno de escritorio GNOME",
-        "No utilizan gestor de paquetes"
+        "Publican una versión estable cada dos años con soporte prolongado",
+        "Solo reciben parches de seguridad y nunca versiones nuevas",
+        "Se reinstalan desde cero cada vez que aparece una versión nueva"
       ],
-      "indiceCorrecta": 1,
+      "indiceCorrecta": 0,
       "explicacion": "Una rolling release entrega versiones nuevas de kernel y software continuamente en lugar de lanzamientos bianuales.",
       "pista": "Contrasta con el modelo LTS de liberación fija."
     },
@@ -164,12 +164,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué verificación es fundamental realizar en las pruebas de arranque y parada tras instalar un SO?",
       "opciones": [
-        "Comprobar que arranca sin errores críticos y se apaga limpiamente liberando servicios",
-        "Desconectar el cable de corriente en seco para medir velocidad",
-        "Aumentar el voltaje de la RAM al máximo",
-        "Eliminar el archivo de arranque EFI"
+        "Que arranca en menos de diez segundos aunque muestre errores",
+        "Que arranca sin errores críticos y se apaga limpiamente",
+        "Que se recupera después de cortar la corriente en caliente",
+        "Que mantiene todos los servicios activos tras el apagado"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "Probar arranque en frío, reinicio y apagado ordenado valida kernel, drivers, montaje de discos y servicios.",
       "pista": "Evita corrupción de datos por cierres forzados."
     }

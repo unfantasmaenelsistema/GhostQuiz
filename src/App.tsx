@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Ghost, Users, GraduationCap, ArrowRight } from 'lucide-react';
+import { Users, GraduationCap, ArrowRight } from 'lucide-react';
+import { BrandLogo, REPO_URL, SITE_URL } from './components/Brand';
 import { HostView } from './components/HostView';
 import { StudentView } from './components/StudentView';
 import { ThemeSwitcher } from './components/ThemeSwitcher';
@@ -51,16 +52,17 @@ export default function App() {
 
   return (
     <div className="gq-page min-h-screen flex flex-col transition-colors">
-      <div className="w-full max-w-5xl mx-auto px-5 pt-5 flex justify-end">
+      <div className="w-full max-w-5xl mx-auto px-5 pt-5 flex items-center justify-between gap-3">
+        <a href={SITE_URL} target="_blank" rel="noopener" className="text-sm font-semibold gq-muted hover:opacity-80">
+          Un Fantasma en el Sistema
+        </a>
         <ThemeSwitcher theme={theme} onChange={setTheme} />
       </div>
 
       <main className="flex-1 w-full max-w-5xl mx-auto px-5 py-10 sm:py-14 flex flex-col justify-center gap-12">
         {/* Hero Brand Lockup */}
         <section className="space-y-4 text-center max-w-2xl mx-auto">
-          <div className="gq-card inline-flex items-center justify-center w-14 h-14 rounded-2xl border mb-1 shadow-sm">
-            <Ghost className="w-7 h-7 gq-accent-text" aria-hidden="true" />
-          </div>
+          <BrandLogo className="h-24 mx-auto" />
           <h1
             className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight gq-text"
             style={{ textWrap: 'balance' }}
@@ -68,7 +70,7 @@ export default function App() {
             GhostQuiz
           </h1>
           <p className="text-base sm:text-lg gq-muted leading-relaxed">
-            Carreras multijugador de preguntas en tiempo real para el aula. Conecta directamente por P2P sin servidores, sin cuentas y con 4 recorridos distintos hacia la meta.
+            Carreras multijugador de preguntas en tiempo real para el aula. Conexión directa entre navegadores, sin cuentas ni servidor propio, y 4 recorridos distintos hacia la meta.
           </p>
         </section>
 
@@ -124,7 +126,7 @@ export default function App() {
         </section>
 
         {/* Quiet Feature Strip */}
-        <footer className="text-center text-xs font-mono gq-subtle flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+        <p className="text-center text-xs font-mono gq-subtle flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
           <span>Sprint lineal</span>
           <span aria-hidden="true">·</span>
           <span>Bifurcación Segura/Riesgo</span>
@@ -132,8 +134,19 @@ export default function App() {
           <span>Mapa de Sectores</span>
           <span aria-hidden="true">·</span>
           <span>Ascenso con Checkpoints</span>
-        </footer>
+        </p>
       </main>
+
+      <footer className="border-t gq-divider px-6 py-5 text-center text-xs gq-muted">
+        GhostQuiz es un proyecto de{' '}
+        <a href={SITE_URL} target="_blank" rel="noopener" className="font-medium gq-accent-text underline-offset-4 hover:underline">
+          Un Fantasma en el Sistema
+        </a>
+        {' · '}
+        <a href={REPO_URL} target="_blank" rel="noopener" className="underline-offset-4 hover:underline">
+          Código en GitHub
+        </a>
+      </footer>
     </div>
   );
 }

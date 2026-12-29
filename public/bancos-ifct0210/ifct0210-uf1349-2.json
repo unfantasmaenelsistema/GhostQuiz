@@ -10,12 +10,12 @@
       "dificultad": "facil",
       "enunciado": "¿Cuál de estos artículos se considera material fungible de un sistema informático?",
       "opciones": [
-        "Cartucho de tóner o cinta entintada",
         "Placa base del servidor",
-        "Procesador Xeon",
-        "Chasis del rack"
+        "Procesador del servidor",
+        "Cartucho de tóner",
+        "Chasis del armario rack"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "El material fungible se consume o desgasta con el uso habitual y debe reponerse periódicamente.",
       "pista": "Es algo que se agota tras imprimir o usar el equipo."
     },
@@ -24,12 +24,12 @@
       "dificultad": "facil",
       "enunciado": "En una impresora matricial, ¿qué componente golpea la cinta entintada para formar los caracteres sobre el papel?",
       "opciones": [
-        "El cabezal de impresión con agujas",
-        "El fusor térmico",
-        "El tambor láser",
-        "La fuente conmutada"
+        "El fusor térmico con rodillo de presión",
+        "El tambor fotoconductor láser",
+        "El inyector piezoeléctrico de tinta",
+        "El cabezal de impresión con agujas"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "Las impresoras matriciales son de impacto: las agujas del cabezal golpean la cinta contra el papel.",
       "pista": "Funciona mediante pequeños impactos mecánicos."
     },
@@ -38,10 +38,10 @@
       "dificultad": "facil",
       "enunciado": "¿Para qué sirve la cinta entintada en una impresora matricial?",
       "opciones": [
-        "Aportar la tinta que el cabezal transfiere por impacto al papel",
-        "Refrigerar el eje guía del carro",
-        "Arrastrar el papel continuo por los agujeros",
-        "Limpiar el polvo de la placa base"
+        "Aportar la tinta que el cabezal transfiere por impacto",
+        "Arrastrar el papel continuo por sus orificios laterales",
+        "Fijar el tóner al papel mediante calor y presión",
+        "Limpiar las agujas del cabezal después de cada línea"
       ],
       "indiceCorrecta": 0,
       "explicacion": "Al golpear la cinta entre el cabezal y el papel queda impreso el punto o carácter.",
@@ -52,12 +52,12 @@
       "dificultad": "facil",
       "enunciado": "¿Cuál es el documento que recoge los riesgos químicos, manipulación segura y primeros auxilios de un producto fungible peligroso?",
       "opciones": [
+        "Declaración de conformidad CE",
         "Ficha de Datos de Seguridad (FDS)",
-        "Manual de la BIOS",
-        "Factura de compra",
-        "Certificado SSL"
+        "Certificado de garantía del fabricante",
+        "Hoja de especificaciones técnicas"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "Las FDS (SDS en inglés) detallan peligros, EPI recomendados, almacenamiento y actuación ante accidentes o vertidos.",
       "pista": "Sus siglas son FDS."
     },
@@ -66,12 +66,12 @@
       "dificultad": "media",
       "enunciado": "¿Qué regula el Reglamento europeo CLP en relación con envases de productos químicos y fungibles peligrosos?",
       "opciones": [
-        "Clasificación, etiquetado y envasado mediante pictogramas de peligro",
-        "Velocidad mínima de impresión por minuto",
-        "Garantía comercial de las placas base",
-        "Formato de las copias de seguridad incrementales"
+        "Límites de ruido y emisión de ozono de las impresoras de oficina",
+        "Plazos de garantía y devolución de los consumibles originales",
+        "Clasificación, etiquetado y envasado con pictogramas de peligro",
+        "Tarifas de reciclaje que paga el usuario al comprar un cartucho"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "CLP establece los rombos de borde rojo con pictogramas, palabras de advertencia e indicaciones H y P.",
       "pista": "Classification, Labelling and Packaging."
     },
@@ -80,12 +80,12 @@
       "dificultad": "media",
       "enunciado": "¿Qué función tiene el tractor de arrastre en una impresora matricial?",
       "opciones": [
-        "Avanzar el papel continuo perforado de forma precisa y alineada",
-        "Secar la tinta mediante calor",
-        "Sustituir la cinta automáticamente",
-        "Medir el grosor de las tarjetas plásticas"
+        "Mover el cabezal de izquierda a derecha sobre el eje guía",
+        "Avanzar la cinta entintada para que no se gaste en un punto",
+        "Separar las copias autocopiativas al terminar la impresión",
+        "Avanzar el papel continuo perforado de forma alineada"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "Los pines del tractor encajan en las perforaciones laterales del papel continuo (papel fanfold) evitando atascos.",
       "pista": "Sujeta las perforaciones de los laterales del papel continuo."
     },
@@ -94,10 +94,10 @@
       "dificultad": "media",
       "enunciado": "¿Para qué se ajusta la palanca de grosor en una impresora matricial?",
       "opciones": [
-        "Adaptar la distancia del cabezal al papel según el número de copias autocopiativas",
-        "Cambiar el idioma del panel de control",
-        "Aumentar la memoria RAM de la impresora",
-        "Activar la conexión Ethernet"
+        "Adaptar la distancia del cabezal al papel según el número de copias",
+        "Aumentar la fuerza con la que el tractor arrastra el papel continuo",
+        "Elegir entre calidad de borrador y calidad de carta (NLQ)",
+        "Compensar el desgaste de la cinta entintada aumentando el contraste"
       ],
       "indiceCorrecta": 0,
       "explicacion": "En formularios multicopia se separa ligeramente el cabezal para evitar manchas y desgaste prematuro.",
@@ -108,12 +108,12 @@
       "dificultad": "media",
       "enunciado": "¿Qué es la Lista Europea de Residuos (LER)?",
       "opciones": [
-        "Un catálogo armonizado de códigos de 6 dígitos para identificar y clasificar cada residuo",
-        "Una norma de direccionamiento IPv6",
-        "Un listado de licencias de software libre",
-        "Un protocolo de inventario IPMI"
+        "Un registro de las empresas autorizadas para transportar residuos",
+        "Un catálogo de códigos de 6 dígitos para clasificar cada residuo",
+        "Una lista de productos químicos cuya venta está prohibida en la UE",
+        "Una etiqueta que mide la eficiencia energética de los equipos"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "La LER asigna códigos numéricos (marcando con asterisco los residuos peligrosos) para su gestión y trazabilidad.",
       "pista": "Cada residuo tiene un código de seis cifras, con asterisco si es peligroso."
     },
@@ -122,12 +122,12 @@
       "dificultad": "dificil",
       "enunciado": "En la normativa de residuos en España (heredera del RD 833/1988 y legislación vigente), ¿qué obligación básica tiene una empresa con residuos peligrosos como tóneres contaminados o baterías?",
       "opciones": [
-        "Entregarlos a un gestor autorizado manteniendo el registro y trazabilidad",
-        "Depositarlos en el contenedor urbano general si caben en la bolsa",
-        "Quemarlos en un patio ventilado",
-        "Guardarlos sin etiquetar en el suelo técnico del CPD"
+        "Depositarlos en el contenedor de envases si están vacíos y bien cerrados",
+        "Almacenarlos sin límite de tiempo en la empresa si están bien etiquetados",
+        "Entregarlos a un gestor autorizado y conservar el registro y la trazabilidad",
+        "Devolverlos siempre al fabricante original sin necesidad de documentación"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "Los residuos peligrosos deben almacenarse segregados y etiquetados, y entregarse exclusivamente a gestores autorizados con documentación de traslado.",
       "pista": "Nunca pueden ir a la basura convencional; exigen gestor autorizado."
     },
@@ -136,24 +136,24 @@
       "dificultad": "dificil",
       "enunciado": "Antes de manipular o sustituir el cabezal o la cinta de una impresora matricial, ¿qué precaución de seguridad es fundamental?",
       "opciones": [
-        "Apagarla, desenchufarla y esperar a que el cabezal se enfríe si acaba de imprimir",
-        "Rociar agua sobre los engranajes para lubricarlos",
-        "Mantener el carro en movimiento para alinear los pines",
-        "Desconectar solo el cable USB manteniendo la red eléctrica"
+        "Dejarla encendida en pausa para que el cabezal quede centrado",
+        "Desconectar solo el cable de datos y mantener la alimentación",
+        "Lanzar una página de prueba y abrir la tapa mientras imprime",
+        "Apagarla, desenchufarla y esperar a que el cabezal se enfríe"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "El cabezal matricial alcanza altas temperaturas durante tiradas largas y el carro puede provocar atrapamientos si sigue alimentado.",
       "pista": "Riesgo de quemadura y de movimiento mecánico del carro."
     },
     {
       "id": "uf1349b-011",
       "dificultad": "dificil",
-      "enunciado": "En el etiquetado CLP, ¿qué indica el asterisco (*) en un código de la Lista Europea de Residuos (LER)?",
+      "enunciado": "¿Qué indica el asterisco (*) en un código de la Lista Europea de Residuos (LER)?",
       "opciones": [
         "Que se trata de un residuo peligroso",
-        "Que es apto para compostaje",
-        "Que es reutilizable sin tratamiento",
-        "Que procede de papel reciclado"
+        "Que puede reutilizarse sin tratamiento",
+        "Que el código está pendiente de revisión",
+        "Que es un residuo de origen doméstico"
       ],
       "indiceCorrecta": 0,
       "explicacion": "Los códigos LER terminados en asterisco designan residuos peligrosos sometidos a controles más estrictos.",
@@ -164,12 +164,12 @@
       "dificultad": "dificil",
       "enunciado": "Al diagnosticar impresión incompleta en líneas horizontales en una impresora matricial, ¿cuál es la causa más probable?",
       "opciones": [
+        "Papel continuo mal alineado en el tractor de arrastre",
         "Aguja rota o bloqueada en el cabezal de impresión",
-        "Fallo en el protocolo SNMP",
-        "Exceso de memoria swap en el servidor",
-        "Certificado de red caducado"
+        "Velocidad de puerto mal configurada en el controlador",
+        "Fusor con temperatura inferior a la necesaria"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "Una banda blanca horizontal continua en cada línea suele delatar una aguja defectuosa o un contacto fallido del cabezal.",
       "pista": "Un solo punto faltante en todas las filas apunta al mecanismo de impacto."
     }

@@ -53,10 +53,10 @@ export function isValidRoomCode(code: string): boolean {
 
 export function formatHostPeerId(roomCode: string): string {
   const clean = normalizeRoomCode(roomCode);
-  return `quizrace-${clean}`;
+  return `ghostquiz-${clean}`;
 }
 
-export function generatePlayerId(): string {
+export function generateSessionKey(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
     return crypto.randomUUID();
   }
@@ -295,8 +295,10 @@ export function slugifyId(text: string): string {
 }
 
 function escapeCsvCell(value: string | number | undefined): string {
-  const str = String(value ?? '');
-  if (/[",\n\r]/.test(str)) {
+  let str = String(value ?? '');
+  // Un alias como "=HYPERLINK(...)" se ejecutaría como fórmula al abrir el CSV en Excel
+  if (typeof value === 'string' && /^[=+\-@\t\r]./.test(str)) str = `'${str}`;
+  if (/[";\n\r]/.test(str)) {
     return `"${str.replace(/"/g, '""')}"`;
   }
   return str;
@@ -311,7 +313,7 @@ export function buildResultsCsv(
   lines.push(
     ['Posicion', 'Alias', 'Equipo', 'Progreso', 'Meta', 'Puntos', 'Bonus_rapidez', 'Aciertos', 'Fallos', 'Precision_%', 'Racha_maxima', 'Estado']
       .map(escapeCsvCell)
-      .join(',')
+      .join(';')
   );
 
   players.forEach((p, idx) => {
@@ -334,27 +336,27 @@ export function buildResultsCsv(
         p.status === 'finished' ? 'Meta' : 'En carrera',
       ]
         .map(escapeCsvCell)
-        .join(',')
+        .join(';')
     );
   });
 
   if (teams.length > 0) {
     lines.push('');
-    lines.push(['Ranking_Equipo', 'Equipo', 'Miembros', 'En_Meta', 'Progreso_Medio_%', 'Puntos_Totales', 'Aciertos', 'Fallos', 'Precision_%'].map(escapeCsvCell).join(','));
+    lines.push(['Ranking_Equipo', 'Equipo', 'Miembros', 'En_Meta', 'Progreso_Medio_%', 'Puntos_Totales', 'Aciertos', 'Fallos', 'Precision_%'].map(escapeCsvCell).join(';'));
     teams.forEach((t, idx) => {
       lines.push(
         [idx + 1, t.name, t.members, t.finished, t.avgProgress, t.totalScore, t.totalCorrect, t.totalWrong, t.accuracy]
           .map(escapeCsvCell)
-          .join(',')
+          .join(';')
       );
     });
   }
 
   if (topicStats.length > 0) {
     lines.push('');
-    lines.push(['Tema', 'Intentos', 'Aciertos', 'Fallos', 'Precision_%'].map(escapeCsvCell).join(','));
+    lines.push(['Tema', 'Intentos', 'Aciertos', 'Fallos', 'Precision_%'].map(escapeCsvCell).join(';'));
     topicStats.forEach((t) => {
-      lines.push([t.titulo, t.attempts, t.correct, t.wrong, t.accuracy].map(escapeCsvCell).join(','));
+      lines.push([t.titulo, t.attempts, t.correct, t.wrong, t.accuracy].map(escapeCsvCell).join(';'));
     });
   }
 

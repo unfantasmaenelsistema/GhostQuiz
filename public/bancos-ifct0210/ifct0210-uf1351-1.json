@@ -10,12 +10,12 @@
       "dificultad": "facil",
       "enunciado": "¿Cuál de los siguientes es un ejemplo de software de sistema?",
       "opciones": [
-        "Controlador de red y núcleo del sistema operativo",
-        "Hoja de cálculo financiera",
-        "Videojuego de carreras",
-        "Editor de fotografías"
+        "Una hoja de cálculo financiera",
+        "Un programa de edición de fotografías",
+        "Un navegador web con extensiones",
+        "El núcleo del sistema operativo"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "El software de sistema gestiona el hardware y sirve de base para ejecutar las aplicaciones de usuario.",
       "pista": "Permite que el resto de programas puedan funcionar."
     },
@@ -25,9 +25,9 @@
       "enunciado": "¿Qué principio de una buena interfaz de usuario evita que el usuario pierda datos por un clic accidental?",
       "opciones": [
         "Prevención de errores",
-        "Saturación visual",
-        "Opacidad",
-        "Redundancia de menús"
+        "Consistencia visual",
+        "Flexibilidad y eficiencia de uso",
+        "Diseño estético y minimalista"
       ],
       "indiceCorrecta": 0,
       "explicacion": "Las confirmaciones ante acciones destructivas y las validaciones previas previenen errores humanos.",
@@ -38,12 +38,12 @@
       "dificultad": "facil",
       "enunciado": "¿Qué significa que un software alcance su \"Fin de Soporte\" (EOL / End of Life)?",
       "opciones": [
-        "Deja de recibir parches de seguridad y actualizaciones oficiales",
-        "Se vuelve automáticamente más rápido",
-        "Pasa a ser hardware",
-        "Solo puede ejecutarse en discos externos"
+        "Deja de funcionar automáticamente en la fecha indicada",
+        "Deja de recibir parches de seguridad y actualizaciones",
+        "Pasa a publicarse con una licencia de software libre",
+        "Solo puede instalarse en equipos con hardware nuevo"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "Mantener software EOL en producción expone al sistema a vulnerabilidades sin corregir.",
       "pista": "El fabricante ya no publica correcciones de seguridad."
     },
@@ -52,12 +52,12 @@
       "dificultad": "facil",
       "enunciado": "¿Qué hace una herramienta de gestión de activos informáticos (ITAM) como GLPI?",
       "opciones": [
-        "Inventariar hardware, software, licencias, usuarios y avisos de soporte",
-        "Sustituir al cableado de fibra óptica",
-        "Aumentar el voltaje de la fuente",
-        "Compilar núcleos de Linux"
+        "Supervisar en tiempo real la latencia de los servicios",
+        "Analizar el tráfico de red en busca de intrusiones",
+        "Inventariar hardware, software, licencias y usuarios",
+        "Desplegar máquinas virtuales según la carga de trabajo"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "Las plataformas ITAM centralizan el inventario técnico y administrativo de todo el parque.",
       "pista": "Sirve para saber qué equipos, programas y licencias tiene la organización."
     },
@@ -66,12 +66,12 @@
       "dificultad": "media",
       "enunciado": "¿Por qué muchas empresas mantienen repositorios internos (espejos o privados) de paquetes?",
       "opciones": [
-        "Controlar qué versiones se instalan, ahorrar ancho de banda externo y mejorar la seguridad",
-        "Evitar usar sistemas operativos Linux",
-        "Desactivar las firmas criptográficas de los paquetes",
-        "Eliminar la gestión de dependencias"
+        "Evitar que los paquetes tengan que ir firmados por su desarrollador",
+        "Instalar programas comerciales sin tener que comprar su licencia",
+        "Impedir que los servidores reciban actualizaciones de seguridad",
+        "Controlar qué versiones se instalan y ahorrar ancho de banda externo"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "Los repositorios internos permiten validar actualizaciones antes de desplegarlas en producción.",
       "pista": "Evita que cada servidor descargue libremente de Internet sin control."
     },
@@ -81,9 +81,9 @@
       "enunciado": "¿Qué característica de usabilidad implica mantener colores, iconos y atajos similares en todas las pantallas de una aplicación?",
       "opciones": [
         "Coherencia (consistencia)",
-        "Inaccesibilidad",
-        "Latencia",
-        "Obsolescencia"
+        "Prevención de errores",
+        "Visibilidad del estado del sistema",
+        "Control y libertad del usuario"
       ],
       "indiceCorrecta": 0,
       "explicacion": "La coherencia reduce la curva de aprendizaje y evita confusiones al operar.",
@@ -94,12 +94,12 @@
       "dificultad": "media",
       "enunciado": "¿Para qué sirve la función de \"medición de aplicaciones\" (software metering) en un gestor de activos?",
       "opciones": [
-        "Detectar con qué frecuencia se usan las licencias para optimizar costes y evitar compras innecesarias",
-        "Medir la temperatura de la tarjeta gráfica",
-        "Calcular la longitud de los cables UTP",
-        "Aumentar el tamaño de la base de datos"
+        "Medir cuánta memoria consume cada aplicación para ampliar los equipos",
+        "Detectar con qué frecuencia se usan las licencias para optimizar su coste",
+        "Comprobar si las aplicaciones instaladas tienen vulnerabilidades conocidas",
+        "Calcular cuánto tardan los usuarios en completar cada tarea habitual"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "Identifica licencias de pago instaladas pero infrautilizadas que pueden reasignarse.",
       "pista": "Responde a la pregunta: ¿quién abre realmente este programa de pago?"
     },
@@ -108,12 +108,12 @@
       "dificultad": "media",
       "enunciado": "¿Qué propiedad de accesibilidad debe contemplar una buena interfaz?",
       "opciones": [
-        "Ser operable con teclado, buen contraste y compatible con tecnologías de apoyo",
-        "Usar texto gris claro sobre fondo blanco",
-        "Transmitir información únicamente mediante color rojo/verde",
-        "Ocultar las etiquetas de los formularios"
+        "Transmitir los errores únicamente con el color rojo",
+        "Sustituir las etiquetas por iconos sin texto alternativo",
+        "Poder manejarse con teclado y tener buen contraste",
+        "Mostrar los mensajes durante un segundo como máximo"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "La accesibilidad garantiza que todas las personas, incluidas aquellas con diversidad funcional, puedan utilizar el software.",
       "pista": "Pensada para que nadie quede excluido por contraste, teclado o lectores de pantalla."
     },
@@ -122,12 +122,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué riesgo operativo conlleva mantener un servidor crítico con un sistema operativo en fase EOL sin aislamiento adicional?",
       "opciones": [
-        "Vulnerabilidades conocidas sin parchear, incumplimiento normativo y posibles brechas de seguridad",
-        "Duplicación automática de la memoria caché",
-        "Conversión automática del servidor a virtual",
-        "Exceso de licencias disponibles"
+        "Bloqueo automático de las licencias por el fabricante",
+        "Pérdida inmediata de los datos guardados en el servidor",
+        "Incompatibilidad con cualquier copia de seguridad previa",
+        "Vulnerabilidades conocidas que quedan sin parchear"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "Cuando termina el soporte se acumulan fallos explotables públicamente sin corrección del fabricante.",
       "pista": "Impacta directamente en seguridad y cumplimiento (ENS, ISO, NIS2)."
     },
@@ -136,10 +136,10 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué ventaja clave aporta un gestor de paquetes frente a copiar ejecutables manualmente en cada equipo?",
       "opciones": [
-        "Resuelve dependencias, verifica integridad/firmas y facilita actualizaciones y desinstalaciones limpias",
-        "Impide que el software necesite configuración",
-        "Sustituye la copia de seguridad de los datos de usuario",
-        "Elimina la necesidad de permisos de administrador"
+        "Resuelve dependencias, verifica firmas y facilita las actualizaciones",
+        "Garantiza que el software no contiene ningún fallo de programación",
+        "Permite instalar cualquier programa sin permisos de administrador",
+        "Convierte los ejecutables de un sistema operativo al formato de otro"
       ],
       "indiceCorrecta": 0,
       "explicacion": "Centraliza el ciclo de vida del software evitando conflictos de librerías y descargas inseguras.",
@@ -150,12 +150,12 @@
       "dificultad": "dificil",
       "enunciado": "En el ciclo de vida del software, ¿qué fase sigue habitualmente al despliegue en producción?",
       "opciones": [
+        "Análisis de requisitos",
         "Operación y mantenimiento",
-        "Estudio de viabilidad inicial",
-        "Desinstalación previa",
-        "Maquetado conceptual"
+        "Diseño de la arquitectura",
+        "Pruebas de integración del código"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "Una vez en producción, el software entra en operación y mantenimiento (correctivo, adaptativo, evolutivo y preventivo).",
       "pista": "Es la fase más larga de la vida útil de una aplicación empresarial."
     },
@@ -164,12 +164,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué elemento de configuración (CI) es clave separar del código binario de una aplicación al desplegarla en distintos entornos (desarrollo, pruebas, producción)?",
       "opciones": [
-        "Archivos de parámetros externos, cadenas de conexión y variables de entorno",
-        "El logotipo en formato PNG",
-        "El manual PDF de usuario",
-        "La resolución del monitor"
+        "Bibliotecas compiladas de las que depende el programa para funcionar",
+        "Pruebas unitarias que se ejecutan antes de compilar la aplicación",
+        "Parámetros externos, cadenas de conexión y variables de entorno",
+        "Comentarios y documentación técnica incluidos en el código fuente"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "Externalizar la configuración permite promover el mismo binario entre entornos sin recompilar ni filtrar credenciales.",
       "pista": "Así la app usa distinta base de datos en pruebas y en producción."
     }

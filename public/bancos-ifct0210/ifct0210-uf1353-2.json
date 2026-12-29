@@ -10,12 +10,12 @@
       "dificultad": "facil",
       "enunciado": "¿Qué función cumple un sistema SIEM en seguridad informática?",
       "opciones": [
-        "Recopilar, normalizar y correlacionar logs de múltiples fuentes para detectar incidentes y alertar",
-        "Sustituir las fuentes de alimentación del servidor",
-        "Formatear discos duros en NTFS",
-        "Diseñar interfaces gráficas web"
+        "Bloquear en el perímetro las conexiones que no cumplen las reglas establecidas",
+        "Recopilar y correlacionar registros de varias fuentes para detectar incidentes",
+        "Buscar vulnerabilidades en los equipos simulando los ataques más habituales",
+        "Guardar copias cifradas de los servidores para recuperarlos tras un ataque"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "Un SIEM (Security Information and Event Management) centraliza trazas y descubre patrones de ataque combinando eventos.",
       "pista": "Une la gestión de información y de eventos de seguridad en un solo lugar."
     },
@@ -24,12 +24,12 @@
       "dificultad": "facil",
       "enunciado": "En el registro de Seguridad de Windows, ¿qué identifica habitualmente el Event ID 4625?",
       "opciones": [
+        "Inicio de sesión realizado con éxito",
+        "Creación de una nueva cuenta de usuario",
         "Intento fallido de inicio de sesión",
-        "Reinicio correcto del servidor",
-        "Impresión completada",
-        "Cambio de fondo de pantalla"
+        "Borrado del registro de auditoría"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "4624 corresponde a inicio de sesión correcto y 4625 a intento fallido (clave para detectar fuerza bruta).",
       "pista": "Un pico brusco de este evento suele delatar ataques de contraseña."
     },
@@ -52,12 +52,12 @@
       "dificultad": "facil",
       "enunciado": "¿Para qué sirve la \"normalización\" de logs en un SIEM?",
       "opciones": [
-        "Transformar formatos distintos (Windows, Linux, firewall) a un esquema común para poder correlacionarlos",
-        "Eliminar todas las direcciones IP de los registros",
-        "Reducir la resolución de la pantalla",
-        "Traducir el código fuente a inglés"
+        "Eliminar los registros repetidos para reducir el espacio que ocupan en disco",
+        "Cifrar los registros para que nadie pueda modificarlos después de recibirlos",
+        "Ordenar los registros por gravedad para que el analista vea antes los críticos",
+        "Convertir formatos distintos a un esquema común para poder correlacionarlos"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "Normalizar campos como `src_ip`, `user` y `timestamp` permite buscar y correlacionar entre fabricantes distintos.",
       "pista": "Hace que todos los logs \"hablen el mismo idioma\" en sus campos."
     },
@@ -66,10 +66,10 @@
       "dificultad": "media",
       "enunciado": "¿Qué hace la herramienta `auditd` en sistemas Linux?",
       "opciones": [
-        "Audita llamadas al sistema, accesos a archivos sensibles y comandos ejecutados por los usuarios",
-        "Gestiona el particionado RAID",
-        "Asigna direcciones IP por DHCP",
-        "Clona discos completos por red"
+        "Audita llamadas al sistema y accesos a archivos sensibles",
+        "Bloquea las direcciones IP tras varios intentos fallidos",
+        "Comprueba si los paquetes instalados tienen actualizaciones",
+        "Rota y comprime los registros cuando alcanzan cierto tamaño"
       ],
       "indiceCorrecta": 0,
       "explicacion": "Con reglas en `/etc/audit/`, `auditd` vigila modificaciones en ficheros críticos como `/etc/passwd` o `/etc/sudoers`.",
@@ -80,12 +80,12 @@
       "dificultad": "media",
       "enunciado": "¿Qué aporta Sysmon en equipos Windows frente a los logs básicos del sistema?",
       "opciones": [
-        "Telemetría detallada de creación de procesos (con hash), conexiones de red, DNS y cambios en el registro",
-        "Edición de hojas de cálculo en segundo plano",
-        "Compresión automática de backups",
-        "Control térmico de la impresora matricial"
+        "Bloqueo automático de los programas que no llevan firma digital",
+        "Detalle de la creación de procesos, conexiones de red y consultas DNS",
+        "Copia de los registros en la nube de Microsoft durante diez años",
+        "Análisis de los correos entrantes en busca de archivos adjuntos peligrosos"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "Sysmon (de Sysinternals) enriquece enormemente los eventos para detección de amenazas y análisis forense.",
       "pista": "Es el complemento favorito de los analistas de seguridad en Windows."
     },
@@ -94,12 +94,12 @@
       "dificultad": "media",
       "enunciado": "¿Qué ventaja ofrece escribir reglas de detección en formato Sigma?",
       "opciones": [
-        "Es un formato genérico independiente del SIEM que luego se traduce a consultas específicas",
-        "Solo funciona en routers antiguos",
-        "Cifra automáticamente las contraseñas en Active Directory",
-        "Desactiva la correlación de eventos"
+        "Es un formato propietario que se ejecuta más rápido en un único SIEM",
+        "Permite analizar archivos binarios en busca de cadenas maliciosas",
+        "Es un formato genérico que se traduce a consultas de cada SIEM",
+        "Permite bloquear paquetes de red según su contenido y su firma"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "Las reglas Sigma (en YAML) permiten compartir detecciones reutilizables entre Wazuh, Splunk, Elastic, Sentinel, etc.",
       "pista": "Es para logs lo que YARA es para archivos o Snort para red."
     },
@@ -122,24 +122,24 @@
       "dificultad": "dificil",
       "enunciado": "¿Para qué sirve Windows Event Forwarding (WEF)?",
       "opciones": [
-        "Reenviar eventos desde muchos equipos Windows hacia un recolector central (WEC) sin instalar agentes de terceros",
-        "Compartir carpetas SMB públicas",
-        "Aumentar el ancho de banda Wi-Fi",
-        "Crear particiones EFI"
+        "Convertir los eventos de Windows al formato syslog para leerlos en Linux",
+        "Redirigir a otro servidor las conexiones que llegan a un equipo caído",
+        "Enviar por correo un resumen diario de los errores de cada equipo",
+        "Reenviar eventos de muchos equipos Windows a un recolector central"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "WEF usa WinRM nativo para suscribir y centralizar logs de estaciones y servidores de forma segura.",
       "pista": "Es la solución nativa de Microsoft para centralizar visores de eventos."
     },
     {
       "id": "uf1353b-010",
       "dificultad": "dificil",
-      "enunciado": "En el análisis de logs de Windows, ¿qué par de eventos permite detectar a un atacante que borra deliberadamente sus huellas?",
+      "enunciado": "En el análisis de logs de Windows, ¿qué evento permite detectar a un atacante que borra deliberadamente sus huellas?",
       "opciones": [
         "Event ID 1102 (registro de auditoría borrado)",
         "Event ID 4624 (inicio de sesión correcto)",
-        "Event ID 6005 (inicio del servicio de registro)",
-        "Event ID 1000 (cierre normal)"
+        "Event ID 4720 (cuenta de usuario creada)",
+        "Event ID 6005 (inicio del servicio de registro)"
       ],
       "indiceCorrecta": 0,
       "explicacion": "El evento 1102 en Seguridad registra explícitamente quién limpió el log de auditoría.",
@@ -150,12 +150,12 @@
       "dificultad": "dificil",
       "enunciado": "En la correlación de logs de un SIEM, ¿qué ejemplo describe mejor una regla correlacionada?",
       "opciones": [
-        "Detectar 15 eventos 4625 seguidos de un 4624 desde la misma IP en menos de 2 minutos",
-        "Mostrar el espacio libre en disco una vez al día",
-        "Listar todos los eventos informativos sin filtrar",
-        "Guardar el archivo de texto en un USB"
+        "Un único evento 4624 de un usuario habitual en su horario de trabajo",
+        "Quince eventos 4625 y luego un 4624 desde la misma IP en 2 minutos",
+        "Un aviso cuando el disco del servidor de registros supera el 80 %",
+        "Un listado diario con todos los eventos informativos de cada equipo"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "La correlación une múltiples sucesos en una ventana temporal para detectar un posible acceso exitoso por fuerza bruta.",
       "pista": "Combina al menos dos condiciones y una ventana de tiempo."
     },
@@ -164,12 +164,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Por qué es esencial sincronizar el reloj de todos los servidores y dispositivos mediante NTP antes de correlacionar logs?",
       "opciones": [
-        "Para que las marcas temporales coincidan y poder reconstruir correctamente la secuencia real de un incidente",
-        "Para acelerar la velocidad de los discos NVMe",
-        "Para evitar usar SSL/TLS",
-        "Para reducir el tamaño de los paquetes SNMP"
+        "Para que los registros ocupen menos espacio al compartir la misma fecha",
+        "Para que los agentes envíen sus datos a la vez y no saturen el servidor",
+        "Para que las marcas de tiempo coincidan y se pueda reconstruir la secuencia",
+        "Para que las contraseñas de los usuarios caduquen el mismo día en todos"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "Si un firewall está adelantado 5 minutos respecto al controlador de dominio, la correlación cronológica falla.",
       "pista": "Sin la misma hora exacta, la línea de tiempo forense no encaja."
     }

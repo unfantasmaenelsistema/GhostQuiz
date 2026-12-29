@@ -1,6 +1,7 @@
 import Peer, { type DataConnection } from 'peerjs';
 import type { ClientToHostMessage, ConnectionStatus, HostToClientMessage } from '../types';
 import { formatHostPeerId, generateRoomCode } from '../utils/validation';
+import { parseClientMessage } from './protocol';
 
 export interface PeerHostCallbacks {
   onStatusChange: (status: ConnectionStatus, detail?: string) => void;
@@ -17,6 +18,7 @@ export class QuizPeerHost {
   private roomCode: string;
   private callbacks: PeerHostCallbacks;
   private retries = 0;
+  private codeWasOpen = false; // el código ya se ha mostrado como válido: no se cambia solo
   private destroyed = false;
   private reconnectTimer: number | null = null;
 
@@ -39,6 +41,7 @@ export class QuizPeerHost {
     this.clearReconnectTimer();
     this.closeAllConnections();
     this.destroyPeerInstance();
+    this.codeWasOpen = false;
     this.roomCode = newCode || generateRoomCode(6);
     this.retries = 0;
     this.callbacks.onRoomCodeChange(this.roomCode);
@@ -63,6 +66,7 @@ export class QuizPeerHost {
     peer.on('open', () => {
       if (this.destroyed || this.peer !== peer) return;
       this.retries = 0;
+      this.codeWasOpen = true;
       this.callbacks.onRoomCodeChange(this.roomCode);
       this.callbacks.onStatusChange('online');
     });
@@ -84,6 +88,12 @@ export class QuizPeerHost {
     peer.on('error', (err) => {
       if (this.destroyed || this.peer !== peer) return;
       const errType = (err as { type?: string }).type || '';
+      if (errType === 'unavailable-id' && this.codeWasOpen) {
+        // El servidor aún recuerda nuestra conexión anterior: se insiste con el mismo código
+        this.callbacks.onStatusChange('reconnecting', 'Recuperando el código de la sala...');
+        this.scheduleReconnect();
+        return;
+      }
       if (errType === 'unavailable-id' && this.retries < MAX_ID_RETRIES) {
         this.retries += 1;
         const fresh = generateRoomCode(6);
@@ -128,9 +138,8 @@ export class QuizPeerHost {
 
     conn.on('data', (raw) => {
       if (this.destroyed) return;
-      if (raw && typeof raw === 'object' && 'type' in raw) {
-        this.callbacks.onMessage(remotePeerId, raw as ClientToHostMessage);
-      }
+      const msg = parseClientMessage(raw);
+      if (msg && this.connections.get(remotePeerId) === conn) this.callbacks.onMessage(remotePeerId, msg);
     });
 
     conn.on('close', () => {
@@ -159,9 +168,10 @@ export class QuizPeerHost {
     }
   }
 
-  public broadcast(msg: HostToClientMessage): void {
-    this.connections.forEach((conn) => {
-      if (conn.open) {
+  /** Solo a quienes ya han entrado en la sala, no a cualquiera que abra una conexión. */
+  public broadcast(msg: HostToClientMessage, joinedPeers: { has(peerId: string): boolean }): void {
+    this.connections.forEach((conn, peerId) => {
+      if (conn.open && joinedPeers.has(peerId)) {
         try {
           conn.send(msg);
         } catch {
@@ -175,11 +185,14 @@ export class QuizPeerHost {
     const conn = this.connections.get(peerId);
     if (conn) {
       this.connections.delete(peerId);
-      try {
-        conn.close();
-      } catch {
-        // ignore
-      }
+      // Margen para que salga el último mensaje (p. ej. el aviso de expulsión)
+      window.setTimeout(() => {
+        try {
+          conn.close();
+        } catch {
+          // ignore
+        }
+      }, 500);
     }
   }
 
@@ -206,7 +219,11 @@ export class QuizPeerHost {
   private scheduleReconnect(): void {
     this.clearReconnectTimer();
     this.reconnectTimer = window.setTimeout(() => {
-      if (this.destroyed || !this.peer || this.peer.destroyed) return;
+      if (this.destroyed) return;
+      if (!this.peer || this.peer.destroyed) {
+        this.createPeer(this.roomCode);
+        return;
+      }
       if (this.peer.disconnected) {
         try {
           this.peer.reconnect();

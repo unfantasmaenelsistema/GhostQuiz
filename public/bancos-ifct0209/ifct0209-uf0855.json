@@ -25,9 +25,9 @@
       "enunciado": "¿Qué comando muestra los saltos (routers) que atraviesan los paquetes hasta llegar a un destino?",
       "opciones": [
         "traceroute / tracert",
-        "lsblk",
-        "lsusb",
-        "chown"
+        "nslookup / dig",
+        "arp -a / ip neigh",
+        "netstat / ss"
       ],
       "indiceCorrecta": 0,
       "explicacion": "traceroute (Linux/macOS) y tracert (Windows) trazan el camino IP router a router hasta el destino.",
@@ -122,10 +122,10 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué instrumento permite localizar la distancia exacta a un corte o fallo en un cable de cobre?",
       "opciones": [
-        "TDR (Reflectómetro en el dominio del tiempo)",
-        "Ping",
-        "DNS",
-        "Switch L2"
+        "TDR (reflectómetro)",
+        "Téster de continuidad básico",
+        "Generador de tonos con sonda",
+        "Analizador de espectro Wi-Fi"
       ],
       "indiceCorrecta": 0,
       "explicacion": "El TDR envía un pulso eléctrico y mide el tiempo de reflexión para estimar la distancia al fallo.",
@@ -164,12 +164,12 @@
       "dificultad": "dificil",
       "enunciado": "Según buenas prácticas de gestión de incidencias, ¿qué paso va inmediatamente después de implementar la solución?",
       "opciones": [
-        "Pruebas y verificación antes de documentar y cerrar la incidencia",
-        "Apagar el servidor de monitorización",
-        "Borrar los registros (logs) del incidente",
-        "Cambiar las contraseñas de todos los clientes sin avisar"
+        "Cerrar la incidencia y avisar después al usuario",
+        "Verificar que funciona antes de documentar y cerrar",
+        "Documentar la solución sin comprobar el resultado",
+        "Escalar la incidencia al siguiente nivel de soporte"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "Primero se verifica que el servicio funciona correctamente; después se documenta causa raíz y cierre.",
       "pista": "Nunca des por cerrada una avería sin probarla."
     }

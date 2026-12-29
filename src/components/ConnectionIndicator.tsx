@@ -57,7 +57,7 @@ export function ConnectionIndicator({
           {detail}
         </span>
       )}
-      {onReconnect && (
+      {onReconnect && status !== 'online' && (
         <button
           type="button"
           onClick={onReconnect}
@@ -65,7 +65,7 @@ export function ConnectionIndicator({
           className="gq-btn-secondary inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium border rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           <RefreshCw className="w-3 h-3" aria-hidden="true" />
-          <span>Reconectar</span>
+          <span className={compact ? 'hidden sm:inline' : ''}>Reconectar</span>
         </button>
       )}
     </div>

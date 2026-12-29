@@ -47,6 +47,8 @@ import { ConnectionIndicator } from './ConnectionIndicator';
 import { LiveTrackMap } from './TrackMaps';
 import { ThemeSwitcher } from './ThemeSwitcher';
 import { ConfettiBurst } from './ConfettiBurst';
+import { nextClockOffset } from '../network/protocol';
+import { BrandLogo } from './Brand';
 import { QuestionCodeBlock, QuestionImage } from './QuestionMedia';
 
 interface StudentViewProps {
@@ -62,7 +64,7 @@ export function StudentView({
   theme,
   onThemeChange,
 }: StudentViewProps) {
-  const savedSession = useMemo(() => loadStudentSession(), []);
+  const [savedSession, setSavedSession] = useState(() => loadStudentSession());
 
   const [roomCodeInput, setRoomCodeInput] = useState(
     initialRoomCode || savedSession?.roomCode || ''
@@ -80,7 +82,7 @@ export function StudentView({
   const [formError, setFormError] = useState<string | null>(null);
 
   const [joined, setJoined] = useState(false);
-  const [playerId, setPlayerId] = useState<string>(savedSession?.playerId || '');
+  const [playerId, setPlayerId] = useState<string>('');
   const [assignedAlias, setAssignedAlias] = useState<string>(savedSession?.alias || '');
   const [connStatus, setConnStatus] = useState<ConnectionStatus>('connecting');
   const [connDetail, setConnDetail] = useState<string | undefined>();
@@ -96,13 +98,15 @@ export function StudentView({
   const [kickedMsg, setKickedMsg] = useState<string | null>(null);
 
   const clientRef = useRef<QuizPeerClient | null>(null);
+  const clockOffsetRef = useRef<number | null>(null);
   const feedbackTimerRef = useRef<number | null>(null);
   const autoRequestedAfterCooldownRef = useRef<number>(0);
   const timedOutQuestionIdRef = useRef<string | null>(null);
 
   // Ticker for smooth countdowns (cooldown & 2s hint lock)
   useEffect(() => {
-    const id = window.setInterval(() => setTickNow(Date.now()), 120);
+    // Todos los límites vienen en hora del profesor: aquí se cuenta con su reloj, no con el del móvil
+    const id = window.setInterval(() => setTickNow(Date.now() + (clockOffsetRef.current ?? 0)), 120);
     return () => window.clearInterval(id);
   }, []);
 
@@ -120,6 +124,11 @@ export function StudentView({
   };
 
   const handleHostMessage = (msg: HostToClientMessage) => {
+    if (msg.type === 'welcome' || msg.type === 'state') {
+      const now = Date.now();
+      clockOffsetRef.current = nextClockOffset(clockOffsetRef.current, msg.snapshot.serverTime, now);
+      setTickNow(now + clockOffsetRef.current);
+    }
     if (msg.type === 'welcome') {
       setJoined(true);
       setPlayerId(msg.playerId);
@@ -148,7 +157,7 @@ export function StudentView({
 
     if (msg.type === 'state') {
       setSnapshot(msg.snapshot);
-      const me = msg.snapshot.players.find((p) => p.playerId === clientRef.current?.getPlayerId());
+      const me = msg.snapshot.players.find((p) => p.playerId === playerId);
       if (msg.snapshot.phase === 'lobby') {
         setCurrentQuestion(null);
         setLastFeedback(null);
@@ -164,6 +173,7 @@ export function StudentView({
     }
 
     if (msg.type === 'question') {
+      timedOutQuestionIdRef.current = null;
       setCurrentQuestion(msg.question);
       setRequiresChoice(Boolean(msg.requiresChoice));
       setHintState(
@@ -222,6 +232,7 @@ export function StudentView({
 
     if (msg.type === 'kicked') {
       setKickedMsg(msg.message);
+      setSavedSession(null);
       clearStudentSession();
       setJoined(false);
       setSnapshot(null);
@@ -258,7 +269,7 @@ export function StudentView({
       client.connect({
         roomCode: savedSession.roomCode,
         alias: savedSession.alias,
-        playerId: savedSession.playerId,
+        sessionKey: savedSession.sessionKey,
         color: savedSession.color,
         avatarIndex: savedSession.avatarIndex,
         isReconnect: true,
@@ -314,7 +325,6 @@ export function StudentView({
       setSubmitting(true);
       clientRef.current?.send({
         type: 'timeout',
-        playerId: me.playerId,
         questionId: currentQuestion.questionId,
       });
     }
@@ -332,7 +342,7 @@ export function StudentView({
     }
     if (me.lockedUntil > 0 && me.lockedUntil <= tickNow && autoRequestedAfterCooldownRef.current !== me.lockedUntil) {
       autoRequestedAfterCooldownRef.current = me.lockedUntil;
-      clientRef.current?.send({ type: 'request_question', playerId: me.playerId });
+      clientRef.current?.send({ type: 'request_question' });
     }
   }, [joined, snapshot, me, currentQuestion, isCoolingDown, requiresChoice, tickNow]);
 
@@ -355,12 +365,12 @@ export function StudentView({
     playClickSound();
 
     const reuseId =
-      savedSession && savedSession.roomCode === cleanCode ? savedSession.playerId : undefined;
+      savedSession && savedSession.roomCode === cleanCode ? savedSession.sessionKey : undefined;
 
     clientRef.current?.connect({
       roomCode: cleanCode,
       alias: cleanAlias,
-      playerId: reuseId,
+      sessionKey: reuseId,
       color: selectedColor,
       avatarIndex: selectedAvatar,
       isReconnect: Boolean(reuseId),
@@ -381,14 +391,14 @@ export function StudentView({
     if (!me || isCoolingDown || snapshot?.phase !== 'running') return;
     playClickSound();
     setRequiresChoice(false);
-    clientRef.current?.send({ type: 'choose', playerId: me.playerId, route });
+    clientRef.current?.send({ type: 'choose', route });
   };
 
   const handleChooseSector = (nodeId: string) => {
     if (!me || isCoolingDown || snapshot?.phase !== 'running') return;
     playClickSound();
     setRequiresChoice(false);
-    clientRef.current?.send({ type: 'choose', playerId: me.playerId, nodeId });
+    clientRef.current?.send({ type: 'choose', nodeId });
   };
 
   const handleRequestHint = () => {
@@ -396,7 +406,6 @@ export function StudentView({
     playClickSound();
     clientRef.current?.send({
       type: 'request_hint',
-      playerId: me.playerId,
       questionId: currentQuestion.questionId,
     });
   };
@@ -412,14 +421,17 @@ export function StudentView({
     ) {
       return;
     }
-    setSubmitting(true);
-    clientRef.current?.send({
+    const sent = clientRef.current?.send({
       type: 'answer',
-      playerId: me.playerId,
       questionId: currentQuestion.questionId,
       selectedOptionId: optionId,
-      nodeId: currentQuestion.nodeId,
     });
+    if (sent) {
+      setSubmitting(true);
+    } else {
+      setNotice('Sin conexión con el profesor: tu respuesta no se ha enviado. Reconectando…');
+      window.setTimeout(() => setNotice(null), 3500);
+    }
   };
 
   // Keyboard shortcuts 1, 2, 3, 4 for fast answers
@@ -452,7 +464,8 @@ export function StudentView({
             <ArrowLeft className="w-4 h-4" />
             Inicio
           </button>
-          <span className="font-display text-lg font-bold gq-text whitespace-nowrap shrink-0">
+          <span className="inline-flex items-center gap-2 font-display text-lg font-bold gq-text whitespace-nowrap shrink-0">
+            <BrandLogo className="h-6" />
             GhostQuiz
           </span>
           <div className="flex items-center gap-2 shrink-0">
