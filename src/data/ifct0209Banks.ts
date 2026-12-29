@@ -980,7 +980,7 @@ export const IFCT0209_BANKS: QuestionBank[] = [
         id: 'mf221-1-02',
         dificultad: 'facil',
         enunciado: '¿Qué utilidad gráfica integrada de Windows muestra un resumen completo del hardware y software instalado?',
-        opciones: ['msinfo32', 'Paint', 'Recortes', 'Block de notas'],
+        opciones: ['msinfo32', 'Paint', 'Recortes', 'Bloc de notas'],
         indiceCorrecta: 0,
         explicacion: 'msinfo32 abre "Información del sistema" con detalles de BIOS, RAM, conflictos y controladores.',
         pista: 'Se lanza desde Win+R escribiendo sus siglas y el número 32.',

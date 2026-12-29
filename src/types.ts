@@ -223,6 +223,7 @@ export interface AnswerFeedback {
 
 export interface PendingQuestionRecord {
   questionId: string;
+  questionKey: string; // tema:pregunta, para las estadísticas
   temaId: string;
   temaTitulo: string;
   temaColor: string;
@@ -247,6 +248,7 @@ export interface PendingQuestionRecord {
 
 export interface InternalPlayerState extends PublicPlayerSnapshot {
   peerId?: string;
+  abandoned?: boolean; // salió a propósito: ya no bloquea el final de la carrera
   pendingQuestion?: PendingQuestionRecord;
   usedQuestionKeys: Record<string, string[]>; // key: `${temaId}:${diff}` -> questionIds
   missedKeys: string[]; // internal tracking of missed qKeys
@@ -274,15 +276,15 @@ export interface RaceState {
 
 // Strict P2P Protocol Messages (Host <-> Client)
 export type ClientToHostMessage =
-  | { type: 'join'; playerId: string; alias: string; color?: string; avatarIndex?: number }
-  | { type: 'reconnect'; playerId: string; alias: string; avatarIndex?: number }
-  | { type: 'ping'; playerId: string; ts: number }
-  | { type: 'choose'; playerId: string; route?: RouteChoice; nodeId?: string }
-  | { type: 'request_hint'; playerId: string; questionId: string }
-  | { type: 'answer'; playerId: string; questionId: string; selectedOptionId: string; nodeId?: string }
-  | { type: 'timeout'; playerId: string; questionId: string }
-  | { type: 'request_question'; playerId: string }
-  | { type: 'leave'; playerId: string };
+// sessionKey es secreta: solo la conocen el alumno y el profesor. El playerId público lo asigna
+// el profesor y nunca viaja en estos mensajes: el autor se deduce de la conexión.
+  | { type: 'join' | 'reconnect'; sessionKey: string; alias: string; color?: string; avatarIndex?: number }
+  | { type: 'choose'; route?: RouteChoice; nodeId?: string }
+  | { type: 'request_hint'; questionId: string }
+  | { type: 'answer'; questionId: string; selectedOptionId: string }
+  | { type: 'timeout'; questionId: string }
+  | { type: 'request_question' }
+  | { type: 'leave' };
 
 export type HostToClientMessage =
   | {
@@ -298,5 +300,4 @@ export type HostToClientMessage =
   | { type: 'hint_result'; questionId: string; hintText: string; hintUnlockAt: number }
   | { type: 'answer_result'; result: AnswerFeedback }
   | { type: 'error'; code: string; message: string }
-  | { type: 'kicked'; message: string }
-  | { type: 'pong'; ts: number; serverTime: number };
+  | { type: 'kicked'; message: string };

@@ -283,7 +283,7 @@ export const IFCT0210_BANKS: QuestionBank[] = [
       {
         id: 'uf1349b-011',
         dificultad: 'dificil',
-        enunciado: 'En el etiquetado CLP, ¿qué indica el asterisco (*) en un código de la Lista Europea de Residuos (LER)?',
+        enunciado: '¿Qué indica el asterisco (*) en un código de la Lista Europea de Residuos (LER)?',
         opciones: ['Que se trata de un residuo peligroso', 'Que es apto para compostaje', 'Que es reutilizable sin tratamiento', 'Que procede de papel reciclado'],
         indiceCorrecta: 0,
         explicacion: 'Los códigos LER terminados en asterisco designan residuos peligrosos sometidos a controles más estrictos.',
@@ -1530,7 +1530,7 @@ export const IFCT0210_BANKS: QuestionBank[] = [
       {
         id: 'uf1353b-010',
         dificultad: 'dificil',
-        enunciado: 'En el análisis de logs de Windows, ¿qué par de eventos permite detectar a un atacante que borra deliberadamente sus huellas?',
+        enunciado: 'En el análisis de logs de Windows, ¿qué evento permite detectar a un atacante que borra deliberadamente sus huellas?',
         opciones: [
           'Event ID 1102 (registro de auditoría borrado)',
           'Event ID 4624 (inicio de sesión correcto)',

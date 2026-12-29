@@ -7,10 +7,10 @@ import {
   getTowerCheckpoints,
   getTowerNodePosition,
 } from '../game/tracks';
-import sprintBg from '../assets/images/track_sprint_circuit_1798555707760.jpg';
-import forkBg from '../assets/images/track_fork_valley_1798555709306.jpg';
-import sectorsBg from '../assets/images/track_sectors_archipelago_1798555710604.jpg';
-import towerBg from '../assets/images/track_tower_alpine_1798555709827.jpg';
+import sprintBg from '../assets/images/pista-sprint.webp';
+import forkBg from '../assets/images/pista-bifurcacion.webp';
+import sectorsBg from '../assets/images/pista-sectores.webp';
+import towerBg from '../assets/images/pista-torre.webp';
 
 const TRACK_IMAGES: Record<TrackType, string> = {
   sprint: sprintBg,

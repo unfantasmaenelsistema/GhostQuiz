@@ -37,7 +37,7 @@ test('generateRoomCode excludes ambiguous characters O, 0, I, 1', () => {
     assert.equal(code.length, 6);
     assert.equal(/[O0I1]/.test(code), false, `Código ambiguo detectado: ${code}`);
     assert.equal(isValidRoomCode(code), true);
-    assert.equal(formatHostPeerId(code), `quizrace-${code}`);
+    assert.equal(formatHostPeerId(code), `ghostquiz-${code}`);
   }
 });
 
@@ -280,7 +280,7 @@ test('buildResultsCsv outputs clean Spanish header and rows', () => {
   state = registerOrReconnectPlayer(state, { playerId: 'p1', alias: 'Diego' }).state;
   const snap = getPublicRaceSnapshot(state);
   const csv = buildResultsCsv(snap.players, snap.topicStats);
-  assert.ok(csv.includes('Posicion,Alias,Equipo,Progreso,Meta,Puntos,Bonus_rapidez'));
+  assert.ok(csv.includes('Posicion;Alias;Equipo;Progreso;Meta;Puntos;Bonus_rapidez'));
   assert.ok(csv.includes('Diego'));
 });
 
@@ -423,10 +423,16 @@ test('question timer awards speed bonus, shifts deadline on pause/resume, and ma
 
   // Force timeout on q2 -> wrong, timedOut, 0 points, cooldown applied
   const q2 = s2.players['p1'].pendingQuestion!;
-  const forcedTimeout = submitAnswer(
+  const early = submitAnswer(
     s2,
     { playerId: 'p1', questionId: q2.questionId, selectedOptionId: '', forceTimeout: true },
     20000
+  );
+  assert.ok(early.error, 'un aviso de tiempo agotado antes de hora no cuenta como fallo');
+  const forcedTimeout = submitAnswer(
+    s2,
+    { playerId: 'p1', questionId: q2.questionId, selectedOptionId: '', forceTimeout: true },
+    43000
   );
   assert.equal(forcedTimeout.feedback?.correct, false);
   assert.equal(forcedTimeout.feedback?.timedOut, true);
@@ -435,7 +441,7 @@ test('question timer awards speed bonus, shifts deadline on pause/resume, and ma
   assert.equal(forcedTimeout.state.players['p1'].score, 180);
 
   // Post-deadline submission (> deadline + 1.5s grace) also resolves as timedOut even if correct option sent
-  let s3 = serveQuestionForPlayer(forcedTimeout.state, 'p1', undefined, 23000, () => 0.3).state;
+  let s3 = serveQuestionForPlayer(forcedTimeout.state, 'p1', undefined, 60000, () => 0.3).state;
   const q3 = s3.players['p1'].pendingQuestion!;
   const lateSubmit = submitAnswer(
     s3,

@@ -218,6 +218,7 @@ export function registerOrReconnectPlayer(
     const updated: InternalPlayerState = {
       ...existing,
       connected: true,
+      abandoned: false,
       peerId: payload.peerId ?? existing.peerId,
       avatarIndex: typeof payload.avatarIndex === 'number' ? payload.avatarIndex : existing.avatarIndex,
       lastHeartbeat: now,
@@ -290,6 +291,32 @@ export function registerOrReconnectPlayer(
   };
 }
 
+/** Cierra la carrera si ya se cumple la condición de final (tras llegar a meta, irse o ser expulsado alguien). */
+function endRaceIfDone(state: RaceState, now: number): RaceState {
+  if (state.phase !== 'running' && state.phase !== 'paused') return state;
+  const finishedCount = state.finishOrder.length;
+  const pending = Object.values(state.players).filter((p) => p.status !== 'finished' && !p.abandoned).length;
+  const { winnerMode } = state.config;
+  const done =
+    finishedCount >= 1 &&
+    (winnerMode === 'first' || (winnerMode === 'top3' && finishedCount >= 3) || pending === 0);
+  return done ? finishRace(state, now) : state;
+}
+
+/** El alumno pulsa «Salir»: en el vestíbulo desaparece; en carrera conserva su resultado sin bloquear el final. */
+export function leavePlayer(state: RaceState, playerId: string, now = Date.now()): RaceState {
+  const player = state.players[playerId];
+  if (!player) return state;
+  if (state.phase === 'lobby') return removePlayer(state, playerId, now);
+  return endRaceIfDone(
+    {
+      ...state,
+      players: { ...state.players, [playerId]: { ...player, connected: false, abandoned: true } },
+    },
+    now
+  );
+}
+
 export function disconnectPlayer(state: RaceState, playerId: string): RaceState {
   const existing = state.players[playerId];
   if (!existing) return state;
@@ -302,15 +329,15 @@ export function disconnectPlayer(state: RaceState, playerId: string): RaceState 
   };
 }
 
-export function removePlayer(state: RaceState, playerId: string): RaceState {
+export function removePlayer(state: RaceState, playerId: string, now = Date.now()): RaceState {
   if (!state.players[playerId]) return state;
   const nextPlayers = { ...state.players };
   delete nextPlayers[playerId];
-  return {
-    ...state,
-    players: nextPlayers,
-    finishOrder: state.finishOrder.filter((id) => id !== playerId),
-  };
+  const finishOrder = state.finishOrder.filter((id) => id !== playerId);
+  finishOrder.forEach((id, idx) => {
+    if (nextPlayers[id]) nextPlayers[id] = { ...nextPlayers[id], rank: idx + 1 };
+  });
+  return endRaceIfDone({ ...state, players: nextPlayers, finishOrder }, now);
 }
 
 export function reassignPlayerTeam(state: RaceState, playerId: string, nextTeamId?: string): RaceState {
@@ -448,18 +475,20 @@ function buildPendingQuestion(
   now = Date.now(),
   timeLimitSeconds = 0
 ): PendingQuestionRecord {
+  // El id no debe delatar la posición original: en los bancos la correcta suele ser la primera
   const indexed = question.opciones.map((texto, originalIdx) => ({
-    id: `opt-${originalIdx}-${Math.floor(rng() * 1e6).toString(36)}`,
+    id: '',
     texto,
     originalIdx,
   }));
-  const shuffled = shuffleArray(indexed, rng);
+  const shuffled = shuffleArray(indexed, rng).map((item, pos) => ({ ...item, id: `opt-${pos + 1}` }));
   const correctItem = shuffled.find((item) => item.originalIdx === question.indiceCorrecta);
   const correctOptionId = correctItem ? correctItem.id : shuffled[0].id;
   const limit = timeLimitSeconds > 0 ? timeLimitSeconds : 0;
 
   return {
     questionId: `${bank.id}:${question.id}:${Math.floor(rng() * 1e7).toString(36)}`,
+    questionKey: `${bank.id}:${question.id}`,
     temaId: bank.id,
     temaTitulo: bank.titulo.replace(/\s*\[Demo\]\s*$/i, '').trim(),
     temaColor: bank.color,
@@ -722,40 +751,22 @@ export function startReviewRace(
     return { state, questionCount: 0 };
   }
 
-  // Reconstruct full Question objects from state.banks (preserving exact options & metadata)
-  const questionLookup = new Map<string, { bank: ManagedBank; question: Question }>();
-  for (const bank of getSourceBanks(state)) {
-    for (const q of bank.preguntas) {
-      questionLookup.set(`${bank.id}:${q.id}`, { bank, question: q });
-    }
-  }
+  // Cada pregunta sigue en su tema: así las estadísticas del repaso también salen por tema
+  const missedKeys = new Set(missedStats.map((stat) => stat.questionKey));
+  const reviewBanks: ManagedBank[] = getSourceBanks(state)
+    .map((bank) => ({
+      ...bank,
+      active: true,
+      preguntas: bank.preguntas.filter((q) => missedKeys.has(`${bank.id}:${q.id}`)),
+    }))
+    .filter((bank) => bank.preguntas.length > 0);
+  const questionCount = reviewBanks.reduce((sum, bank) => sum + bank.preguntas.length, 0);
 
-  const reviewQuestions: Question[] = [];
-  for (const stat of missedStats) {
-    const found = questionLookup.get(stat.questionKey);
-    if (found) {
-      reviewQuestions.push({
-        ...found.question,
-        opciones: [...found.question.opciones],
-      });
-    }
-  }
-
-  if (reviewQuestions.length === 0) {
+  if (questionCount === 0) {
     return { state, questionCount: 0 };
   }
 
-  const reviewBank: ManagedBank = {
-    schemaVersion: '1.0',
-    id: '__repaso__',
-    titulo: 'Ronda de Repaso',
-    descripcion: 'Preguntas más falladas en la carrera anterior',
-    color: '#f59e0b',
-    active: true,
-    preguntas: reviewQuestions,
-  };
-
-  const reviewLength = Math.min(Math.max(1, reviewQuestions.length), 15);
+  const reviewLength = Math.min(questionCount, 15);
   const reviewConfig: RoomConfig = {
     ...state.config,
     track: {
@@ -771,7 +782,7 @@ export function startReviewRace(
     phase: 'running',
     isReviewRound: true,
     config: reviewConfig,
-    reviewBanks: [reviewBank],
+    reviewBanks,
     sectors: [],
     startedAt: now,
     finishedAt: undefined,
@@ -782,6 +793,7 @@ export function startReviewRace(
   };
 
   for (const [id, p] of Object.entries(state.players)) {
+    if (p.abandoned) continue;
     nextState.players[id] = {
       ...p,
       position: 0,
@@ -819,7 +831,7 @@ export function startReviewRace(
     nextState = res.state;
   }
 
-  return { state: nextState, questionCount: reviewQuestions.length };
+  return { state: nextState, questionCount };
 }
 
 export function pauseRace(state: RaceState, now = Date.now()): RaceState {
@@ -835,9 +847,11 @@ export function resumeRace(state: RaceState, now = Date.now()): RaceState {
     nextPlayers[id] = {
       ...p,
       lockedUntil: p.lockedUntil > 0 ? p.lockedUntil + pauseDuration : 0,
+      questionServedAt: p.questionServedAt ? p.questionServedAt + pauseDuration : undefined,
       pendingQuestion: p.pendingQuestion
         ? {
             ...p.pendingQuestion,
+            servedAt: p.pendingQuestion.servedAt ? p.pendingQuestion.servedAt + pauseDuration : undefined,
             hintUnlockAt:
               p.pendingQuestion.hintUnlockAt > 0
                 ? p.pendingQuestion.hintUnlockAt + pauseDuration
@@ -853,6 +867,7 @@ export function resumeRace(state: RaceState, now = Date.now()): RaceState {
   return {
     ...state,
     phase: 'running',
+    startedAt: state.startedAt ? state.startedAt + pauseDuration : undefined,
     pausedAt: undefined,
     players: nextPlayers,
   };
@@ -862,7 +877,7 @@ export function finishRace(state: RaceState, now = Date.now()): RaceState {
   return {
     ...state,
     phase: 'finished',
-    finishedAt: state.finishedAt ?? now,
+    finishedAt: state.finishedAt ?? state.pausedAt ?? now,
     pausedAt: undefined,
   };
 }
@@ -871,6 +886,7 @@ export function resetRaceKeepPlayers(state: RaceState): RaceState {
   const goal = getGoalForTrack(state.config.track, state.sectors);
   const nextPlayers: Record<string, InternalPlayerState> = {};
   for (const [id, p] of Object.entries(state.players)) {
+    if (p.abandoned) continue;
     nextPlayers[id] = {
       ...p,
       position: 0,
@@ -922,6 +938,9 @@ export function requestHint(
   questionId: string,
   now = Date.now()
 ): { state: RaceState; hintText?: string; hintUnlockAt?: number; error?: string } {
+  if (state.phase !== 'running') {
+    return { state, error: 'La carrera no está en marcha.' };
+  }
   if (!state.config.allowHints) {
     return { state, error: 'Las pistas están desactivadas en esta sala.' };
   }
@@ -982,6 +1001,9 @@ export function submitAnswer(
   const pending = player.pendingQuestion;
   if (!pending || pending.questionId !== payload.questionId) {
     return { state, error: 'La pregunta no coincide con la activa.' };
+  }
+  if (payload.forceTimeout && !(pending.deadlineAt && now >= pending.deadlineAt - 500)) {
+    return { state, error: 'Todavía queda tiempo para responder.' };
   }
   if (!payload.forceTimeout && pending.hintUsed && pending.hintUnlockAt > now) {
     return { state, error: 'Espera 2 segundos tras solicitar la pista para responder.' };
@@ -1159,7 +1181,7 @@ export function submitAnswer(
   }
 
   const answerElapsed = player.questionServedAt ? Math.max(0, now - player.questionServedAt) : 0;
-  const qKey = pending.questionId.split(':').slice(0, 2).join(':');
+  const qKey = pending.questionKey;
   const missedKeys = !isCorrect
     ? player.missedKeys.includes(qKey)
       ? player.missedKeys
@@ -1239,24 +1261,7 @@ export function submitAnswer(
     },
   };
 
-  // Check if race should end according to winnerMode
-  const allPlayers = Object.values(nextState.players);
-  const finishedCount = finishOrder.length;
-  const shouldEnd =
-    (nextState.config.winnerMode === 'first' && finishedCount >= 1) ||
-    (nextState.config.winnerMode === 'top3' &&
-      (finishedCount >= 3 || (allPlayers.length > 0 && finishedCount >= allPlayers.length))) ||
-    (nextState.config.winnerMode === 'all' &&
-      allPlayers.length > 0 &&
-      finishedCount >= allPlayers.length);
-
-  if (shouldEnd) {
-    nextState = {
-      ...nextState,
-      phase: 'finished',
-      finishedAt: now,
-    };
-  }
+  nextState = endRaceIfDone(nextState, now);
 
   const revealMissed = nextState.phase === 'finished';
   const feedback: AnswerFeedback = {

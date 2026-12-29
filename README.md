@@ -1,14 +1,30 @@
+<div align="center">
+  <a href="https://www.unfantasmaenelsistema.com/">
+    <img src="./public/logo.png" alt="Logo de Un Fantasma en el Sistema" width="96" />
+  </a>
+
 # GhostQuiz
 
-**GhostQuiz** es una aplicación web interactiva tipo Kahoot de carreras multijugador en tiempo real pensada para el aula. Funciona **100 % en el navegador**, sin backend, sin base de datos y sin claves API, lista para publicarse gratis en **GitHub Pages**.
+**[▶ Abrir GhostQuiz](https://unfantasmaenelsistema.github.io/GhostQuiz/)**
+</div>
+
+Carreras de preguntas en directo para el aula. El profesor abre una sala y proyecta el mapa; los alumnos entran desde el móvil con un código o un QR y avanzan acertando. Funciona en el navegador, **sin cuentas, sin backend propio y sin claves de API**.
+
+Proyecto de [Un Fantasma en el Sistema](https://www.unfantasmaenelsistema.com/), hecho con **React**, **TypeScript**, **Tailwind CSS** y **PeerJS (WebRTC)**.
+
+![Carrera en marcha en la pantalla del profesor](./docs/screenshots/carrera.png)
+
+| Sala del profesor | Móvil del alumno |
+| --- | --- |
+| ![Sala con código, QR y alumnos conectados](./docs/screenshots/sala.png) | <img src="./docs/screenshots/alumno.png" alt="Pregunta en el móvil del alumno" width="260" /> |
 
 ---
 
 ## Características principales
 
 - **Multijugador P2P en tiempo real (topología en estrella):** usa [PeerJS](https://peerjs.com/) (`0.peerjs.com:443`, `serialization: 'json'`) con el equipo del profesor como único árbitro y fuente de verdad.
-- **Diseño anti-trampas:** los alumnos nunca reciben las respuestas correctas ni el banco completo. Cada pregunta se envía saneada y con las opciones barajadas de forma independiente; las estadísticas de preguntas más falladas se desbloquean únicamente al terminar la carrera.
-- **Tolerancia a fallos y reconexión:** indicador visual de estado (`Conectando`, `En línea`, `Reconectando`, `Error`), reconexión automática/manual y recuperación de sesión tras pulsar `F5` (mantiene `playerId`, posición y pregunta activa mediante `sessionStorage`).
+- **El profesor es el árbitro:** durante la partida no se envía a los alumnos cuál es la respuesta correcta. Las opciones llegan barajadas para cada uno, cada conexión solo puede jugar por su propio alumno y las preguntas falladas se desbloquean al terminar. Lee los [límites](#límites-que-conviene-conocer) antes de usarlo para poner nota.
+- **Tolerancia a fallos y reconexión:** indicador visual de estado (`Conectando`, `En línea`, `Reconectando`, `Error`), reconexión automática del alumno si se corta el enlace y recuperación de su sesión tras pulsar `F5` (posición y pregunta activa). Los tiempos se cuentan con el reloj del profesor, aunque el móvil vaya desajustado.
 - **Código QR proyectable y descargable:** miniatura en la sala, modal a pantalla grande para pizarra digital y descarga directa como póster **PNG** o vector **SVG**, además de enlace directo `?sala=CODIGO`.
 - **Temporizador opcional por pregunta:** límites configurables (`Sin límite`, `15s`, `20s`, `30s`, `45s`, `60s`) con pausa sincronizada, fin de tiempo automático y **bonificación por rapidez** (hasta `+100 pts` adicionales sobre los `100 pts` base por acierto).
 - **Modo por equipos o parejas:** de `2` a `6` grupos con reparto equilibrado automático, mezcla aleatoria, cambio manual haciendo clic en el equipo de cada alumno y **ranking agregado justo** (ordenado por progreso medio `%`, puntuación total y precisión).
@@ -19,7 +35,7 @@
 - **Avatares elegibles por alumno:** 8 iconos (Fantasma, Cohete, Rayo, Chip, Llama, Escudo, Brújula, Corona) persistidos en la sesión y visibles en mapas, lobby, clasificación y podio.
 - **Modo pizarra, confeti y sonido:** pantalla completa para proyector, confeti discreto al llegar a meta (respeta `prefers-reduced-motion`) y efectos de sonido suaves opcionales con control de silencio persistido.
 - **Temas Oscuro, Claro y Alto contraste:** pensado para aulas muy iluminadas y pizarras digitales.
-- **Resultados y evaluación:** podio final, tabla individual y por equipos, panel post-carrera de *Preguntas más falladas (para repasar en clase)* y exportación a **CSV** y **JSON**.
+- **Resultados y evaluación:** podio final, tabla individual y por equipos, panel post-carrera de *Preguntas más falladas (para repasar en clase)* y exportación a **CSV** (separado por `;`, se abre bien en Excel en español) y **JSON**.
 - **Atajos de teclado para alumnos:** teclas `1`–`4` para responder rápidamente desde ordenador.
 
 ---
@@ -96,40 +112,29 @@ Puedes crear tus propios temas o descargar la plantilla (`plantilla-tema-ghostqu
 
 ---
 
-## Desarrollo local y pruebas
+## Límites que conviene conocer
 
-Requisitos: **Node.js 20+** (recomendado **Node.js 22**).
-
-```bash
-# Instalar dependencias
-npm install
-
-# Arrancar servidor de desarrollo (puerto 3000)
-npm run dev
-
-# Comprobar tipos con TypeScript
-npm run lint
-
-# Ejecutar pruebas unitarias del motor y bancos de preguntas
-npx tsx --test src/game/engine.test.ts
-
-# Compilar versión de producción (genera dist/)
-npm run build
-
-# Previsualizar el build de producción
-npm run preview
-```
+- **La partida vive en la pestaña del profesor.** Si se cierra o se recarga, se pierde; el navegador pide confirmación antes.
+- **Los bancos incluidos son públicos.** Sus respuestas están en este repositorio y en el código de la web, así que un alumno que sepa buscarlas puede verlas. Para una prueba con nota, importa tu propio banco JSON: ese solo está en el navegador del profesor.
+- **Hace falta que la red permita WebRTC.** No hay servidor TURN propio, solo los públicos que trae PeerJS: si el centro lo bloquea o aísla los móviles entre sí, el alumno verá un aviso de que no se pudo abrir el enlace directo.
+- **Máximo 60 alumnos por sala.** Se ha probado con 30 conexiones simuladas en el mismo equipo.
+- Las imágenes con URL externa se descargan desde su servidor de origen en cada dispositivo.
 
 ---
 
-## Despliegue en GitHub Pages
+## Desarrollo local y pruebas
 
-El proyecto ya está configurado con `base: './'` en [`vite.config.ts`](./vite.config.ts) y enrutado basado en estado/query (`?sala=CODIGO` o `#?sala=CODIGO`), por lo que funciona bajo cualquier subruta `https://<usuario>.github.io/<repositorio>/`.
+Requisito: [Bun](https://bun.sh/).
 
-1. Sube este repositorio a GitHub en la rama `main`.
-2. Ve a **Settings → Pages**.
-3. En **Build and deployment → Source**, selecciona **GitHub Actions**.
-4. Cada *push* a `main` (o ejecución manual desde **Actions**) activará el workflow [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml), que instala dependencias, comprueba tipos, compila `dist/` y publica automáticamente el sitio.
+```bash
+bun install      # dependencias
+bun run dev      # http://localhost:3000
+bun run lint     # tipos
+bun run test     # pruebas unitarias
+bun run build    # genera dist/
+```
+
+Cada *push* a `main` comprueba tipos, pasa las pruebas, compila y publica en GitHub Pages con [`deploy.yml`](./.github/workflows/deploy.yml).
 
 ---
 
@@ -144,6 +149,7 @@ El proyecto ya está configurado con `base: './'` en [`vite.config.ts`](./vite.c
 ├── src/
 │   ├── assets/images/             # Escenarios realistas empaquetados por Vite
 │   ├── components/
+│   │   ├── Brand.tsx              # Logo y enlaces de la casa
 │   │   ├── BankManager.tsx        # Editor/importador/exportador de bancos JSON
 │   │   ├── ConfettiBurst.tsx      # Confeti discreto en canvas (respeta reduced-motion)
 │   │   ├── ConnectionIndicator.tsx
@@ -159,11 +165,13 @@ El proyecto ya está configurado con `base: './'` en [`vite.config.ts`](./vite.c
 │   │   └── ifct0210Banks.ts       # 12 temas IFCT0210 (144 preguntas)
 │   ├── game/
 │   │   ├── engine.ts              # Reglas, temporizador, escudos, repaso y equipos
-│   │   ├── engine.test.ts         # 20 pruebas unitarias (node:test)
+│   │   ├── engine.test.ts         # Pruebas de reglas y bancos
+│   │   ├── robustness.test.ts     # Pruebas de abandono, pausa, repaso y mensajes
 │   │   └── tracks.ts              # Geometría de mapas y presets de equipos
 │   ├── network/
 │   │   ├── peerClient.ts          # Cliente P2P del alumno + sesión F5
-│   │   └── peerHost.ts            # Anfitrión P2P en estrella
+│   │   ├── peerHost.ts            # Anfitrión P2P en estrella
+│   │   └── protocol.ts            # Validación de mensajes y ajuste de relojes
 │   ├── utils/
 │   │   ├── avatars.tsx            # 8 avatares vectoriales para alumnos y mapas
 │   │   ├── sound.ts               # Efectos de sonido suaves (Web Audio)
@@ -181,13 +189,11 @@ El proyecto ya está configurado con `base: './'` en [`vite.config.ts`](./vite.c
 
 ## Privacidad y almacenamiento
 
-- **Sin cuentas ni servidores propios:** la comunicación ocurre directamente entre el navegador del profesor y los de los alumnos usando la señalización pública de PeerJS.
-- **Datos locales:** los bancos de preguntas personalizados se guardan en `localStorage` del navegador del profesor y la sesión temporal del alumno en `sessionStorage`. No se envían datos personales ni respuestas a ninguna base de datos externa.
+- **Sin cuentas ni servidores propios:** la comunicación ocurre directamente entre el navegador del profesor y los de los alumnos usando la señalización pública de PeerJS, que solo los pone en contacto.
+- **Datos locales:** los bancos de preguntas personalizados se guardan en `localStorage` del navegador del profesor y la sesión temporal del alumno en `sessionStorage`. Los alias y las respuestas no se guardan en ninguna base de datos. Basta con un alias: no pidas nombres completos.
 
 ---
 
-## Ideas de mejora para futuras versiones
+## Licencia
 
-- **Modo torneo / varias rondas acumulativas:** sumar puntos entre varias partidas seguidas sin expulsar a los alumnos.
-- **Preguntas de respuesta múltiple o verdadero/falso rápido:** ampliar el esquema JSON con nuevos tipos de pregunta.
-- **Importación directa desde enlace URL (CORS):** cargar un banco JSON alojado en GitHub Raw o Gist con un clic.
+[MIT](./LICENSE) · Un fantasma en el sistema

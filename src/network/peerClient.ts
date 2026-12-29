@@ -1,11 +1,14 @@
 import Peer, { type DataConnection } from 'peerjs';
 import type { ClientToHostMessage, ConnectionStatus, HostToClientMessage } from '../types';
-import { formatHostPeerId, generatePlayerId, normalizeRoomCode } from '../utils/validation';
+import { formatHostPeerId, generateSessionKey, normalizeRoomCode } from '../utils/validation';
 
-const SESSION_KEY = 'pistaquiz_student_session_v1';
+const RETRY_MS = 3000;
+const MAX_RETRIES = 40; // unos dos minutos
+const DIAL_TIMEOUT_MS = 12000;
+const SESSION_KEY = 'ghostquiz_student_session_v2';
 
 export interface SavedStudentSession {
-  playerId: string;
+  sessionKey: string;
   alias: string;
   roomCode: string;
   color?: string;
@@ -17,9 +20,9 @@ export function loadStudentSession(): SavedStudentSession | null {
     const raw = sessionStorage.getItem(SESSION_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<SavedStudentSession>;
-    if (parsed.playerId && parsed.alias && parsed.roomCode) {
+    if (parsed.sessionKey && parsed.alias && parsed.roomCode) {
       return {
-        playerId: String(parsed.playerId),
+        sessionKey: String(parsed.sessionKey),
         alias: String(parsed.alias),
         roomCode: normalizeRoomCode(String(parsed.roomCode)),
         color: typeof parsed.color === 'string' ? parsed.color : undefined,
@@ -58,26 +61,25 @@ export class QuizPeerClient {
   private conn: DataConnection | null = null;
   private callbacks: PeerClientCallbacks;
   private roomCode = '';
-  private playerId = '';
+  private sessionKey = '';
   private alias = '';
   private color?: string;
   private avatarIndex = 0;
   private isReconnectFlow = false;
   private destroyed = false;
   private reconnectTimer: number | null = null;
+  private dialTimer: number | null = null;
+  private attempts = 0;
+  private everOnline = false;
 
   constructor(callbacks: PeerClientCallbacks) {
     this.callbacks = callbacks;
   }
 
-  public getPlayerId(): string {
-    return this.playerId;
-  }
-
   public connect(params: {
     roomCode: string;
     alias: string;
-    playerId?: string;
+    sessionKey?: string;
     color?: string;
     avatarIndex?: number;
     isReconnect?: boolean;
@@ -89,13 +91,15 @@ export class QuizPeerClient {
 
     this.roomCode = normalizeRoomCode(params.roomCode);
     this.alias = params.alias.trim();
-    this.playerId = params.playerId || generatePlayerId();
+    this.sessionKey = params.sessionKey || generateSessionKey();
     this.color = params.color;
     this.avatarIndex = typeof params.avatarIndex === 'number' ? params.avatarIndex : 0;
     this.isReconnectFlow = Boolean(params.isReconnect);
+    this.attempts = 0;
+    this.everOnline = false;
 
     saveStudentSession({
-      playerId: this.playerId,
+      sessionKey: this.sessionKey,
       alias: this.alias,
       roomCode: this.roomCode,
       color: this.color,
@@ -123,28 +127,31 @@ export class QuizPeerClient {
 
     peer.on('open', () => {
       if (this.destroyed || this.peer !== peer) return;
+      if (this.conn?.open) return; // solo se había caído la señalización
       this.dialHost(peer);
     });
 
     peer.on('disconnected', () => {
       if (this.destroyed || this.peer !== peer) return;
-      this.callbacks.onStatusChange('reconnecting', 'Se perdió la señalización. Reconectando...');
-      this.schedulePeerReconnect();
+      // Con el enlace directo abierto se puede seguir jugando sin señalización
+      if (!this.conn?.open) {
+        this.callbacks.onStatusChange('reconnecting', 'Se perdió la señalización. Reconectando...');
+      }
+      this.scheduleRetry();
     });
 
     peer.on('error', (err) => {
       if (this.destroyed || this.peer !== peer) return;
       const errType = (err as { type?: string }).type || '';
       if (errType === 'peer-unavailable') {
-        this.callbacks.onStatusChange(
-          'error',
-          `No se encontró la sala "${this.roomCode}". Revisa el código o espera al profesor.`
-        );
+        this.retryOrFail(`No se encontró la sala "${this.roomCode}". Revisa el código o espera al profesor.`);
         return;
       }
       if (errType === 'network' || errType === 'server-error' || errType === 'socket-error') {
-        this.callbacks.onStatusChange('reconnecting', 'Problemas de red con el servidor P2P.');
-        this.schedulePeerReconnect();
+        if (!this.conn?.open) {
+          this.callbacks.onStatusChange('reconnecting', 'Problemas de red con el servidor P2P.');
+        }
+        this.scheduleRetry();
         return;
       }
       this.callbacks.onStatusChange('error', err.message || 'No se pudo establecer conexión P2P.');
@@ -158,20 +165,27 @@ export class QuizPeerClient {
       reliable: true,
     });
     this.conn = conn;
+    this.clearDialTimer();
+    this.dialTimer = window.setTimeout(() => {
+      if (this.destroyed || this.conn !== conn || conn.open) return;
+      this.closeConnection();
+      this.retryOrFail('No se pudo abrir el enlace directo con el profesor. Puede que esta red bloquee WebRTC.');
+    }, DIAL_TIMEOUT_MS);
 
     conn.on('open', () => {
       if (this.destroyed || this.conn !== conn) return;
+      this.clearDialTimer();
+      this.attempts = 0;
+      this.everOnline = true;
       this.callbacks.onStatusChange('online');
-      const joinMsg: ClientToHostMessage = this.isReconnectFlow
-        ? { type: 'reconnect', playerId: this.playerId, alias: this.alias, avatarIndex: this.avatarIndex }
-        : {
-            type: 'join',
-            playerId: this.playerId,
-            alias: this.alias,
-            color: this.color,
-            avatarIndex: this.avatarIndex,
-          };
-      this.send(joinMsg);
+      this.send({
+        type: this.isReconnectFlow ? 'reconnect' : 'join',
+        sessionKey: this.sessionKey,
+        alias: this.alias,
+        color: this.color,
+        avatarIndex: this.avatarIndex,
+      });
+      this.isReconnectFlow = true;
     });
 
     conn.on('data', (raw) => {
@@ -181,15 +195,13 @@ export class QuizPeerClient {
       }
     });
 
-    conn.on('close', () => {
+    const onLost = () => {
       if (this.destroyed || this.conn !== conn) return;
-      this.callbacks.onStatusChange('reconnecting', 'Conexión cerrada con el profesor.');
-    });
-
-    conn.on('error', () => {
-      if (this.destroyed || this.conn !== conn) return;
-      this.callbacks.onStatusChange('error', 'Error en el enlace directo con la sala.');
-    });
+      this.closeConnection();
+      this.retryOrFail('Se perdió el enlace con el profesor.');
+    };
+    conn.on('close', onLost);
+    conn.on('error', onLost);
   }
 
   public send(msg: ClientToHostMessage): boolean {
@@ -206,51 +218,66 @@ export class QuizPeerClient {
 
   public manualReconnect(): void {
     if (this.destroyed || !this.roomCode || !this.alias) return;
-    this.isReconnectFlow = true;
-    this.clearReconnectTimer();
-    if (this.peer && !this.peer.destroyed) {
-      if (this.peer.disconnected) {
-        this.callbacks.onStatusChange('reconnecting', 'Reconectando señalización...');
-        try {
-          this.peer.reconnect();
-          window.setTimeout(() => {
-            if (!this.destroyed && this.peer && this.peer.open && (!this.conn || !this.conn.open)) {
-              this.dialHost(this.peer);
-            }
-          }, 800);
-          return;
-        } catch {
-          // fall through to reopen
-        }
-      } else if (this.peer.open) {
-        this.closeConnection();
-        this.dialHost(this.peer);
-        return;
-      }
-    }
-    this.openPeerAndDial();
+    this.attempts = 0;
+    this.callbacks.onStatusChange('reconnecting', 'Reconectando con la sala...');
+    this.closeConnection();
+    this.retry();
   }
 
   public leaveAndClear(): void {
-    if (this.playerId) {
-      this.send({ type: 'leave', playerId: this.playerId });
-    }
     clearStudentSession();
-    this.destroy();
+    this.send({ type: 'leave' });
+    // Margen para que el aviso llegue al profesor antes de cerrar
+    const { peer } = this;
+    this.destroyed = true;
+    this.peer = null;
+    this.conn = null;
+    this.clearReconnectTimer();
+    this.clearDialTimer();
+    window.setTimeout(() => peer?.destroy(), 500);
   }
 
-  private schedulePeerReconnect(): void {
+  private retry(): void {
     this.clearReconnectTimer();
-    this.reconnectTimer = window.setTimeout(() => {
-      if (this.destroyed || !this.peer || this.peer.destroyed) return;
-      if (this.peer.disconnected) {
-        try {
-          this.peer.reconnect();
-        } catch {
-          this.callbacks.onStatusChange('error', 'No se pudo reconectar automáticamente.');
-        }
+    if (this.destroyed) return;
+    const peer = this.peer;
+    if (!peer || peer.destroyed) {
+      this.destroyPeerInstance();
+      this.openPeerAndDial();
+    } else if (peer.disconnected) {
+      try {
+        peer.reconnect(); // al abrirse, marca de nuevo si hace falta
+      } catch {
+        this.scheduleRetry();
       }
-    }, 2500);
+    } else if (peer.open && !this.conn?.open) {
+      this.closeConnection();
+      this.dialHost(peer);
+    }
+  }
+
+  /** Quien ya estaba en la sala sigue intentándolo solo; en la primera entrada se avisa enseguida. */
+  private retryOrFail(message: string): void {
+    this.attempts += 1;
+    const inRoom = this.everOnline || this.isReconnectFlow;
+    if (inRoom && this.attempts <= (this.everOnline ? MAX_RETRIES : 5)) {
+      this.callbacks.onStatusChange('reconnecting', message);
+      this.scheduleRetry(this.attempts === 1 ? 500 : RETRY_MS);
+      return;
+    }
+    this.callbacks.onStatusChange('error', message);
+  }
+
+  private scheduleRetry(delay = RETRY_MS): void {
+    this.clearReconnectTimer();
+    this.reconnectTimer = window.setTimeout(() => this.retry(), delay);
+  }
+
+  private clearDialTimer(): void {
+    if (this.dialTimer !== null) {
+      window.clearTimeout(this.dialTimer);
+      this.dialTimer = null;
+    }
   }
 
   private clearReconnectTimer(): void {
@@ -261,6 +288,7 @@ export class QuizPeerClient {
   }
 
   private closeConnection(): void {
+    this.clearDialTimer();
     if (this.conn) {
       try {
         this.conn.removeAllListeners();

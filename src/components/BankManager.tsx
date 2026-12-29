@@ -359,8 +359,11 @@ export function BankManager({ banks, track, onChange, onClose }: BankManagerProp
       return;
     }
 
-    let nextCorrectIdx = cleanedEntries.findIndex((item) => item.isCorrect);
-    if (nextCorrectIdx < 0) nextCorrectIdx = 0;
+    const nextCorrectIdx = cleanedEntries.findIndex((item) => item.isCorrect);
+    if (nextCorrectIdx < 0) {
+      setFeedback({ type: 'error', messages: ['La opción marcada como correcta está vacía. Escríbela o marca otra.'] });
+      return;
+    }
 
     const newQuestion: Question = {
       id: editingQuestionId || `${slugifyId(selectedBank.id)}-${Date.now().toString(36)}`,

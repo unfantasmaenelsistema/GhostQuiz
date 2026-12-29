@@ -134,7 +134,7 @@
     {
       "id": "uf1353b-010",
       "dificultad": "dificil",
-      "enunciado": "En el análisis de logs de Windows, ¿qué par de eventos permite detectar a un atacante que borra deliberadamente sus huellas?",
+      "enunciado": "En el análisis de logs de Windows, ¿qué evento permite detectar a un atacante que borra deliberadamente sus huellas?",
       "opciones": [
         "Event ID 1102 (registro de auditoría borrado)",
         "Event ID 4624 (inicio de sesión correcto)",
