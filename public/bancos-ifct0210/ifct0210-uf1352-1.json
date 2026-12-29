@@ -11,9 +11,9 @@
       "enunciado": "¿Qué suite gratuita de herramientas avanzadas de Microsoft ayuda a diagnosticar procesos, registro y actividad de archivos en Windows?",
       "opciones": [
         "Sysinternals",
-        "LibreOffice",
-        "Clonezilla",
-        "Wireshark"
+        "Windows Defender",
+        "Microsoft Office",
+        "PowerToys Run"
       ],
       "indiceCorrecta": 0,
       "explicacion": "Sysinternals incluye utilidades imprescindibles como Process Explorer, Process Monitor (ProcMon) y Autoruns.",
@@ -24,12 +24,12 @@
       "dificultad": "facil",
       "enunciado": "En el Monitor de Rendimiento de Windows (PerfMon), ¿qué es un \"contador\"?",
       "opciones": [
-        "Una métrica específica que se mide dentro de un objeto (por ejemplo, % de tiempo de procesador)",
-        "El número de factura del equipo",
-        "Un antivirus integrado",
-        "Una clave del registro de arranque"
+        "Una alerta que salta cuando se supera cierto umbral",
+        "Una métrica concreta que se mide dentro de un objeto",
+        "Un archivo donde se guardan los datos recopilados",
+        "Un proceso que consume recursos en segundo plano"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "PerfMon organiza las métricas en Objeto → Contador → Instancia.",
       "pista": "Representa el dato numérico concreto que queremos graficar."
     },
@@ -38,12 +38,12 @@
       "dificultad": "facil",
       "enunciado": "En el registro (log) de un servidor web HTTP, ¿qué código de estado suele indicar errores internos del servidor que conviene vigilar?",
       "opciones": [
+        "Códigos 2xx (como 200 o 204)",
+        "Códigos 3xx (como 301 o 304)",
         "Códigos 5xx (como 500 o 503)",
-        "Códigos 2xx (como 200)",
-        "Códigos 1xx",
-        "Códigos 304"
+        "Códigos 4xx (como 403 o 404)"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "Un aumento súbito de respuestas 5xx indica fallos de aplicación, sobrecarga o caída de backend.",
       "pista": "La familia de errores del lado servidor empieza por 5."
     },
@@ -53,9 +53,9 @@
       "enunciado": "¿Qué utilidad de línea de comandos en Linux muestra en tiempo real CPU, memoria y procesos ordenables?",
       "opciones": [
         "top (o htop)",
-        "mkdir",
-        "chown",
-        "mv"
+        "df (o du)",
+        "uname -a",
+        "ls -l (o dir)"
       ],
       "indiceCorrecta": 0,
       "explicacion": "`top` y `htop` ofrecen una vista interactiva continua del consumo de recursos por proceso.",
@@ -66,12 +66,12 @@
       "dificultad": "media",
       "enunciado": "En PerfMon, ¿qué diferencia hay entre un \"Objeto\", un \"Contador\" y una \"Instancia\"?",
       "opciones": [
-        "Objeto es la categoría (Disco físico), Contador la métrica (Cola media) e Instancia el ejemplar concreto (0 C:)",
-        "Instancia es el sistema operativo completo",
-        "Son tres nombres distintos para lo mismo",
-        "Solo existen en servidores Linux"
+        "Objeto es la métrica, contador el ejemplar concreto e instancia la categoría",
+        "Objeto es el servidor, contador el proceso e instancia el usuario conectado",
+        "Objeto es el informe, contador la gráfica e instancia el intervalo de muestreo",
+        "Objeto es la categoría, contador la métrica e instancia el ejemplar concreto"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "Esta jerarquía permite medir de forma precisa una partición, una interfaz de red o un núcleo concreto.",
       "pista": "Categoría → métrica → elemento específico."
     },
@@ -81,9 +81,9 @@
       "enunciado": "¿Qué herramienta de Sysinternals resulta especialmente útil para capturar en vivo qué archivos y claves del registro intenta abrir un programa que falla?",
       "opciones": [
         "Process Monitor (ProcMon)",
-        "RAMMap",
-        "Disk2vhd",
-        "BGInfo"
+        "Autoruns for Windows",
+        "Process Explorer (ProcExp)",
+        "Disk Usage (du) y RAMMap"
       ],
       "indiceCorrecta": 0,
       "explicacion": "ProcMon muestra cada acceso con resultado (p. ej. ACCESS DENIED o NAME NOT FOUND) y permite filtrar por proceso.",
@@ -94,12 +94,12 @@
       "dificultad": "media",
       "enunciado": "Desde el punto de vista del operador, ¿qué síntoma típico en una base de datos explica que las consultas sean lentas aunque la CPU esté baja?",
       "opciones": [
-        "Bloqueos entre transacciones (locks/deadlocks) o espera intensiva de lectura en disco",
-        "Que la pantalla del operador tenga brillo bajo",
-        "Que falte el cable HDMI",
-        "Que SNMP esté en versión 3"
+        "Exceso de núcleos asignados al servidor de base de datos",
+        "Bloqueos entre transacciones o esperas de lectura en disco",
+        "Demasiada memoria libre disponible para la caché de datos",
+        "Un cifrado TLS que solo se aplica al abrir la conexión"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "Los bloqueos de tablas/filas o la falta de índices que provoca escaneos completos en disco disparan la latencia sin saturar la CPU.",
       "pista": "Una consulta puede estar esperando a que otra libere un recurso."
     },
@@ -108,12 +108,12 @@
       "dificultad": "media",
       "enunciado": "En entornos virtualizados, ¿qué indica un valor alto de \"CPU Ready\" (o steal time `%st` en Linux)?",
       "opciones": [
-        "Que la máquina virtual quiere ejecutar instrucciones pero espera turno porque el anfitrión físico está saturado",
-        "Que la CPU física está completamente libre",
-        "Que el disco virtual está encriptado",
-        "Que el reloj NTP no responde"
+        "Que la máquina virtual tiene la CPU libre y lista para más carga",
+        "Que el anfitrión ha reservado núcleos exclusivos para esa máquina",
+        "Que la máquina virtual espera turno porque el anfitrión está saturado",
+        "Que la máquina virtual dedica mucho tiempo a esperar por el disco"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "Un exceso de vCPU asignadas o sobrecarga del hipervisor provoca esperas de planificación invisibles desde dentro de la VM sin mirar esa métrica.",
       "pista": "El hipervisor está \"robando\" tiempo para atender a otras VMs."
     },
@@ -136,12 +136,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Para qué sirven los \"Conjuntos de recopiladores de datos\" (Data Collector Sets) en PerfMon?",
       "opciones": [
-        "Programar la captura histórica de contadores y disparar alertas al superar umbrales",
-        "Desinstalar drivers obsoletos",
-        "Crear imágenes ISO de Windows",
-        "Cifrar el disco con BitLocker"
+        "Liberar memoria cerrando los procesos que consumen demasiado",
+        "Reunir en un solo archivo los registros de seguridad del dominio",
+        "Comparar el rendimiento del equipo con el de otros fabricantes",
+        "Programar la captura de contadores y avisar al superar umbrales"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "Permiten guardar trazas a lo largo de días/semanas para elaborar líneas base e informes comparativos.",
       "pista": "Son necesarios para no limitarse a mirar el gráfico en vivo."
     },
@@ -150,10 +150,10 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué problema describe el término \"memory leak\" (fuga de memoria) en una aplicación de servidor?",
       "opciones": [
-        "La aplicación reserva memoria dinámicamente y nunca la libera, creciendo hasta agotar la RAM",
-        "Un cable de red mal crimpado",
-        "Que la memoria caché se borra demasiado rápido",
-        "Un fallo exclusivo de discos SSD"
+        "La aplicación reserva memoria y nunca la libera, hasta agotar la RAM",
+        "La aplicación lee datos de otro proceso por un fallo de aislamiento",
+        "La memoria caché se vacía antes de tiempo y obliga a leer del disco",
+        "El sistema mueve a disco las páginas de RAM que llevan tiempo sin uso"
       ],
       "indiceCorrecta": 0,
       "explicacion": "El gráfico de memoria muestra una tendencia ascendente sostenida (\"diente de sierra\" que no baja del todo) hasta provocar caída o paginación.",
@@ -164,12 +164,12 @@
       "dificultad": "dificil",
       "enunciado": "Al medir el rendimiento de un sistema con carga real, ¿por qué conviene seleccionar pocos contadores bien elegidos en lugar de activar cientos a la vez?",
       "opciones": [
-        "Para reducir el impacto (overhead) de la propia medición y facilitar el diagnóstico",
-        "Porque Windows prohíbe medir más de tres contadores",
-        "Porque la red deja de usar IPv4",
-        "Porque los discos pierden formato"
+        "Para que los datos ocupen siempre lo mismo aunque aumente la carga real",
+        "Para reducir el impacto de la propia medición y facilitar el diagnóstico",
+        "Porque los contadores se anulan entre sí cuando miden el mismo objeto",
+        "Porque PerfMon solo puede guardar cinco contadores en cada captura"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "El efecto observador: capturar excesivos datos sin criterio consume CPU/disco y oculta las señales relevantes.",
       "pista": "Medir demasiado también consume recursos y añade ruido."
     }

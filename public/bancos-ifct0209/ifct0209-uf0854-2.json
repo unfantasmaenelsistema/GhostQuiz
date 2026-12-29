@@ -83,7 +83,7 @@
         "Capa 1 (Física)",
         "Capa 2 (Enlace de datos)",
         "Capa 4 (Transporte)",
-        "Capa 7 (Aplicación)"
+        "Capa 7 (Aplicación del usuario)"
       ],
       "indiceCorrecta": 1,
       "explicacion": "El switch toma decisiones de reenvío leyendo direcciones MAC en la capa 2 (enlace de datos).",
@@ -94,12 +94,12 @@
       "dificultad": "media",
       "enunciado": "¿Qué función cumple el panel de parcheo (patch panel) dentro de un armario rack?",
       "opciones": [
-        "Organizar y terminar los cables fijos del edificio permitiendo latiguillos flexibles",
-        "Reemplazar al router de salida a Internet",
-        "Generar direcciones IP por DHCP",
-        "Aumentar el voltaje de la corriente alterna"
+        "Asignar direcciones IP a los equipos que se conectan a la red",
+        "Amplificar la señal para superar los 100 metros de cable de cobre",
+        "Terminar los cables fijos del edificio y conectarlos con latiguillos",
+        "Decidir por qué puerto se envía cada trama según su dirección MAC"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "El patch panel ordena el cableado estructurado y facilita reasignar puertos sin manipular el cableado fijo.",
       "pista": "Conecta mediante latiguillos cortos a los puertos del switch."
     },
@@ -164,12 +164,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué ventaja clave aporta el modo full-duplex en un enlace Ethernet moderno con switch?",
       "opciones": [
-        "Permite transmitir y recibir simultáneamente sin colisiones",
-        "Reduce la velocidad a 10 Mbps",
-        "Obliga a usar cable coaxial",
-        "Impide usar VLANs"
+        "Permite transmitir y recibir por turnos con menos errores",
+        "Permite enviar la misma trama por dos cables distintos",
+        "Permite que varios equipos compartan un mismo puerto",
+        "Permite transmitir y recibir a la vez sin colisiones"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "En full-duplex cada par opera en un sentido independiente, duplicando el caudal efectivo y eliminando colisiones.",
       "pista": "Es lo opuesto al modo half-duplex."
     }

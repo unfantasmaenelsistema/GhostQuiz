@@ -80,12 +80,12 @@
       "dificultad": "media",
       "enunciado": "¿Qué estado tiene un proceso que dispone de todo menos del turno de CPU para ejecutarse?",
       "opciones": [
-        "Terminado",
         "Listo (Ready)",
-        "Nuevo",
-        "Zombi"
+        "Bloqueado (Waiting)",
+        "Nuevo (New)",
+        "Terminado (Terminated)"
       ],
-      "indiceCorrecta": 1,
+      "indiceCorrecta": 0,
       "explicacion": "En el ciclo de vida de procesos, \"Listo\" espera en la cola a que el planificador le asigne CPU.",
       "pista": "No está bloqueado por E/S; simplemente espera su turno."
     },
@@ -108,12 +108,12 @@
       "dificultad": "media",
       "enunciado": "¿Qué ventaja ofrece exFAT frente a FAT32 en memorias USB y tarjetas SD?",
       "opciones": [
-        "Compatible con archivos mayores de 4 GB y multiplataforma",
-        "Incluye RAID 5 automático",
-        "Solo funciona en Linux",
-        "Requiere más de 64 GB de RAM"
+        "Incluye permisos de usuario y cifrado como los de NTFS",
+        "Registra los cambios en un diario para evitar errores",
+        "Admite archivos de más de 4 GB y es multiplataforma",
+        "Es compatible con cualquier equipo anterior al año 2000"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "exFAT mantiene gran compatibilidad entre Windows y macOS sin el límite de 4 GB de FAT32.",
       "pista": "Está pensado expresamente para almacenamiento extraíble moderno."
     },
@@ -150,12 +150,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué riesgo principal tiene una configuración RAID 0 (striping) frente a no usar redundancia?",
       "opciones": [
-        "Reduce la velocidad de lectura a la mitad",
-        "Si falla un solo disco se pierde toda la información del conjunto",
-        "Consume un 50% de espacio en paridad",
-        "No admite archivos NTFS"
+        "Reduce a la mitad la velocidad de lectura y escritura",
+        "Desperdicia la mitad del espacio en guardar la paridad",
+        "Obliga a que todos los discos sean del mismo fabricante",
+        "Si falla un solo disco se pierde toda la información"
       ],
-      "indiceCorrecta": 1,
+      "indiceCorrecta": 3,
       "explicacion": "RAID 0 reparte bloques entre discos sin paridad ni espejo: gana rendimiento, pero duplica el riesgo de pérdida total.",
       "pista": "La \"tolerancia a fallos\" de RAID 0 es nula."
     },
@@ -164,12 +164,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué función cumple el journaling (registro por diario) en sistemas de archivos como ext4, XFS o NTFS?",
       "opciones": [
-        "Comprimir automáticamente todas las fotografías",
-        "Facilitar una recuperación rápida y consistente tras un apagado inesperado",
-        "Encriptar el BIOS del equipo",
-        "Aumentar el tamaño físico del SSD"
+        "Facilitar la recuperación tras un apagado inesperado",
+        "Guardar un historial de quién abre cada archivo",
+        "Comprimir los archivos que llevan tiempo sin usarse",
+        "Mantener varias versiones antiguas de cada documento"
       ],
-      "indiceCorrecta": 1,
+      "indiceCorrecta": 0,
       "explicacion": "El diario registra los cambios de metadatos antes de aplicarlos para evitar corrupción estructural si se corta la energía.",
       "pista": "Anota las operaciones pendientes en un registro transaccional."
     }

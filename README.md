@@ -160,12 +160,13 @@ Cada *push* a `main` comprueba tipos, pasa las pruebas, compila y publica en Git
 │   │   ├── ThemeSwitcher.tsx      # Selector Oscuro / Claro / Alto contraste
 │   │   └── TrackMaps.tsx          # 4 mapas realistas SVG + miniaturas
 │   ├── data/
+│   │   ├── banks.test.ts          # Comprueba que la longitud no delata la respuesta
 │   │   ├── demoBanks.ts           # 3 temas de demostración
 │   │   ├── ifct0209Banks.ts       # 9 temas IFCT0209 (108 preguntas)
 │   │   └── ifct0210Banks.ts       # 12 temas IFCT0210 (144 preguntas)
 │   ├── game/
 │   │   ├── engine.ts              # Reglas, temporizador, escudos, repaso y equipos
-│   │   ├── engine.test.ts         # Pruebas de reglas y bancos
+│   │   ├── engine.test.ts         # Pruebas de reglas
 │   │   ├── robustness.test.ts     # Pruebas de abandono, pausa, repaso y mensajes
 │   │   └── tracks.ts              # Geometría de mapas y presets de equipos
 │   ├── network/

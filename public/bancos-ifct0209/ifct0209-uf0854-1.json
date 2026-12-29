@@ -38,12 +38,12 @@
       "dificultad": "facil",
       "enunciado": "¿Qué componente permite conectar físicamente un ordenador a la red cableada o inalámbrica?",
       "opciones": [
-        "NIC (tarjeta de red)",
-        "Disipador",
         "Panel de parcheo",
-        "Pasta térmica"
+        "NIC (tarjeta de red)",
+        "Disco SSD con conector M.2",
+        "Tarjeta gráfica"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "La NIC (Network Interface Card) proporciona la interfaz física y una dirección MAC única.",
       "pista": "Puede ser integrada, PCIe o USB."
     },
@@ -94,10 +94,10 @@
       "dificultad": "media",
       "enunciado": "¿Qué ventaja clave ofrece la segmentación de una red LAN (p. ej. con subredes o VLAN)?",
       "opciones": [
-        "Reduce tráfico de difusión (broadcast) y mejora la seguridad",
-        "Elimina la necesidad de cables y antenas",
-        "Desactiva todas las direcciones IP",
-        "Convierte una LAN en un disco duro"
+        "Reduce el tráfico de difusión y mejora la seguridad",
+        "Aumenta la velocidad máxima de cada tarjeta de red",
+        "Permite prescindir del router para salir a Internet",
+        "Hace que todos los equipos compartan la misma dirección IP"
       ],
       "indiceCorrecta": 0,
       "explicacion": "Segmentar aísla departamentos, contiene dominios de broadcast y facilita aplicar políticas de acceso.",
@@ -108,12 +108,12 @@
       "dificultad": "media",
       "enunciado": "¿Qué función cumple un módulo SFP en una tarjeta de red o switch profesional?",
       "opciones": [
-        "Permitir conectar transceptores de fibra óptica o cobre intercambiables",
-        "Ampliar la memoria RAM del equipo",
-        "Regular el brillo del monitor",
-        "Refrigerar la CPU"
+        "Alimentar por el cable de red cámaras y puntos de acceso",
+        "Conectar transceptores de fibra o cobre intercambiables",
+        "Ampliar la memoria del switch para guardar más direcciones",
+        "Cifrar por hardware el tráfico que pasa por el puerto"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "Las ranuras SFP/SFP+ permiten adaptar el enlace según la distancia y el medio (fibra multimodo, monomodo o cobre).",
       "pista": "Habitual en enlaces troncales de alta velocidad."
     },
@@ -122,12 +122,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué diferencia principal existe entre una topología física y una topología lógica en una LAN?",
       "opciones": [
-        "La física es la disposición real del cableado; la lógica es cómo fluyen los datos",
-        "La lógica solo usa cables coaxiales",
-        "No existe ninguna diferencia",
-        "La física depende del navegador web"
+        "La física es cómo fluyen los datos; la lógica, cómo están los cables",
+        "La física se refiere a la red Wi-Fi; la lógica, a la red cableada",
+        "La física es cómo están los cables; la lógica, cómo fluyen los datos",
+        "La física describe los servidores; la lógica describe los clientes"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "Una red puede estar cableada físicamente en estrella y comportarse lógicamente como un bus o anillo.",
       "pista": "Una se dibuja mirando los cables; la otra siguiendo las tramas."
     },
@@ -136,12 +136,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué ventaja aporta un servidor dedicado frente a una red punto a punto (peer-to-peer) en una empresa de 30 puestos?",
       "opciones": [
-        "Administración centralizada de usuarios, seguridad y copias de seguridad",
-        "Menor coste inicial al no usar ningún hardware extra",
-        "No requiere tarjetas de red",
-        "Elimina completamente los cables"
+        "Menor coste inicial al no comprar equipos adicionales",
+        "Funcionamiento de la red aunque el servidor se apague",
+        "Control de cada usuario sobre los recursos que comparte",
+        "Administración centralizada de usuarios y copias"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "Con decenas de equipos, centralizar identidad, archivos y backups en un servidor reduce errores y riesgos.",
       "pista": "En redes muy pequeñas (2-4 PC) peer-to-peer puede bastar; en 30 puestos no."
     },
@@ -164,10 +164,10 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué característica describe una red de área de campus (CAN)?",
       "opciones": [
-        "Interconecta varias LAN en edificios próximos como una universidad o polígono",
-        "Se limita a 1 metro de alcance personal",
-        "Une continentes mediante cables submarinos",
-        "Solo admite dispositivos Bluetooth"
+        "Interconecta varias LAN de edificios próximos",
+        "Conecta los dispositivos personales de un usuario",
+        "Une ciudades y países mediante operadores externos",
+        "Enlaza los discos de un servidor con su almacenamiento"
       ],
       "indiceCorrecta": 0,
       "explicacion": "CAN (Campus Area Network) agrupa múltiples redes locales de un mismo recinto universitario o empresarial.",

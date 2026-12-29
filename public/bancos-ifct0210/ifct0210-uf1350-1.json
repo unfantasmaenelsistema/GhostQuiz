@@ -10,12 +10,12 @@
       "dificultad": "facil",
       "enunciado": "¿Qué mide la métrica de \"disponibilidad\" de un servicio informático?",
       "opciones": [
-        "El porcentaje de tiempo en que el servicio está operativo y accesible",
-        "El precio de las licencias anuales",
-        "El número de cables del rack",
-        "El tamaño total del disco duro"
+        "El número de peticiones que atiende el servicio por segundo",
+        "El tiempo medio que tarda en responder cada petición",
+        "El porcentaje de tiempo en que el servicio está operativo",
+        "La cantidad máxima de usuarios que admite a la vez"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "La disponibilidad refleja el tiempo operativo frente al tiempo total (por ejemplo, 99,9 % de \"tres nueves\").",
       "pista": "Se expresa habitualmente en los llamados \"nueves\" (99,9 %, 99,99 %)."
     },
@@ -38,12 +38,12 @@
       "dificultad": "facil",
       "enunciado": "¿Para qué sirve establecer una \"línea base\" (baseline) en un servidor?",
       "opciones": [
-        "Conocer su comportamiento normal y poder detectar anomalías o degradaciones futuras",
-        "Borrar los archivos de log automáticamente",
-        "Sustituir los backups semanales",
-        "Desactivar las alertas de temperatura"
+        "Fijar el máximo de usuarios que podrán conectarse a la vez",
+        "Guardar una imagen del sistema para restaurarlo si falla",
+        "Calcular el coste mensual de mantenimiento del servidor",
+        "Conocer su comportamiento normal y detectar desviaciones"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "Comparar las métricas actuales con la línea base revela si un pico o saturación es realmente inusual.",
       "pista": "Es el punto de referencia en condiciones normales de carga."
     },
@@ -66,10 +66,10 @@
       "dificultad": "media",
       "enunciado": "¿Qué diferencia hay entre rendimiento (throughput) y tiempo de respuesta?",
       "opciones": [
-        "El rendimiento mide tareas por unidad de tiempo; el tiempo de respuesta mide lo que tarda una petición concreta",
-        "Ambos significan exactamente lo mismo",
-        "El rendimiento solo se mide en red y el tiempo de respuesta solo en disco",
-        "El tiempo de respuesta se expresa en megabytes por segundo"
+        "El rendimiento cuenta tareas por unidad de tiempo; el de respuesta, lo que tarda una petición",
+        "El rendimiento mide lo que tarda una petición; el de respuesta, las tareas por unidad de tiempo",
+        "El rendimiento solo se aplica a la red, mientras que el tiempo de respuesta solo se aplica al disco",
+        "Son dos nombres de la misma métrica, aunque uno se expresa en segundos y otro en porcentaje"
       ],
       "indiceCorrecta": 0,
       "explicacion": "Un sistema puede tener alto caudal (throughput) y a la vez latencia elevada si las colas están llenas.",
@@ -94,12 +94,12 @@
       "dificultad": "media",
       "enunciado": "¿Qué estadístico resulta más útil que la media aritmética para detectar picos de latencia sufridos por el 5 % de los usuarios?",
       "opciones": [
+        "El valor mínimo registrado",
         "El percentil 95 (p95)",
-        "El valor mínimo",
-        "La moda",
-        "El conteo de discos"
+        "La moda de las latencias",
+        "El número total de peticiones"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "Los percentiles altos (p95, p99) muestran la experiencia real en el peor tramo sin quedar ocultos por valores medios bajos.",
       "pista": "Deja por debajo al 95 % de las muestras más rápidas."
     },
@@ -108,12 +108,12 @@
       "dificultad": "media",
       "enunciado": "Aproximadamente, ¿cuánto tiempo de inactividad al año permite una disponibilidad de \"tres nueves\" (99,9 %)?",
       "opciones": [
-        "Unos 5 minutos",
+        "Unos 5 minutos y 15 segundos",
+        "Unos 3 días y 15 horas",
         "Unas 8 horas y 45 minutos",
-        "Unos 3 días y medio",
-        "Más de 1 mes"
+        "Unos 52 minutos y 30 segundos"
       ],
-      "indiceCorrecta": 1,
+      "indiceCorrecta": 2,
       "explicacion": "El 0,1 % de 365 días (8.760 horas) equivale a unas 8,76 horas de indisponibilidad al año.",
       "pista": "Calcula el 0,1 % de 8.760 horas."
     },
@@ -122,12 +122,12 @@
       "dificultad": "dificil",
       "enunciado": "Según la teoría de colas y la ley de la utilización, ¿por qué el tiempo de respuesta se dispara de forma no lineal al acercarse la utilización al 100 %?",
       "opciones": [
-        "Porque el tiempo de espera en cola crece según U / (1 − U), tendiendo a infinito al acercarse a U = 1",
-        "Porque la red cambia automáticamente a half-duplex",
-        "Porque SNMP bloquea los paquetes cuando supera el 90 %",
-        "Porque el reloj de la CPU se reduce a la mitad"
+        "Porque la espera en cola crece de forma proporcional a U y se duplica cada vez que U se duplica",
+        "Porque el sistema operativo reduce la frecuencia de la CPU cuando la utilización supera el 90 %",
+        "Porque las peticiones nuevas se rechazan y cada cliente debe repetirlas varias veces seguidas",
+        "Porque la espera en cola crece según U / (1 − U) y tiende a infinito cuando U se acerca a 1"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "Con llegadas aleatorias, aunque el recurso aún no esté al 100 %, la cola crece exponencialmente a partir del 70–85 %.",
       "pista": "Piensa en qué ocurre con el denominador (1 − U) cuando U vale 0,95."
     },
@@ -136,10 +136,10 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué establece la ley del flujo forzado (Forced Flow Law) en análisis operacional?",
       "opciones": [
-        "Que la tasa de visitas de un dispositivo multiplica el throughput global para dar su propio throughput (X_i = V_i · X)",
-        "Que la disponibilidad siempre decrece linealmente",
-        "Que la RAM debe duplicar al tamaño del disco",
-        "Que ICMP debe priorizarse sobre TCP en producción"
+        "Que el throughput de un dispositivo es el global por sus visitas (X_i = V_i · X)",
+        "Que el número de peticiones en el sistema es el throughput por el tiempo (N = X · R)",
+        "Que la utilización es el throughput por el tiempo de servicio (U_i = X_i · S_i)",
+        "Que la mejora total depende de la fracción de tiempo en que se usa la parte mejorada"
       ],
       "indiceCorrecta": 0,
       "explicacion": "Relaciona el rendimiento de cada recurso con el rendimiento global del sistema mediante el número medio de visitas V_i.",
@@ -150,12 +150,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué ventaja aporta SNMPv3 frente a SNMPv1 y SNMPv2c en entornos de producción?",
       "opciones": [
-        "Incorpora autenticación y cifrado en lugar de cadenas de comunidad en texto plano",
-        "Elimina la necesidad de red IP",
-        "Sustituye completamente a IPMI fuera de banda",
-        "Funciona únicamente sobre UDP puerto 80"
+        "Permite enviar notificaciones (traps), algo que las versiones previas no hacían",
+        "Incorpora autenticación y cifrado en lugar de comunidades en texto plano",
+        "Funciona sobre TCP en lugar de UDP, por lo que no se pierden mensajes",
+        "Sustituye los OID numéricos por nombres, lo que evita usar ficheros MIB"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "SNMPv3 añade integridad, autenticación por usuario y cifrado de los mensajes de gestión.",
       "pista": "Resuelve el grave problema de seguridad de las \"community strings\"."
     },
@@ -164,12 +164,12 @@
       "dificultad": "dificil",
       "enunciado": "Antes de instalar una plataforma de monitorización centralizada, ¿cuál es un requisito previo clave para evitar saturar la red o perder históricos?",
       "opciones": [
-        "Dimensionar almacenamiento, CPU/RAM y frecuencia de sondeo acorde al número de métricas y retención",
-        "Desactivar los firewalls internos",
-        "Usar únicamente ICMP cada 10 milisegundos",
-        "Eliminar todas las alertas críticas"
+        "Configurar el sondeo de todas las métricas cada segundo para no perder ningún dato",
+        "Guardar los históricos en el mismo disco del servidor que se va a vigilar",
+        "Dimensionar almacenamiento, CPU y frecuencia de sondeo según métricas y retención",
+        "Activar todas las alertas posibles y ajustar los umbrales al cabo de un año"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "El intervalo de polling y el tiempo de retención determinan directamente el uso de disco, IOPS y tráfico de gestión.",
       "pista": "Equilibrar granularidad de muestreo, retención y recursos."
     }

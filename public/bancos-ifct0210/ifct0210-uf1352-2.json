@@ -10,12 +10,12 @@
       "dificultad": "facil",
       "enunciado": "¿Cuáles son los tres pilares clásicos de la observabilidad?",
       "opciones": [
-        "Métricas, registros (logs) y trazas (traces)",
-        "Teclado, ratón y monitor",
-        "DNS, DHCP y HTTP",
-        "CPU, RAM y SAI"
+        "Alertas, informes y paneles de control",
+        "Latencia, tráfico y saturación",
+        "Métricas, registros y trazas",
+        "Disponibilidad, integridad y confidencialidad"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "Las métricas indican qué ocurre, los logs cuentan el detalle del evento y las trazas siguen una petición entre servicios.",
       "pista": "Permiten entender el estado interno de un sistema complejo."
     },
@@ -38,12 +38,12 @@
       "dificultad": "facil",
       "enunciado": "En una plataforma de gestión de operaciones (tipo SCOM), ¿qué componente se instala en los servidores vigilados para recolectar datos?",
       "opciones": [
-        "Agente",
-        "Impresora matricial",
-        "Patch panel",
-        "Router doméstico"
+        "Consola web",
+        "Almacén de datos",
+        "Servidor de informes",
+        "Agente"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "Los agentes ejecutan reglas y monitores localmente y reportan al servidor de administración.",
       "pista": "Vive en el equipo monitorizado y envía informes al servidor central."
     },
@@ -52,10 +52,10 @@
       "dificultad": "facil",
       "enunciado": "¿Para qué sirve poner un servidor en \"modo mantenimiento\" antes de actualizarlo?",
       "opciones": [
-        "Suprimir temporalmente falsas alertas y notificaciones mientras se interviene",
-        "Borrar el disco duro automáticamente",
-        "Desinstalar el sistema operativo",
-        "Cambiar su dirección MAC"
+        "Suprimir de forma temporal las alertas mientras se interviene",
+        "Instalar las actualizaciones pendientes en todos los servidores",
+        "Desviar los usuarios a un servidor de respaldo de forma automática",
+        "Hacer una copia completa del servidor antes de reiniciarlo"
       ],
       "indiceCorrecta": 0,
       "explicacion": "Evita inundar al equipo de guardia con alarmas esperadas durante una parada planificada.",
@@ -66,12 +66,12 @@
       "dificultad": "media",
       "enunciado": "¿Qué diferencia a la señal de oro \"Saturación\" de \"Tráfico\"?",
       "opciones": [
-        "Tráfico mide la demanda que llega; saturación mide qué tan \"llenos\" están los recursos para atenderla",
-        "Saturación solo aplica a teclados",
-        "Tráfico mide solo errores 500",
-        "Son sinónimos exactos"
+        "Tráfico mide lo llenos que están los recursos; saturación, la demanda que llega",
+        "Tráfico mide la demanda que llega; saturación, lo llenos que están los recursos",
+        "Tráfico cuenta las peticiones fallidas; saturación, las que terminan con éxito",
+        "Tráfico se mide en el cliente; saturación, únicamente en los equipos de red"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "Conociendo la saturación (colas, % memoria, I/O) se prevé una degradación antes de que aparezcan errores.",
       "pista": "Una cosa es cuántos coches llegan y otra cuán lleno está el aparcamiento."
     },
@@ -80,12 +80,12 @@
       "dificultad": "media",
       "enunciado": "En una plataforma de operaciones, ¿qué papel cumple el almacén de datos (Data Warehouse) frente a la base de datos operacional?",
       "opciones": [
-        "Guardar históricos a largo plazo para informes y tendencias sin ralentizar la consola en tiempo real",
-        "Ejecutar el antivirus en los puestos cliente",
-        "Sustituir al DNS de la empresa",
-        "Almacenar las imágenes ISO de PXE"
+        "Guardar la configuración activa y las alertas recientes",
+        "Distribuir los agentes a los servidores que se incorporan",
+        "Guardar históricos para informes sin ralentizar la consola",
+        "Sustituir a la base operacional cuando esta se bloquea"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "La BD operacional mantiene datos recientes y estado vivo; el Data Warehouse almacena agregados históricos para reporting.",
       "pista": "Está optimizado para informes históricos y no para el estado instantáneo."
     },
@@ -94,12 +94,12 @@
       "dificultad": "media",
       "enunciado": "¿Qué función tiene un servidor de puerta de enlace (Gateway) en una plataforma de gestión de operaciones?",
       "opciones": [
-        "Permitir que agentes en dominios no confiables o DMZ se comuniquen de forma segura con el servidor de administración",
-        "Imprimir informes en papel continuo",
-        "Reemplazar la caché L1 de la CPU",
-        "Actuar como servidor de correo POP3"
+        "Repartir las consultas de los operadores entre varios servidores de informes",
+        "Almacenar los históricos de rendimiento de los servidores más antiguos",
+        "Traducir las alertas de la plataforma a mensajes de correo o de telefonía",
+        "Comunicar de forma segura a los agentes de una DMZ o de dominios no confiables"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "El gateway reduce puertos abiertos hacia la red interna y permite autenticación mediante certificados entre dominios.",
       "pista": "Sirve de puente seguro con redes DMZ o dominios externos."
     },
@@ -108,10 +108,10 @@
       "dificultad": "media",
       "enunciado": "¿Qué son los Módulos de Administración (Management Packs)?",
       "opciones": [
-        "Paquetes con reglas, monitores, umbrales y vistas predefinidas para supervisar un servicio o SO concreto",
-        "Archivos ZIP con copias de seguridad personales",
-        "Controladores de impresora",
-        "Licencias de ofimática"
+        "Paquetes con reglas, monitores y vistas para supervisar un servicio",
+        "Grupos de usuarios con permisos para administrar la plataforma",
+        "Copias de seguridad de la configuración de los servidores vigilados",
+        "Actualizaciones acumulativas que corrigen fallos de la consola"
       ],
       "indiceCorrecta": 0,
       "explicacion": "Por ejemplo, un Management Pack de SQL Server o Windows Server sabe exactamente qué métricas y servicios vigilar.",
@@ -122,12 +122,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Por qué los ajustes personalizados (overrides) deben guardarse en un Management Pack no sellado aparte y no editar el sellado original?",
       "opciones": [
-        "Porque los sellados son de solo lectura y así las personalizaciones sobreviven a futuras actualizaciones del fabricante",
-        "Porque los sellados no contienen reglas",
-        "Porque el override borra el historial del Data Warehouse",
-        "Porque los no sellados funcionan sin red"
+        "Porque los sellados se borran cada vez que se reinicia el servidor de administración",
+        "Porque los sellados son de solo lectura y así el ajuste sobrevive a las actualizaciones",
+        "Porque los no sellados se aplican antes y anulan las alertas de todos los servidores",
+        "Porque los sellados solo admiten cambios de umbral si se compra una licencia adicional"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "Separar personalizaciones en MP no sellados garantiza trazabilidad y facilita importar nuevas versiones del MP sellado sin perder ajustes.",
       "pista": "Es la buena práctica para no perder tus umbrales al actualizar."
     },
@@ -136,12 +136,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué distingue a un monitor de dos estados frente a uno de tres estados en gestión de operaciones?",
       "opciones": [
-        "El de dos estados solo tiene Correcto/Crítico; el de tres añade un estado intermedio de Advertencia (Warning)",
-        "El de tres estados apaga la máquina virtual",
-        "El de dos estados solo mide discos",
-        "El de tres estados no puede generar alertas"
+        "El de dos estados mide hardware; el de tres mide hardware, red y software",
+        "El de dos estados comprueba una vez al día; el de tres, cada hora",
+        "El de dos estados va de Correcto a Crítico; el de tres añade Advertencia",
+        "El de dos estados avisa al operador; el de tres avisa también al usuario"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "El estado intermedio de Advertencia permite actuar proactivamente antes de llegar a la caída crítica.",
       "pista": "Verde / Rojo frente a Verde / Amarillo / Rojo."
     },
@@ -150,12 +150,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué aporta una \"traza distribuida\" (distributed trace) frente a revisar un solo archivo de log?",
       "opciones": [
-        "Permite seguir una petición de extremo a extremo por varios microservicios e identificar cuál introduce la latencia",
-        "Elimina la necesidad de métricas",
-        "Cifra automáticamente la base de datos",
-        "Sube el consumo de RAM para probar el swap"
+        "Permite guardar los registros durante más tiempo ocupando menos espacio",
+        "Permite conocer el uso medio de CPU y memoria de todos los servidores",
+        "Permite detectar accesos no autorizados comparando firmas de ataques",
+        "Permite seguir una petición por varios servicios y ver dónde se retrasa"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "Mediante identificadores de correlación (trace ID) reconstruye el árbol de llamadas (spans) entre servicios.",
       "pista": "Usa un ID común para seguir una petición por todo el sistema."
     },
@@ -164,10 +164,10 @@
       "dificultad": "dificil",
       "enunciado": "En una consola de operaciones, ¿para qué sirve el principio de mínimo privilegio en los perfiles de acceso (RBAC)?",
       "opciones": [
-        "Que cada operador vea y modifique únicamente las vistas y acciones necesarias para su rol",
-        "Que todos los usuarios tengan cuenta de administrador global",
-        "Que no se registren auditorías de cambios",
-        "Que los monitores solo funcionen de noche"
+        "Que cada operador vea y cambie solo lo necesario para su función",
+        "Que todos los operadores compartan una cuenta con acceso completo",
+        "Que los permisos se amplíen solos según la antigüedad del operador",
+        "Que solo el administrador pueda consultar el estado de los servicios"
       ],
       "indiceCorrecta": 0,
       "explicacion": "Minimiza el riesgo de cambios accidentales o accesos indebidos separando roles de solo lectura, operador y administrador.",

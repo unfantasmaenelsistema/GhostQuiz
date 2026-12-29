@@ -10,12 +10,12 @@
       "dificultad": "facil",
       "enunciado": "¿Cuál de las siguientes es una licencia de software libre con copyleft fuerte?",
       "opciones": [
-        "GPL (GNU General Public License)",
-        "Freeware propietario",
-        "Shareware de evaluación",
-        "Licencia OEM cerrada"
+        "BSD de tres cláusulas (Berkeley)",
+        "MIT (Massachusetts Institute of Technology)",
+        "Licencia Apache en su versión 2.0",
+        "GPL (GNU General Public License)"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "GPL exige que las obras derivadas distribuidas mantengan la misma licencia libre y entreguen el código fuente.",
       "pista": "Es la licencia creada por el proyecto GNU y usada en el kernel Linux."
     },
@@ -24,10 +24,10 @@
       "dificultad": "facil",
       "enunciado": "¿Qué permite el arranque y despliegue por red mediante PXE?",
       "opciones": [
-        "Instalar sistemas operativos en múltiples equipos desde un servidor sin usar memorias USB físicas",
-        "Aumentar el brillo de los monitores",
-        "Cifrar impresoras matriciales",
-        "Sustituir la memoria RAM"
+        "Instalar sistemas operativos desde un servidor sin usar memorias USB",
+        "Encender a distancia equipos apagados enviando un paquete por la red",
+        "Cifrar el disco de arranque con una clave guardada en un servidor",
+        "Controlar el escritorio de otro equipo una vez iniciada la sesión"
       ],
       "indiceCorrecta": 0,
       "explicacion": "PXE combina DHCP y TFTP/HTTP para arrancar una imagen de instalación directamente por la tarjeta de red.",
@@ -38,12 +38,12 @@
       "dificultad": "facil",
       "enunciado": "¿Qué es una petición de cambio (RFC) en la gestión de TI?",
       "opciones": [
-        "Una solicitud formal para añadir, modificar o retirar un componente o configuración de forma controlada",
-        "Un fallo crítico de hardware",
-        "Un mensaje ICMP de error",
-        "Un tipo de copia diferencial"
+        "Un aviso automático de que un servicio ha superado su umbral de uso",
+        "Una solicitud formal para modificar un componente de forma controlada",
+        "Un informe sobre la causa raíz de una incidencia que se repite",
+        "Un acuerdo con el proveedor sobre los tiempos máximos de respuesta"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "Las RFC permiten evaluar riesgos, planificar ventanas y definir planes de vuelta atrás antes de cambiar producción.",
       "pista": "Sus siglas significan Request For Change."
     },
@@ -66,12 +66,12 @@
       "dificultad": "media",
       "enunciado": "¿Qué diferencia principal distingue a una licencia permisiva (como BSD) frente a GPL?",
       "opciones": [
-        "BSD permite redistribuir derivados bajo licencias propietarias manteniendo la atribución",
-        "BSD prohíbe el uso comercial",
-        "GPL no permite modificar el código fuente",
-        "BSD no es reconocida como software libre"
+        "BSD obliga a publicar el código fuente de los derivados",
+        "BSD prohíbe el uso comercial del programa y sus derivados",
+        "BSD permite distribuir derivados con licencia propietaria",
+        "BSD no permite modificar el código, solo redistribuirlo"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "Las licencias permisivas como BSD o MIT no imponen copyleft sobre las obras derivadas.",
       "pista": "No obliga a liberar el código modificado bajo la misma licencia."
     },
@@ -80,12 +80,12 @@
       "dificultad": "media",
       "enunciado": "¿Qué función cumple la licencia EUPL en el ámbito europeo?",
       "opciones": [
-        "Es una licencia de software libre con copyleft redactada y promovida por la Unión Europea",
-        "Es un estándar de cableado estructurado",
-        "Es un contrato de alquiler de hardware",
-        "Es una normativa de reciclaje de tóner"
+        "Es una licencia propietaria para uso exclusivo de administraciones",
+        "Es una norma europea que fija la garantía mínima del software",
+        "Es un sello que certifica la accesibilidad de las webs públicas",
+        "Es una licencia libre con copyleft promovida por la Unión Europea"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "La European Union Public Licence facilita la compartición de software entre administraciones y terceros en múltiples idiomas oficiales.",
       "pista": "Las siglas EU al principio ya indican su origen."
     },
@@ -94,10 +94,10 @@
       "dificultad": "media",
       "enunciado": "¿Qué debe incluir siempre un plan de actualización o parcheo crítico antes de ejecutarse en producción?",
       "opciones": [
-        "Prueba previa en entorno piloto/pruebas y un plan de vuelta atrás (rollback)",
-        "Desactivación definitiva del registro de eventos",
-        "Ejecución simultánea en todos los servidores sin avisar",
-        "Eliminación de las copias de seguridad anteriores"
+        "Prueba previa en un entorno piloto y plan de vuelta atrás (rollback)",
+        "Despliegue simultáneo en todos los servidores para acortar el proceso",
+        "Eliminación de las copias anteriores para liberar espacio en disco",
+        "Desactivación de la monitorización hasta el final de la semana"
       ],
       "indiceCorrecta": 0,
       "explicacion": "Si un parche introduce regresiones graves, el rollback (snapshot o desinstalación probada) restaura el servicio rápido.",
@@ -108,12 +108,12 @@
       "dificultad": "media",
       "enunciado": "¿Qué ventaja ofrece la licencia MPL (Mozilla Public License) frente a GPL y BSD?",
       "opciones": [
-        "Aplica un copyleft débil a nivel de archivo, permitiendo combinar archivos MPL con código propietario en el mismo proyecto",
-        "Prohíbe cualquier modificación de los archivos fuente",
-        "Obliga a pagar regalías por cada descarga",
-        "Solo puede usarse en navegadores web"
+        "Aplica un copyleft fuerte que alcanza a todo el proyecto que incluya un archivo MPL",
+        "Aplica un copyleft débil por archivo y admite combinarse con código propietario",
+        "Carece de copyleft, de modo que los archivos modificados pueden cerrarse sin más",
+        "Permite usar el código gratis, pero exige pagar regalías si el producto se vende"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "MPL exige liberar los cambios hechos en los archivos originales MPL, pero permite añadir módulos externos propietarios.",
       "pista": "Se suele clasificar como copyleft débil o por archivo."
     },
@@ -136,12 +136,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Cuál es el objetivo de una \"ventana de mantenimiento\" planificada en la gestión de parches?",
       "opciones": [
-        "Aplicar actualizaciones y reinicios fuera de las horas críticas para minimizar el impacto en los usuarios",
-        "Dejar los servidores apagados permanentemente",
-        "Permitir accesos sin autenticación",
-        "Evitar documentar los cambios realizados"
+        "Agrupar las incidencias abiertas para resolverlas una vez al mes",
+        "Limitar el tiempo que un técnico puede dedicar a cada incidencia",
+        "Aplicar cambios fuera de las horas críticas para reducir el impacto",
+        "Probar los parches en producción con todos los usuarios conectados"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "La ventana acordada permite reiniciar servicios, verificar integridad y ejecutar rollback sin dañar el SLA.",
       "pista": "Se acuerda previamente con el negocio para minimizar la interrupción."
     },
@@ -164,12 +164,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué diferencia a un cambio \"estándar\" de un cambio \"normal\" en gestión de cambios?",
       "opciones": [
-        "El cambio estándar está preaprobado por ser frecuente, documentado y de bajo riesgo",
-        "El cambio estándar nunca se registra",
-        "El cambio normal se realiza siempre sin autorización",
-        "No existe ninguna distinción"
+        "El estándar necesita siempre la aprobación previa del comité (CAB)",
+        "El estándar se aplica solo cuando hay una caída grave del servicio",
+        "El estándar afecta al hardware y el normal afecta al software",
+        "El estándar está preaprobado por ser frecuente y de bajo riesgo"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "Los cambios estándar (p. ej. añadir un equipo siguiendo plantilla) no esperan al comité CAB porque su procedimiento está probado.",
       "pista": "Uno ya cuenta con aprobación previa por bajo riesgo y repetición."
     }

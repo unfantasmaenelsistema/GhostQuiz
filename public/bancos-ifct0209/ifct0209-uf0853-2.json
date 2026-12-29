@@ -10,12 +10,12 @@
       "dificultad": "facil",
       "enunciado": "En la regla de copias de seguridad 3-2-1, ¿qué significa el \"1\"?",
       "opciones": [
-        "Guardar al menos 1 copia fuera del sitio (en la nube o ubicación distinta)",
-        "Hacer solo 1 copia al año",
-        "Usar únicamente 1 disco duro viejo",
-        "Comprimir todo en 1 archivo sin clave"
+        "Hacer 1 copia completa cada mes como mínimo",
+        "Guardar al menos 1 copia fuera del sitio",
+        "Mantener 1 copia en el mismo disco que los datos",
+        "Conservar durante 1 año todas las copias realizadas"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "La regla 3-2-1 recomienda 3 copias de los datos, en 2 medios distintos, y 1 de ellas externa (off-site).",
       "pista": "Protege frente a incendios, robos o desastres en la misma oficina."
     },
@@ -24,12 +24,12 @@
       "dificultad": "facil",
       "enunciado": "¿Qué herramienta de Windows sirve para ver dispositivos y actualizar controladores (drivers)?",
       "opciones": [
+        "Administrador de tareas de Windows",
+        "Administración de discos",
         "Administrador de dispositivos",
-        "Bloc de notas",
-        "Paint",
-        "Reproductor multimedia"
+        "Programador de tareas"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "El Administrador de dispositivos (devmgmt.msc) permite habilitar, deshabilitar y actualizar controladores.",
       "pista": "Muestra alertas con un triángulo amarillo cuando falta un driver."
     },
@@ -38,12 +38,12 @@
       "dificultad": "facil",
       "enunciado": "¿Qué tipo de disco NO debe desfragmentarse tradicionalmente porque desgasta celdas sin mejorar velocidad?",
       "opciones": [
-        "SSD (estado sólido)",
-        "HDD mecánico SATA",
-        "HDD externo 5400 rpm",
-        "HDD SAS mecánico"
+        "HDD SATA de 7200 rpm",
+        "HDD externo de 5400 rpm",
+        "HDD SAS de 10 000 rpm",
+        "SSD (estado sólido)"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "Los SSD tienen acceso aleatorio instantáneo y ciclos de escritura limitados; utilizan TRIM en lugar de desfragmentado.",
       "pista": "No posee cabezales móviles ni platos giratorios."
     },
@@ -94,10 +94,10 @@
       "dificultad": "media",
       "enunciado": "¿Qué diferencia principal existe entre autenticación y autorización?",
       "opciones": [
-        "Autenticación verifica quién eres; autorización define a qué puedes acceder",
-        "Son exactamente lo mismo",
-        "Autorización siempre requiere huella dactilar",
-        "Autenticación solo aplica a impresoras"
+        "Autenticar verifica quién eres; autorizar define a qué puedes acceder",
+        "Autenticar define a qué puedes acceder; autorizar verifica quién eres",
+        "Autenticar es propio de la red local; autorizar se usa solo en Internet",
+        "Autenticar exige siempre una huella; autorizar exige siempre una contraseña"
       ],
       "indiceCorrecta": 0,
       "explicacion": "Primero se valida la identidad (autenticación) y después se comprueban permisos y roles (autorización).",
@@ -108,12 +108,12 @@
       "dificultad": "media",
       "enunciado": "¿Qué ventaja aporta desfragmentar un disco duro mecánico (HDD)?",
       "opciones": [
-        "Reúne fragmentos de archivos en sectores contiguos reduciendo el tiempo de búsqueda",
-        "Aumenta la memoria RAM del equipo",
-        "Instala parches de seguridad del navegador",
-        "Duplica la capacidad física del disco"
+        "Elimina los archivos duplicados y libera espacio en el disco",
+        "Reúne los fragmentos de cada archivo y reduce la búsqueda",
+        "Repara los sectores defectuosos y alarga la vida del disco",
+        "Comprime los archivos poco usados y acelera el arranque"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "Al colocar las partes de cada archivo juntas, el cabezal del HDD recorre menos distancia al leer.",
       "pista": "Solo resulta útil en discos con partes móviles."
     },
@@ -136,12 +136,12 @@
       "dificultad": "dificil",
       "enunciado": "Si una cola de impresión en red queda bloqueada con un documento corrupto, ¿qué acción es la más adecuada?",
       "opciones": [
-        "Formatear el servidor de archivos",
-        "Cancelar el trabajo atascado y reiniciar el servicio de cola de impresión",
-        "Desactivar el cortafuegos permanentemente",
-        "Desfragmentar el router"
+        "Reinstalar el sistema operativo del equipo que envió el documento",
+        "Enviar otra vez el mismo documento hasta que termine de imprimirse",
+        "Cancelar el trabajo y reiniciar el servicio de cola de impresión",
+        "Desactivar el cortafuegos del servidor hasta que se vacíe la cola"
       ],
-      "indiceCorrecta": 1,
+      "indiceCorrecta": 2,
       "explicacion": "Detener o reiniciar el servicio Spooler (Windows) o CUPS (Linux/macOS) y vaciar la cola desbloquea la impresión.",
       "pista": "El servicio en cola gestiona los trabajos pendientes en memoria o disco."
     },
@@ -150,12 +150,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Por qué es importante ejecutar la verificación periódica de integridad de las copias de seguridad?",
       "opciones": [
-        "Para asegurar que realmente se pueden restaurar sin corrupción cuando ocurra un incidente",
-        "Para ocupar más espacio en disco",
-        "Para borrar la copia más reciente",
-        "Para acelerar el encendido de la pantalla"
+        "Para reducir el espacio que ocupan las copias más antiguas",
+        "Para que la siguiente copia tarde menos en completarse",
+        "Para poder borrar los datos originales del servidor",
+        "Para asegurar que se podrán restaurar cuando haga falta"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "Una copia no probada puede estar incompleta o dañada; validar restauraciones periódicamente garantiza fiabilidad.",
       "pista": "No basta con ver el mensaje \"copia completada\"."
     },

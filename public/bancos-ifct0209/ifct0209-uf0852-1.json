@@ -24,12 +24,12 @@
       "dificultad": "facil",
       "enunciado": "¿Qué componente actúa como \"cerebro\" ejecutando instrucciones aritméticas y lógicas?",
       "opciones": [
-        "Fuente de alimentación",
         "CPU (procesador)",
-        "Panel frontal",
+        "Fuente de alimentación",
+        "Chipset de la placa base",
         "Tarjeta de red"
       ],
-      "indiceCorrecta": 1,
+      "indiceCorrecta": 0,
       "explicacion": "La CPU coordina y procesa las instrucciones mediante su unidad de control y ALU.",
       "pista": "Suele alojarse en un zócalo como AM5 o LGA 1700."
     },
@@ -66,10 +66,10 @@
       "dificultad": "media",
       "enunciado": "En la arquitectura de Von Neumann, ¿qué característica define al concepto de \"programa almacenado\"?",
       "opciones": [
-        "El programa se guarda en papel perforado",
-        "Datos e instrucciones comparten la misma memoria principal",
-        "La CPU no necesita unidad de control",
-        "Solo se permite un bus físico en el equipo"
+        "Datos e instrucciones están en memorias separadas",
+        "Datos e instrucciones comparten la misma memoria",
+        "El programa se graba de forma fija en los circuitos",
+        "Cada programa necesita su propia unidad de control"
       ],
       "indiceCorrecta": 1,
       "explicacion": "Von Neumann propuso almacenar tanto los datos como las instrucciones del programa en la misma memoria.",
@@ -108,12 +108,12 @@
       "dificultad": "media",
       "enunciado": "¿Cuál es el objetivo principal de la memoria caché (L1, L2, L3) integrada en la CPU?",
       "opciones": [
-        "Sustituir al disco duro en el arranque",
-        "Acelerar el acceso a datos e instrucciones usados frecuentemente",
-        "Aumentar el número de puertos USB disponibles",
-        "Guardar copias de seguridad externas"
+        "Ampliar la memoria RAM cuando esta se queda sin espacio",
+        "Conservar los datos cuando se apaga el ordenador",
+        "Acelerar el acceso a los datos usados con frecuencia",
+        "Guardar la configuración de la BIOS y la fecha del sistema"
       ],
-      "indiceCorrecta": 1,
+      "indiceCorrecta": 2,
       "explicacion": "La caché SRAM es mucho más rápida que la RAM y reduce los tiempos de espera del procesador.",
       "pista": "L1 es la más pequeña y veloz, cercana al núcleo."
     },
@@ -123,11 +123,11 @@
       "enunciado": "¿Qué componente de la CPU se encarga de decodificar instrucciones y generar señales de temporización para las demás unidades?",
       "opciones": [
         "ALU (Unidad Aritmético-Lógica)",
-        "CU (Unidad de Control)",
-        "Bus PCIe",
-        "Memoria virtual"
+        "Memoria caché de nivel 2",
+        "Registro contador de programa",
+        "CU (Unidad de Control)"
       ],
-      "indiceCorrecta": 1,
+      "indiceCorrecta": 3,
       "explicacion": "La Unidad de Control (CU) busca, decodifica y coordina la ejecución de cada instrucción mediante el bus de control.",
       "pista": "Trabaja junto a la ALU y los registros internos."
     },
@@ -136,10 +136,10 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué afirmación describe correctamente la memoria virtual del sistema operativo?",
       "opciones": [
-        "Usa parte del almacenamiento secundario cuando se llena la RAM",
-        "Multiplica físicamente los chips DDR4 soldados",
-        "Solo existe en servidores con RAID 5",
-        "Reemplaza completamente a la memoria caché L1"
+        "Usa parte del disco cuando se llena la RAM",
+        "Aumenta la velocidad de la RAM instalada en el equipo",
+        "Guarda en la nube los programas que no se usan",
+        "Reserva parte de la RAM para la tarjeta gráfica"
       ],
       "indiceCorrecta": 0,
       "explicacion": "La memoria virtual crea un espacio de intercambio (pagefile/swap) en disco para sostener más procesos activos.",
@@ -150,12 +150,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Cuál es la diferencia teórica principal entre la máquina de Turing y la arquitectura de Von Neumann?",
       "opciones": [
-        "Turing es un modelo matemático abstracto; Von Neumann es un diseño práctico de computador",
-        "Turing usa NVMe y Von Neumann solo HDD",
-        "Von Neumann no admite programas almacenados",
-        "No existe ninguna relación histórica entre ambos"
+        "Turing es un diseño práctico de computador; Von Neumann, un modelo matemático",
+        "Turing es un modelo matemático; Von Neumann, un diseño práctico de computador",
+        "Turing separa datos e instrucciones; Von Neumann los guarda en papel perforado",
+        "Turing describe redes de ordenadores; Von Neumann describe equipos aislados"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "Turing formuló el modelo teórico de computabilidad; Von Neumann definió la arquitectura física ejecutable.",
       "pista": "Uno pertenece a la teoría de la computación y otro a la ingeniería de ordenadores."
     },

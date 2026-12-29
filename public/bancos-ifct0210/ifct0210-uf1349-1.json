@@ -11,9 +11,9 @@
       "enunciado": "¿Cuál de los siguientes elementos forma parte del subsistema físico (hardware) de un sistema informático?",
       "opciones": [
         "La unidad central de proceso (CPU)",
-        "El sistema operativo Linux",
-        "Un procesador de textos",
-        "Las normas internas de uso"
+        "El núcleo del sistema operativo Linux",
+        "Un procesador de textos instalado",
+        "Las normas internas de uso del equipo"
       ],
       "indiceCorrecta": 0,
       "explicacion": "El hardware comprende los componentes físicos y electrónicos del equipo, como la CPU, memoria y periféricos.",
@@ -26,8 +26,8 @@
       "opciones": [
         "Unidad de Control (UC)",
         "Unidad Aritmético-Lógica (ALU)",
-        "Memoria ROM",
-        "Controlador SATA"
+        "Unidad de gestión de memoria (MMU)",
+        "Controlador de interrupciones"
       ],
       "indiceCorrecta": 1,
       "explicacion": "La ALU ejecuta todas las operaciones aritméticas y lógicas ordenadas por la unidad de control.",
@@ -52,12 +52,12 @@
       "dificultad": "facil",
       "enunciado": "Dentro de la jerarquía de memorias, ¿cuál es más rápida y cercana al núcleo del procesador?",
       "opciones": [
-        "Disco duro HDD",
+        "Memoria caché de nivel 3 (L3)",
+        "Memoria RAM DDR4",
         "Registros internos de la CPU",
-        "Unidad USB",
-        "Memoria RAM DDR4"
+        "Unidad SSD NVMe conectada por PCIe"
       ],
-      "indiceCorrecta": 1,
+      "indiceCorrecta": 2,
       "explicacion": "Los registros internos residen dentro de la propia CPU y ofrecen el menor tiempo de acceso posible.",
       "pista": "Están incluso por encima de la caché L1 en velocidad."
     },
@@ -66,12 +66,12 @@
       "dificultad": "media",
       "enunciado": "¿Qué caracteriza principalmente a una arquitectura de procesador RISC frente a CISC?",
       "opciones": [
-        "Instrucciones sencillas y de longitud uniforme que facilitan la segmentación",
-        "Repertorio enorme de instrucciones complejas de longitud muy variable",
-        "Ausencia total de registros internos",
-        "Imposibilidad de ejecutarse en dispositivos móviles"
+        "Instrucciones complejas de longitud variable que resuelven varias tareas a la vez",
+        "Ausencia de registros internos, por lo que cada operación accede a la RAM",
+        "Un microcódigo extenso que traduce cada instrucción en muchos pasos",
+        "Instrucciones sencillas y de longitud uniforme que facilitan la segmentación"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "RISC (Reduced Instruction Set Computer) simplifica el juego de instrucciones para ejecutarlas en menos ciclos y con mayor eficiencia energética.",
       "pista": "ARM es el ejemplo más extendido de esta filosofía."
     },
@@ -80,10 +80,10 @@
       "dificultad": "media",
       "enunciado": "¿Qué función cumplen los controladores de periféricos (hardware) en el subsistema de E/S?",
       "opciones": [
-        "Traducir y gestionar las señales entre el bus del sistema y el dispositivo físico",
-        "Sustituir a la memoria principal cuando se llena",
-        "Encriptar las contraseñas de usuario",
-        "Aumentar el número de núcleos de la CPU"
+        "Traducir y gestionar las señales entre el bus y el dispositivo",
+        "Sustituir a la memoria principal cuando esta se queda sin espacio",
+        "Planificar qué proceso ocupa la CPU en cada instante",
+        "Cifrar los datos que viajan entre la CPU y la memoria caché"
       ],
       "indiceCorrecta": 0,
       "explicacion": "El controlador adapta las diferencias eléctricas, de velocidad y de protocolo entre la CPU/buses y cada periférico.",
@@ -94,12 +94,12 @@
       "dificultad": "media",
       "enunciado": "¿Cuál es el papel principal de la Unidad de Control (UC) en la CPU?",
       "opciones": [
-        "Leer, decodificar instrucciones y coordinar el flujo de datos mediante señales de control",
-        "Almacenar de forma permanente el sistema operativo",
-        "Renderizar gráficos en 3D",
-        "Alimentar con corriente continua los ventiladores"
+        "Realizar las sumas, restas y comparaciones lógicas que piden los programas",
+        "Decodificar instrucciones y coordinar el flujo de datos con señales de control",
+        "Almacenar de forma permanente el sistema operativo y sus controladores",
+        "Guardar los datos usados con más frecuencia para acelerar su lectura"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "La UC dirige el ciclo de instrucción indicando a la ALU, registros y buses qué operación toca en cada instante.",
       "pista": "Es la \"directora de orquesta\" del procesador."
     },
@@ -108,12 +108,12 @@
       "dificultad": "media",
       "enunciado": "En el subsistema de memoria principal, ¿qué propiedad distingue a una RAM dinámica (DRAM) de una estática (SRAM)?",
       "opciones": [
+        "La DRAM es más rápida y por eso se usa como caché de nivel 1",
+        "La SRAM pierde los datos aunque siga recibiendo corriente",
         "La DRAM usa condensadores que requieren refresco periódico",
-        "La DRAM es más cara y se usa habitualmente como caché L1",
-        "La SRAM pierde los datos aunque siga conectada a la corriente",
-        "La DRAM no es volátil"
+        "La DRAM conserva los datos al apagar y la SRAM no lo hace"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "La DRAM es más densa y económica para memoria principal, pero necesita ciclos de refresco; la SRAM se usa en cachés por su rapidez.",
       "pista": "La letra \"D\" implica que su carga se descarga con el tiempo."
     },
@@ -122,12 +122,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué técnica de E/S permite a un dispositivo transferir bloques directamente a la RAM sin ocupar continuamente a la CPU?",
       "opciones": [
-        "Acceso directo a memoria (DMA)",
         "E/S programada por encuesta (polling)",
-        "Bit de paridad simple",
-        "Multiplexación de teclado"
+        "E/S por interrupciones en cada byte",
+        "Memoria virtual con paginación",
+        "Acceso directo a memoria (DMA)"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "El controlador DMA gestiona la transferencia entre periférico y memoria liberando a la CPU hasta emitir una interrupción al finalizar.",
       "pista": "Sus siglas son DMA."
     },
@@ -150,10 +150,10 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué ventaja aporta la E/S basada en interrupciones frente a la espera activa (polling)?",
       "opciones": [
-        "La CPU no pierde ciclos preguntando constantemente si el dispositivo está listo",
-        "Elimina la necesidad de controladores en el sistema operativo",
-        "Garantiza latencia cero en redes WAN",
-        "Duplica físicamente el tamaño de la caché L3"
+        "La CPU no pierde ciclos preguntando si el dispositivo está listo",
+        "El dispositivo deja de necesitar un controlador en el sistema operativo",
+        "Los datos llegan a la RAM sin que la CPU intervenga en ningún momento",
+        "El bus de datos duplica su anchura mientras dura la transferencia"
       ],
       "indiceCorrecta": 0,
       "explicacion": "Mediante interrupciones el periférico avisa a la CPU solo cuando requiere atención, optimizando el uso del procesador.",
@@ -164,12 +164,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué se entiende por \"mapa de memoria\" en un sistema informático?",
       "opciones": [
-        "La asignación de rangos de direcciones a RAM, ROM y dispositivos de E/S mapeados",
-        "El diagrama de cables de red de un rack",
-        "El listado de permisos de los usuarios en LDAP",
-        "La tabla de particiones GPT del disco duro"
+        "La tabla que indica qué particiones y volúmenes contiene cada disco duro",
+        "La asignación de rangos de direcciones a RAM, ROM y dispositivos de E/S",
+        "La lista de procesos cargados con la cantidad de RAM que usa cada uno",
+        "El esquema físico de las ranuras DIMM y su orden de instalación"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "El mapa de memoria muestra cómo se reparte el espacio de direccionamiento físico entre las distintas memorias y registros de periféricos.",
       "pista": "Asocia bloques de direcciones hexadecimales a cada recurso físico."
     }

@@ -10,12 +10,12 @@
       "dificultad": "facil",
       "enunciado": "¿Qué significa EULA durante la instalación de un programa?",
       "opciones": [
+        "Autorización de uso limitado y archivo",
+        "Entorno unificado de librerías y aplicaciones",
         "Acuerdo de licencia de usuario final",
-        "Error de unidad lógica avanzada",
-        "Estándar de usuario local activo",
-        "Actualización de línea automática"
+        "Extensión de actualización local automática"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "EULA (End-User License Agreement) detalla condiciones de uso, límites y derechos del software.",
       "pista": "Es el contrato que se acepta antes de continuar la instalación."
     },
@@ -66,12 +66,12 @@
       "dificultad": "media",
       "enunciado": "¿Qué es una instalación silenciosa (desatendida) de una aplicación?",
       "opciones": [
-        "Instalación sin intervención manual ni ventanas interactivas, útil en despliegues masivos",
-        "Instalación sin tarjeta de sonido",
-        "Instalación que borra los archivos del usuario",
-        "Instalación realizada sin cable de red ni almacenamiento"
+        "Instalación guiada en la que el usuario elige los componentes",
+        "Instalación en una carpeta portátil que no modifica el registro",
+        "Instalación que desactiva los sonidos y avisos del sistema operativo",
+        "Instalación sin intervención ni ventanas, útil en despliegues masivos"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "Los parámetros como /S o /quiet permiten desplegar el mismo programa automáticamente en decenas de PC.",
       "pista": "Muy habitual para administradores de aula o empresa."
     },
@@ -94,12 +94,12 @@
       "dificultad": "media",
       "enunciado": "En una aplicación informática, ¿qué capa se encarga de presentar los controles y pantallas al usuario?",
       "opciones": [
-        "Interfaz de usuario (UI)",
-        "Base de datos",
-        "Middleware",
-        "Kernel"
+        "Capa de acceso a datos",
+        "Lógica de negocio",
+        "Núcleo del sistema (kernel)",
+        "Interfaz de usuario (UI)"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "La UI constituye la parte visible con la que interactúa la persona; la lógica de negocio y datos operan detrás.",
       "pista": "Sus siglas en inglés son UI."
     },
@@ -108,10 +108,10 @@
       "dificultad": "media",
       "enunciado": "¿Qué diferencia existe entre Microsoft 365 y Google Workspace como suites ofimáticas?",
       "opciones": [
-        "Ambas ofrecen colaboración en la nube, aunque Microsoft 365 incluye apps completas de escritorio tradicionales",
-        "Google Workspace solo funciona sin Internet",
-        "Microsoft 365 no tiene procesador de texto",
-        "Ninguna permite compartir documentos"
+        "Ambas permiten colaborar en la nube, pero Microsoft 365 incluye apps completas de escritorio",
+        "Ambas incluyen apps completas de escritorio, pero solo Google Workspace permite colaborar",
+        "Google Workspace se instala en cada equipo, mientras que Microsoft 365 solo existe en la web",
+        "Google Workspace carece de hoja de cálculo, mientras que Microsoft 365 carece de correo"
       ],
       "indiceCorrecta": 0,
       "explicacion": "Google Workspace nació centrada en web; Microsoft 365 combina apps locales de escritorio con la nube.",
@@ -136,12 +136,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué función cumple el componente \"middleware\" en una arquitectura de software moderna?",
       "opciones": [
-        "Conectar e intermediar la comunicación entre distintas aplicaciones o servicios",
-        "Sustituir la memoria física DDR5",
-        "Formatear discos externos",
-        "Desfragmentar particiones FAT32"
+        "Mostrar las pantallas y los controles al usuario",
+        "Conectar e intermediar entre distintas aplicaciones",
+        "Guardar los datos de forma permanente en tablas",
+        "Gestionar directamente los recursos del hardware"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "El middleware actúa como puente de mensajería, autenticación o transformación de datos entre capas.",
       "pista": "Su nombre indica literalmente que está \"en medio\"."
     },
@@ -164,12 +164,12 @@
       "dificultad": "dificil",
       "enunciado": "En una metodología ordenada de resolución de problemas, ¿qué se hace inmediatamente después de reproducir el fallo y revisar los logs?",
       "opciones": [
+        "Aplicar todas las soluciones posibles a la vez",
+        "Documentar la incidencia y darla por cerrada",
         "Diagnosticar la causa raíz antes de aplicar soluciones",
-        "Reinstalar todo el sistema operativo inmediatamente",
-        "Desconectar el monitor sin anotar nada",
-        "Ignorar los mensajes de error"
+        "Reinstalar el sistema operativo para descartar errores"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "Analizar evidencias y determinar la causa raíz evita aplicar parches aleatorios o empeorar la incidencia.",
       "pista": "Hay que entender el \"por qué\" antes de tocar la configuración."
     }

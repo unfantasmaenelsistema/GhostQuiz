@@ -10,12 +10,12 @@
       "dificultad": "facil",
       "enunciado": "¿Cuál de los siguientes pilares forma parte de la tríada clásica de la seguridad (CID/CIA)?",
       "opciones": [
+        "Escalabilidad",
         "Confidencialidad",
-        "Velocidad de reloj",
-        "Escalabilidad comercial",
-        "Compatibilidad HDMI"
+        "Interoperabilidad",
+        "Compatibilidad"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "Los tres pilares básicos son Confidencialidad, Integridad y Disponibilidad.",
       "pista": "Garantiza que solo acceda quien está autorizado."
     },
@@ -24,12 +24,12 @@
       "dificultad": "facil",
       "enunciado": "¿Qué propiedad de la seguridad asegura que la información no ha sido alterada de forma indebida?",
       "opciones": [
-        "Integridad",
         "Disponibilidad",
-        "Obsolescencia",
-        "Redundancia de red"
+        "Confidencialidad",
+        "Integridad",
+        "Trazabilidad"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "La integridad protege la exactitud y completitud de los datos mediante hashes, firmas o controles.",
       "pista": "Los datos llegan exactamente iguales a como fueron guardados o enviados."
     },
@@ -38,12 +38,12 @@
       "dificultad": "facil",
       "enunciado": "En autenticación multifactor (MFA), una contraseña y un código temporal de una app del móvil combinan:",
       "opciones": [
-        "Algo que sabes + algo que tienes",
-        "Dos cosas que sabes",
-        "Algo que eres + algo que haces",
-        "Solo algo que tienes"
+        "Dos cosas distintas que sabes",
+        "Algo que eres y algo que sabes",
+        "Dos cosas distintas que tienes",
+        "Algo que sabes y algo que tienes"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "El MFA robusto combina categorías distintas de factor: conocimiento, posesión y/o biometría.",
       "pista": "Contraseña = conocimiento; teléfono/token = posesión."
     },
@@ -52,10 +52,10 @@
       "dificultad": "facil",
       "enunciado": "¿Qué es una ACL (Lista de Control de Acceso)?",
       "opciones": [
-        "Un conjunto de reglas que especifica qué usuarios o grupos tienen permisos sobre un recurso",
-        "Un cable de fibra multimodo",
-        "Un tipo de memoria caché",
-        "Un comando de impresión matricial"
+        "Una lista de reglas que indica quién tiene permisos sobre un recurso",
+        "Una lista de contraseñas prohibidas por aparecer en filtraciones",
+        "Un registro de los accesos realizados a un recurso con fecha y hora",
+        "Un protocolo que cifra la comunicación entre el usuario y el servidor"
       ],
       "indiceCorrecta": 0,
       "explicacion": "Las ACL definen permisos granulares (lectura, escritura, ejecución) asociados a archivos, carpetas o redes.",
@@ -66,12 +66,12 @@
       "dificultad": "media",
       "enunciado": "¿Qué garantiza el principio de \"trazabilidad\" (o no repudio) en seguridad informática?",
       "opciones": [
-        "Que las acciones queden asociadas de forma verificable a su autor para que no pueda negarlas",
-        "Que los archivos no ocupen espacio",
-        "Que la red nunca sufra colisiones",
-        "Que las contraseñas no caduquen"
+        "Que la información solo sea visible para quien tenga autorización",
+        "Que cada acción quede asociada a su autor sin que pueda negarla",
+        "Que los sistemas sigan funcionando aunque falle un componente",
+        "Que los datos no se modifiquen durante su almacenamiento o envío"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "Mediante registros de auditoría, marcas de tiempo y firmas digitales se demuestra quién realizó cada operación.",
       "pista": "Impide que alguien niegue haber ejecutado una acción registrada."
     },
@@ -80,12 +80,12 @@
       "dificultad": "media",
       "enunciado": "En un análisis de riesgos, ¿qué factores básicos determinan el nivel de riesgo de una amenaza sobre un activo?",
       "opciones": [
-        "Probabilidad de ocurrencia e impacto (o valor del activo y severidad)",
-        "Solo el número de empleados",
-        "El color de los cables del rack",
-        "El fabricante de las pantallas"
+        "Coste del activo y antigüedad de sus componentes",
+        "Número de usuarios y horario de uso del activo",
+        "Probabilidad de que ocurra e impacto que causaría",
+        "Tiempo de respuesta y disponibilidad del servicio"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "Un fallo muy improbable pero de impacto catastrófico puede requerir controles similares a uno frecuente de impacto medio.",
       "pista": "Suele representarse en una matriz: ¿cuánto probable es? × ¿cuánto daño hace?"
     },
@@ -94,12 +94,12 @@
       "dificultad": "media",
       "enunciado": "¿Qué normativa española establece los principios y medidas de seguridad para las administraciones públicas y sus proveedores?",
       "opciones": [
-        "Esquema Nacional de Seguridad (ENS)",
-        "Reglamento CLP",
-        "Lista Europea de Residuos",
-        "Estándar IEEE 802.11"
+        "Esquema Nacional de Interoperabilidad (ENI)",
+        "Reglamento General de Protección de Datos",
+        "Ley de Servicios de la Sociedad de la Información",
+        "Esquema Nacional de Seguridad (ENS)"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "El ENS (actualizado por RD 311/2022) clasifica los sistemas en niveles Básico, Medio y Alto con medidas obligatorias.",
       "pista": "Sus siglas son ENS."
     },
@@ -108,10 +108,10 @@
       "dificultad": "media",
       "enunciado": "¿Cuál es el objetivo principal de la Directiva europea NIS2?",
       "opciones": [
-        "Elevar el nivel común de ciberseguridad y notificación de incidentes en sectores esenciales e importantes",
-        "Sustituir las licencias GPL",
-        "Regular el reciclaje de cartuchos de tóner",
-        "Definir el tamaño de los armarios rack"
+        "Elevar el nivel común de ciberseguridad en sectores esenciales e importantes",
+        "Regular el tratamiento de los datos personales de los ciudadanos europeos",
+        "Fijar los requisitos de los certificados electrónicos y de la firma digital",
+        "Obligar a que las administraciones públicas usen solo software libre"
       ],
       "indiceCorrecta": 0,
       "explicacion": "NIS2 amplía los sectores obligados, exige gestión de riesgos en la cadena de suministro y plazos estrictos de notificación.",
@@ -122,12 +122,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué diferencia al modelo de control de acceso RBAC frente a DAC?",
       "opciones": [
-        "RBAC asigna permisos según el rol laboral; DAC permite al propietario del archivo decidir quién accede",
-        "RBAC solo funciona sin usuarios",
-        "DAC impide tener grupos",
-        "No existe ninguna diferencia técnica"
+        "RBAC deja decidir al propietario del recurso; DAC da permisos según el rol",
+        "RBAC da permisos según el rol; en DAC decide el propietario del recurso",
+        "RBAC usa etiquetas de clasificación; DAC se basa en el horario de acceso",
+        "RBAC se aplica a los archivos; DAC se aplica solo a las conexiones de red"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "RBAC (Role-Based Access Control) simplifica enormemente la administración en empresas con rotación de personal.",
       "pista": "En RBAC los permisos cuelgan del puesto o función, no de cada persona."
     },
@@ -136,12 +136,12 @@
       "dificultad": "dificil",
       "enunciado": "Al detectar un \"atacante interno\" (insider) con credenciales legítimas, ¿qué control reduce el daño potencial?",
       "opciones": [
-        "Mínimo privilegio, segregación de funciones y auditoría continua de accesos",
-        "Compartir la contraseña de administrador entre el equipo",
-        "Desactivar el registro de eventos de seguridad",
-        "Permitir acceso remoto sin MFA"
+        "Contraseñas más largas y con caducidad mensual para todos",
+        "Un cortafuegos perimetral más estricto en la conexión a Internet",
+        "Mínimo privilegio, segregación de funciones y auditoría",
+        "Un antivirus con firmas actualizadas en el correo entrante"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "Limitar los permisos al mínimo necesario y separar tareas críticas impide abusos silenciosos.",
       "pista": "Ninguna persona debería poder iniciar y aprobar sola una operación crítica."
     },
@@ -150,12 +150,12 @@
       "dificultad": "dificil",
       "enunciado": "En protección de datos personales (RGPD), ¿qué implica el principio de minimización de datos?",
       "opciones": [
-        "Recoger y conservar únicamente los datos estrictamente necesarios para la finalidad prevista",
-        "Comprimir los archivos en formato ZIP",
-        "Usar contraseñas cortas",
-        "Compartir la base de datos con terceros para ahorrar espacio"
+        "Conservar los datos el mínimo tiempo que permita el almacenamiento",
+        "Cifrar los datos para que ocupen el menor espacio posible",
+        "Reducir al mínimo el número de copias de seguridad de los datos",
+        "Recoger solo los datos necesarios para la finalidad prevista"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "Guardar menos datos personales innecesarios reduce el riesgo y el impacto ante una posible brecha.",
       "pista": "No pidas ni almacenes más información personal de la imprescindible."
     },
@@ -164,10 +164,10 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué es una cuenta de servicio y qué buena práctica de seguridad debe aplicársele?",
       "opciones": [
-        "Una cuenta usada por aplicaciones/procesos; no debe permitir inicio interactivo y debe tener mínimos permisos",
-        "La cuenta personal del director",
-        "Una cuenta temporal sin contraseña para invitados",
-        "Una cuenta compartida para todo el soporte N1"
+        "La usan aplicaciones o procesos; debe tener los mínimos permisos y no iniciar sesión interactiva",
+        "La usa el equipo de soporte; debe ser compartida y tener permisos de administrador del dominio",
+        "La usan los invitados; debe carecer de contraseña y borrarse de forma automática cada noche",
+        "La usa el administrador a diario; debe tener el mismo nombre y contraseña en todos los servidores"
       ],
       "indiceCorrecta": 0,
       "explicacion": "Restringir el logon interactivo y rotar credenciales reduce el riesgo si una aplicación se ve comprometida.",

@@ -10,12 +10,12 @@
       "dificultad": "facil",
       "enunciado": "¿Qué define el parámetro RPO (Recovery Point Objective)?",
       "opciones": [
-        "La cantidad máxima de datos (medida en tiempo) que la organización puede permitirse perder tras un incidente",
-        "El tiempo máximo para arrancar el aire acondicionado",
-        "El coste total de las cintas LTO",
-        "El número de usuarios en Active Directory"
+        "El tiempo máximo para volver a poner en marcha el servicio",
+        "El número mínimo de copias que deben conservarse siempre",
+        "El tiempo que tarda en completarse una copia de seguridad",
+        "La máxima pérdida de datos aceptable, medida en tiempo"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "Si el RPO es de 1 hora, debes asegurar copias o réplicas al menos cada hora.",
       "pista": "Mira hacia atrás en el tiempo: ¿cuántos datos recientes podría perder?"
     },
@@ -24,10 +24,10 @@
       "dificultad": "facil",
       "enunciado": "¿Qué tipo de copia de seguridad respalda absolutamente todos los archivos seleccionados cada vez que se ejecuta?",
       "opciones": [
-        "Copia total (completa / full)",
-        "Copia incremental",
-        "Copia diferencial",
-        "Instantánea vacía"
+        "Copia completa (full)",
+        "Copia incremental diaria",
+        "Copia diferencial semanal",
+        "Copia de registros de transacciones"
       ],
       "indiceCorrecta": 0,
       "explicacion": "La copia completa es la base más rápida para restaurar, aunque consume más espacio y ventana de tiempo.",
@@ -38,12 +38,12 @@
       "dificultad": "facil",
       "enunciado": "¿Qué significa el dígito \"0\" al final de la regla ampliada de copias 3-2-1-1-0?",
       "opciones": [
-        "Cero errores verificados mediante pruebas periódicas de restauración",
-        "Cero copias fuera de la oficina",
-        "Cero contraseñas en el servidor de copias",
-        "Cero espacio reservado"
+        "Cero minutos de interrupción durante la copia nocturna",
+        "Cero errores verificados con pruebas de restauración",
+        "Cero copias guardadas en el mismo edificio que los datos",
+        "Cero intervención manual en todo el proceso de copia"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "Una copia que nunca se ha probado restaurar no garantiza nada ante un desastre real.",
       "pista": "Se refiere al resultado deseado al verificar y probar la restauración."
     },
@@ -52,12 +52,12 @@
       "dificultad": "facil",
       "enunciado": "En un servicio de copias de respaldo, ¿qué almacena el \"catálogo\"?",
       "opciones": [
-        "El índice de qué archivos, versiones y fechas hay guardados y en qué soporte o volumen",
-        "La configuración de los monitores del usuario",
-        "Las contraseñas del Wi-Fi de invitados",
-        "Los controladores gráficos"
+        "Las claves de cifrado con las que se protegen las cintas",
+        "La lista de precios de los soportes y su fecha de compra",
+        "El índice de archivos, versiones y soportes de cada copia",
+        "El calendario con las próximas copias que se van a lanzar"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "Sin catálogo, restaurar un archivo concreto requeriría recorrer manualmente todos los medios.",
       "pista": "Es como el índice de una biblioteca para localizar cada fichero rápido."
     },
@@ -66,12 +66,12 @@
       "dificultad": "media",
       "enunciado": "¿Qué diferencia existe entre una copia incremental y una diferencial?",
       "opciones": [
-        "La incremental copia lo cambiado desde la última copia (sea total o incremental); la diferencial desde la última copia total",
-        "La diferencial ocupa siempre menos que la incremental",
-        "La incremental nunca necesita la copia total para restaurar",
-        "Son exactamente iguales"
+        "La incremental parte de la última completa; la diferencial, de la última copia de cualquier tipo",
+        "La incremental copia todos los archivos cada vez; la diferencial copia solo los que han cambiado",
+        "La incremental se restaura sin la copia completa; la diferencial necesita todas las anteriores",
+        "La incremental parte de la última copia de cualquier tipo; la diferencial, de la última completa"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "La incremental ahorra más espacio diario, mientras que la diferencial simplifica la restauración (solo total + última diferencial).",
       "pista": "Piensa en qué referencia usa cada una para saber qué cambió."
     },
@@ -80,10 +80,10 @@
       "dificultad": "media",
       "enunciado": "¿Qué define el parámetro RTO (Recovery Time Objective)?",
       "opciones": [
-        "El tiempo máximo tolerable para restaurar un servicio tras una interrupción",
-        "La fecha de caducidad de la garantía",
-        "La capacidad en TB de una cinta",
-        "El porcentaje de compresión del archivo"
+        "El tiempo máximo aceptable para restaurar un servicio",
+        "La cantidad máxima de datos que se puede llegar a perder",
+        "El tiempo que deben conservarse las copias antiguas",
+        "El intervalo que transcurre entre dos copias seguidas"
       ],
       "indiceCorrecta": 0,
       "explicacion": "Mientras RPO mide pérdida máxima de datos, RTO mide tiempo máximo de caída aceptable.",
@@ -94,12 +94,12 @@
       "dificultad": "media",
       "enunciado": "En la regla 3-2-1-1-0, ¿qué exige el segundo \"1\" (adicional a la copia externa)?",
       "opciones": [
-        "Al menos 1 copia inmutable o aislada (air-gapped / offline) para resistir ransomware",
-        "1 sola carpeta sin contraseña",
-        "1 copia guardada en la misma partición",
-        "1 solo disco RAID 0"
+        "Una copia adicional en otra carpeta del mismo servidor",
+        "Una copia inmutable o aislada que resista al ransomware",
+        "Una copia en un segundo disco del mismo conjunto RAID",
+        "Una copia sincronizada al instante con los datos originales"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "Las copias inmutables o offline impiden que un ataque de ransomware cifre o borre los respaldos.",
       "pista": "Es la defensa específica contra ataques que destruyen copias conectadas."
     },
@@ -108,12 +108,12 @@
       "dificultad": "media",
       "enunciado": "¿Qué esquema clásico de rotación combina copias diarias (hijos), semanales (padres) y mensuales/anuales (abuelos)?",
       "opciones": [
+        "FIFO (First In, First Out)",
+        "Torre de Hanói con cinco niveles",
         "GFS (Grandfather-Father-Son)",
-        "RAID 0",
-        "CSMA/CD",
-        "OSI"
+        "LRU (Least Recently Used)"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "GFS equilibra capacidad de almacenamiento y retención histórica a corto, medio y largo plazo.",
       "pista": "Su nombre usa tres generaciones familiares."
     },
@@ -122,12 +122,12 @@
       "dificultad": "dificil",
       "enunciado": "Si haces copia total el domingo e incrementales de lunes a jueves, ¿qué copias necesitas para restaurar el estado del jueves?",
       "opciones": [
-        "Domingo (total) + lunes + martes + miércoles + jueves",
-        "Solo la copia del jueves",
-        "Domingo (total) + jueves únicamente",
-        "Ninguna, basta con el catálogo"
+        "Domingo + jueves, porque el jueves incluye los demás",
+        "Solo el jueves, porque contiene el estado final",
+        "Lunes + martes + miércoles + jueves, sin el domingo",
+        "Domingo + lunes + martes + miércoles + jueves"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 3,
       "explicacion": "Cada incremental depende de la cadena completa previa; si falla una intermedia (p. ej. martes) la restauración se rompe.",
       "pista": "Es la razón por la que la incremental tarda más en restaurar que la diferencial."
     },
@@ -136,10 +136,10 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué ventaja clave aporta la \"deduplicación\" en un repositorio de copias de seguridad?",
       "opciones": [
-        "Almacena una sola vez los bloques de datos repetidos entre copias o equipos, ahorrando mucho espacio",
-        "Elimina la necesidad de cifrar las copias",
-        "Acelera el cabezal de una impresora matricial",
-        "Sustituye automáticamente al protocolo SNMP"
+        "Guarda una sola vez los bloques repetidos y ahorra espacio",
+        "Guarda cada bloque dos veces para resistir un fallo de disco",
+        "Cifra los bloques repetidos con una clave distinta cada vez",
+        "Elimina las copias antiguas cuando el repositorio se llena"
       ],
       "indiceCorrecta": 0,
       "explicacion": "Como muchos archivos y sistemas operativos se repiten entre servidores, la deduplicación reduce drásticamente el consumo físico.",
@@ -150,12 +150,12 @@
       "dificultad": "dificil",
       "enunciado": "¿Qué precaución específica debe tomarse al copiar una base de datos activa en producción?",
       "opciones": [
-        "Usar copias consistentes en caliente (snapshots coordinados/VSS/volcados transaccionales y logs) en lugar de copiar ficheros abiertos a la fuerza",
-        "Copiar solo el ejecutable del gestor de BD",
-        "Desconectar el cable de red mientras escribe",
-        "Cambiar la extensión de los archivos a `.bak`"
+        "Copiar directamente los ficheros abiertos, ya que el gestor los mantiene íntegros",
+        "Usar copias consistentes en caliente, como snapshots coordinados o volcados",
+        "Copiar solo los índices, porque a partir de ellos se regeneran las tablas",
+        "Copiar los ficheros por partes en días distintos para no cargar el servidor"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 1,
       "explicacion": "Copiar archivos de datos en plena escritura produce bases corruptas o inconsistentes imposibles de arrancar.",
       "pista": "La consistencia transaccional evita respaldar escrituras a medias."
     },
@@ -164,12 +164,12 @@
       "dificultad": "dificil",
       "enunciado": "En una arquitectura profesional de backup, ¿por qué se recomienda utilizar una \"red de copias\" (LAN/VLAN dedicada) separada de la red de producción?",
       "opciones": [
-        "Para que el alto tráfico nocturno de respaldo no degrade los servicios ni exponga los repositorios a los usuarios",
-        "Porque los cables Ethernet no admiten archivos grandes",
-        "Para poder prescindir de autenticación",
-        "Porque la clonación PXE lo exige"
+        "Para que los usuarios puedan restaurar sus archivos sin pedir ayuda al técnico",
+        "Para que las copias no necesiten cifrarse al viajar por una red distinta",
+        "Para que el tráfico de respaldo no degrade los servicios ni exponga el repositorio",
+        "Para que los servidores tengan una segunda salida a Internet si falla la principal"
       ],
-      "indiceCorrecta": 0,
+      "indiceCorrecta": 2,
       "explicacion": "Aislar el tráfico de backup mejora rendimiento durante la ventana y refuerza la seguridad frente a movimientos laterales.",
       "pista": "Protege tanto el ancho de banda de producción como la seguridad de los respaldos."
     }
